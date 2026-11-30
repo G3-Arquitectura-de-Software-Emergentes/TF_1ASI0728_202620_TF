@@ -223,7 +223,8 @@ La [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/i
 | Android local | Compilado | Se generó el APK de depuración con Firebase y la URL del gateway local. Queda pendiente instalarlo y verificar el recorrido en pantalla. |
 | Backend en Azure | Pendiente de publicación | Publicar el gateway HTTPS y registrar la URL, la versión desplegada y una comprobación de disponibilidad. |
 | Aplicación móvil de distribución | Pendiente de publicación | Generar una compilación que use el gateway HTTPS y registrar su versión y enlace de Firebase App Distribution. |
-| Landing y aplicación web | Publicación pendiente de verificar | Registrar las URLs públicas y la versión de cada producto cuando se confirme su disponibilidad. |
+| Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
+| Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
 
 La ejecución local acredita la integración técnica de la PoC. La evidencia de la primera versión publicada que pide TB2 se completa al verificar los productos desplegados.
 

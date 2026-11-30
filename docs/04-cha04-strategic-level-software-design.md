@@ -100,7 +100,7 @@ Evaluamos tácticas de seguridad y de modificabilidad. En seguridad consideramos
 |---|---|---|---|---|---|---|---|
 | | | **Pro** | **Con** | **Pro** | **Con** | **Pro** | **Con** |
 | D-02 | Gestión financiera familiar compartida | Permite compartir entidades entre funcionalidades sin ningún costo de integración, ya que todo el dominio vive en un mismo conjunto de servicios. | Las reglas del grupo familiar quedarían mezcladas con las del registro de transacciones, sin un lugar claro donde localizarlas ni un responsable único de mantenerlas. | Concentra el modelo de grupo, roles e invitaciones en un módulo con frontera propia, que el resto del sistema consulta a través de una interfaz publicada. | Obliga al equipo a sostener la disciplina de no cruzar la frontera, porque el lenguaje no impide técnicamente un acceso indebido entre módulos. | Aísla físicamente el servicio de grupos familiares y permite evolucionarlo y escalarlo con independencia del resto. | Introduce consistencia eventual en operaciones que hoy son atómicas y exige coordinación distribuida para algo que ocurre dentro de una misma solicitud. |
-| D-03 | Privacidad dentro del entorno compartido | Facilita aplicar filtros de consulta rápidos sobre un mismo modelo de datos. | Dispersa la regla de privacidad en cada servicio que consulte transacciones, con alto riesgo de que alguna consulta nueva la omita por descuido. | Permite que la titularidad del registro forme parte del modelo de dominio y que la verificación de pertenencia se delegue en un único módulo consultable. | El aislamiento es lógico y no físico, de modo que un error de programación aún podría sortear la frontera sin ser detectado por el compilador. | Ofrece aislamiento real, y cada servicio solo expone lo que decide exponer. | El costo operativo y de infraestructura resulta desproporcionado frente al beneficio en el estado actual del producto. |
+| D-03 | Privacidad dentro del entorno compartido | Facilita aplicar filtros de consulta rápidos sobre un mismo modelo de datos. | Dispersa la regla de privacidad en cada servicio que consulte transacciones, con alto riesgo de que alguna consulta nueva la omita por descuido. | Permite que la titularidad del registro forme parte del modelo de dominio y que la verificación de pertenencia se delegue en un único módulo consultable. | El aislamiento es lógico y no físico, de modo que un error de programación aún podría sortear la frontera sin ser detectado por el compilador. | Ofrece aislamiento real, y cada servicio solo expone lo que decide exponer. | Aumenta el costo operativo y de infraestructura, porque cada servicio necesita su propio despliegue, base de datos y monitoreo. |
 | D-07 | Seguridad de las cuentas y los datos | Ofrece un único punto de configuración para la cadena de filtros de seguridad. | Sin fronteras internas, cualquier componente termina con acceso potencial a toda la información persistida. | Mantiene la identidad y la emisión de credenciales en un contexto propio, separado del dominio financiero que las consume. | El contexto de identidad comparte proceso con el resto, de modo que una falla grave lo afecta todo por igual. | Permite endurecer y auditar el servicio de identidad de forma independiente al resto del sistema. | Multiplica los puntos de entrada a proteger y la superficie de ataque asociada al tránsito entre servicios. |
 | D-15 | Evolución y despliegue independiente | Hay un solo artefacto que compilar y desplegar. | Cualquier cambio, por pequeño que sea, obliga a redesplegar todo el sistema. | Las fronteras entre módulos facilitarían separar uno más adelante. | Sigue siendo un único despliegue: si un módulo falla al arrancar, se detiene toda la plataforma. | Cada servicio se construye, prueba y despliega por separado, con su propia base de datos. | Exige un API Gateway, un broker de mensajería y una imagen por servicio, además de monitorear varios procesos. |
 
@@ -252,7 +252,7 @@ El proceso dejó algunas decisiones que no son las ideales, pero que decidimos m
 | ID | Descripción | Origen | Condición para resolverla |
 |---|---|---|---|
 | DT-01 | Las bases de datos de todos los microservicios se alojan en un mismo servidor PostgreSQL. | AD-05, por la restricción de costo de C-08. | Si ese servidor falla, todos los servicios pierden su persistencia a la vez. Conviene separar instancias cuando haya presupuesto o aumente la carga. |
-| DT-02 | Los eventos de integración no tienen un catálogo formal ni control de versiones de su esquema. | AD-07 y AD-09. | Documentar el catálogo de eventos con sus versiones antes de que crezca el número de consumidores, para que un cambio en un evento no rompa a los servicios que lo escuchan. |
+| DT-02 | Los eventos de integración están listados en el catálogo del capítulo V, pero su esquema no tiene control de versiones. | AD-07 y AD-09. | Agregar una versión a cada evento del catálogo antes de que crezca el número de consumidores, para que un cambio en un evento no rompa a los servicios que lo escuchan. |
 | DT-03 | La IA puede producir sugerencias incorrectas o no estar disponible. | AD-21 y AD-22. | Evaluar respuestas con casos de gastos y metas; mantener elección manual y no presentar precisión sin medición. |
 | DT-04 | Aplicación parcial del plan entre servicios. | AD-23 a AD-25. | Probar edición concurrente, fallos parciales y reintentos sin duplicados. |
 | DT-05 | No hay trazabilidad distribuida: para seguir una operación que pasa por varios servicios hay que revisar los logs de cada uno por separado. | AD-01 y AD-07. | Propagar un identificador de correlación en las cabeceras HTTP y en los mensajes, y centralizar los logs. |
@@ -787,7 +787,11 @@ Al abrir el dashboard en la aplicación web, *Analytics* necesita información d
 
 #### 4.2.3.6. Historia 6 — La persona planifica su próximo mes con el agente de IA
 
-**Diagrama de secuencia de la historia 6.**
+![Diagrama de Domain Storytelling — Historia 6: la persona planifica su próximo mes con el agente de IA](../assets/img/cap04/domain-story-06-plan.png)
+
+*Diagrama de Domain Storytelling — Historia 6: la persona planifica su próximo mes con el agente de IA. Fuente: elaboración propia.*
+
+**Representación de apoyo (diagrama de secuencia por carriles):**
 
 ```mermaid
 sequenceDiagram
@@ -1140,21 +1144,7 @@ flowchart LR
 
 En esta sección se presenta y explica el Deployment Diagram, el cual ilustra cómo los contenedores de software descritos anteriormente se mapean a la infraestructura de nube para su ejecución en producción.
 
-```mermaid
-flowchart LR
-  WEB["Navegador"] --> VERCEL["Vercel · Landing y aplicación web"]
-  WEB -->|HTTPS| GW
-  ANDROID["Aplicación Android"] -->|HTTPS| GW
-  subgraph AZ["Azure Container Apps · arquitectura objetivo"]
-    GW["Spring Cloud Gateway"] --> MS["Microservicios Spring Boot"]
-    MS <--> MQ["RabbitMQ"]
-  end
-  MS --> PG["Azure Database for PostgreSQL"]
-  MS --> REDIS["Redis Cloud"]
-  MS -->|AI Agent| GEMINI["Gemini API"]
-  MS -->|Communications| FCM["Firebase Cloud Messaging"]
-  FCM --> ANDROID
-```
+![Software Architecture Deployment Diagram](../assets/img/cap04/deployment-diagram.png)
 
 **Explicación del diagrama:**
 Por el lado del cliente, la aplicación móvil de Kotlin se ejecuta en los dispositivos Android de los usuarios (versión 8.0 o superior), mientras que la aplicación web (Vue.js) y el sitio estático (Astro.js) se publican en Vercel y se ejecutan en el navegador.

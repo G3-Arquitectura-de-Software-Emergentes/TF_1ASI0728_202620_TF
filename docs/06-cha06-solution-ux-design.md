@@ -241,14 +241,14 @@ Los metadatos propuestos describen el contenido de la landing y configuran su pr
 
 <!-- URLs de diseño: sustituir por las rutas definitivas verificadas al desplegar -->
 <!-- Versiones de idioma -->
-<link rel="alternate" hreflang="es" href="https://intiva.vercel.app/es/">
-<link rel="alternate" hreflang="en" href="https://intiva.vercel.app/en/">
+<link rel="alternate" hreflang="es" href="https://intiva-landing-page.vercel.app/es/">
+<link rel="alternate" hreflang="en" href="https://intiva-landing-page.vercel.app/en/">
 
 <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, LinkedIn) -->
 <meta property="og:title" content="Intiva - Tus finanzas, con un plan hecho para ti">
 <meta property="og:description" content="Categorías, asistencia y planificación financiera con IA.">
-<meta property="og:image" content="https://intiva.vercel.app/logo.png">
-<meta property="og:url" content="https://intiva.vercel.app/">
+<meta property="og:image" content="https://intiva-landing-page.vercel.app/logo.png">
+<meta property="og:url" content="https://intiva-landing-page.vercel.app/">
 <meta property="og:type" content="website">
 ```
 
@@ -508,17 +508,7 @@ Los siguientes diagramas incluyen los mock-ups de cada pantalla (HOME, WF01 a WF
 - **Unhappy paths:** desde WF11, «Descartar plan» lleva a WF12c Plan descartado, sin cambios. Si una acción falla al aplicarse (TS 023), WF12d muestra el plan sin confirmar y permite consultar el estado y reintentar solo lo pendiente.
 - **Condiciones:** solo cuando se confirman las acciones requeridas el plan pasa a activo; el aporte previsto no mueve dinero.
 
-```mermaid
-flowchart TD
-  A["HOME → WF09 · Solicitar plan"] --> B["WF10 · Ver proyección"]
-  B --> C["WF11 · Revisar y editar"]
-  C --> D{"¿Aprobar la versión?"}
-  D -- No --> E["WF12c · Plan descartado"]
-  D -- Sí --> F["WF12a · Aplicando plan"]
-  F --> G{"¿Acciones confirmadas?"}
-  G -- Sí --> H["WF12b · Plan activo"]
-  G -- No --> I["WF12d · Consultar y reintentar lo pendiente"]
-```
+![Figura 6.4.4-C · User Flow 3 · Plan mensual](../assets/img/cap06/userflow-uf3-plan-mensual.png)
 
 *Figura 6.4.4-C · User Flow 3 · Plan mensual. [Abrir diagrama en Figma](https://www.figma.com/design/wV6U6QQC4MEYfj8PQArde5/Intiva-Platform-Application-Emergentes?node-id=2082-1830).*
 
