@@ -217,16 +217,43 @@ La [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/i
 
 #### 7.2.1.7. Software Deployment Evidence for Sprint Review
 
-| Entorno o producto | Estado en TB2 | Evidencia o actividad pendiente |
+En este Sprint se completó la cadena de despliegue de la aplicación móvil y se verificó en un celular real contra el API Gateway publicado con HTTPS. El trabajo cubrió cuatro frentes: la configuración del proyecto de Firebase (`intiva-emergentes`) con la aplicación Android registrada; la configuración del repositorio móvil en GitHub, con variables y secretos para el flujo de GitHub Actions; la compilación firmada del APK de publicación apuntando al gateway HTTPS; y su distribución por Firebase App Distribution a una cuenta de prueba. La URL del gateway se guarda como variable del repositorio (`INTIVA_GATEWAY_URL`) y el flujo se detiene si no es una URL HTTPS válida.
+
+El video de evidencia muestra, con narración, los siguientes flujos de navegación en la aplicación instalada desde App Distribution:
+
+1. **Registro e ingreso a la aplicación.** Inicio de sesión con una cuenta nueva y guía de bienvenida de cinco pasos para registrar el primer ingreso (categoría Salario).
+2. **Registro de gastos con categoría sugerida por IA.** Alta de un gasto con descripción, monto y categoría, y uso de «Sugerir categoría con IA», que solo propone: el gasto no se guarda hasta que la persona confirma.
+3. **Plan mensual con el agente de IA.** Desde «Intiva IA» se genera el borrador del plan del mes, se edita el límite de la categoría Alimentación y se añade un recordatorio de pago.
+4. **Aprobación y aplicación del plan.** Al aprobar, el límite y el recordatorio quedan aplicados y la persona recibe el aviso dentro de la aplicación y como notificación push.
+5. **Consulta de límites.** Pantalla de límites del mes del plan, con el límite aprobado, lo gastado y lo disponible, y saldo actualizado en el inicio.
+
+[<img src="../assets/img/cap07/deployment-evidence-plan-aplicado-push.jpg" width="320" alt="Captura del video de evidencia de despliegue: plan aplicado y notificación push en el celular"/>](https://youtu.be/J-HCOQTsc5w)
+
+*Captura del video de evidencia (02:11): plan activo, límite de Alimentación aplicado y notificación push recibida en el celular. El video se reproduce desde el enlace de la captura. Fuente: elaboración propia.*
+
+<img src="../assets/img/cap07/deployment-evidence-borrador-plan.jpg" width="320" alt="Captura del video de evidencia de despliegue: borrador del plan mensual con el límite editado"/>
+
+*Captura del video de evidencia (01:40): borrador del plan mensual generado por el agente, con el límite propuesto editado antes de aprobar. Fuente: elaboración propia.*
+
+| Dato del video | Valor |
+| --- | --- |
+| Nombre del archivo | upc-pre-202620-si728-16363-balanza-deployment-evidence-tb2.mp4 |
+| Duración | 03:21, con narración en español (voz sintética) |
+| Dispositivo | Samsung Galaxy A34, aplicación 3.0.8 (build 1008) instalada desde Firebase App Distribution |
+| URL en Microsoft Stream | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQAU3ttesv-6QJ3wrLUs2kxSAev2c7hX6lyWG7ny6pTt9y8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RO0SUM) |
+| URL en YouTube (oculto) | [https://youtu.be/J-HCOQTsc5w](https://youtu.be/J-HCOQTsc5w) |
+
+| Entorno o producto | Estado | Evidencia |
 | --- | --- | --- |
 | Backend local con Docker Compose | Verificado | El gateway respondió en el puerto 18080 y se ejecutó la prueba de la sección 7.2.1.5 con PostgreSQL y RabbitMQ. |
-| Android local | Compilado | Se generó el APK de depuración con Firebase y la URL del gateway local. Queda pendiente instalarlo y verificar el recorrido en pantalla. |
-| Backend en Azure | Pendiente de publicación | Publicar el gateway HTTPS y registrar la URL, la versión desplegada y una comprobación de disponibilidad. |
-| Aplicación móvil de distribución | Pendiente de publicación | Generar una compilación que use el gateway HTTPS y registrar su versión y enlace de Firebase App Distribution. |
+| API Gateway con HTTPS | Verificado | Disponible en `https://intiva-g3.duckdns.org/api/v1/`: `GET /health` responde 200 y una ruta protegida sin sesión responde 401. Es el destino configurado en la compilación de publicación. |
+| Flujo de GitHub Actions de la aplicación móvil | Verificado | Se ejecutó dos veces con disparo manual: sin publicar, para obtener el APK firmado (artefacto `intiva-release-7`), y publicando, para enviarlo a Firebase. Ambas ejecuciones terminaron en verde. |
+| Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.8 (build 1008) en el proyecto `intiva-emergentes`, con invitación a una cuenta de prueba. |
+| Aplicación móvil en celular real | Verificado en parte | Recorrido completo hasta la aprobación del plan y la notificación push recibida. Queda pendiente mostrar en el celular el aviso único al cruzar el límite: el plan es de diciembre y esa prueba solo es posible desde el 1 de diciembre. |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
 | Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
 
-La ejecución local acredita la integración técnica de la PoC. La evidencia de la primera versión publicada que pide TB2 se completa al verificar los productos desplegados.
+Observaciones del recorrido: el saldo del inicio se actualiza con un movimiento de retraso hasta que se vuelve a cargar la pantalla, y el botón «Sugerir categoría con IA» solo se habilita cuando ya hay un monto escrito.
 
 #### 7.2.1.8. Team Collaboration Insights during Sprint
 
