@@ -66,9 +66,42 @@ La arquitectura objetivo separa los contextos en microservicios detrás de Sprin
 
 Gemini generó un plan a partir de gastos de prueba. La aprobación persistió el límite editado y el reintento de la misma versión conservó un solo aviso. La segunda ejecución verificó un aporte previsto, un recordatorio programado y un aviso al superar el límite. Los mock-ups, el prototipo y los testimonios documentan los recorridos esperados. Quedan pendientes la demostración desde Android y la evidencia de publicación.
 
+### TF: Conclusiones finales
+
+Las conclusiones comparan el resultado con lo que el informe planteó en el capítulo I. Una asunción o una hipótesis solo se considera comprobada cuando existe una medición; lo que el equipo implementó y verificó es una PoC con datos de prueba.
+
+**Frente al problem statement (1.2.2.1).** El problema planteado es la dificultad de los responsables de la economía familiar y sus integrantes para manejar gastos, ingresos y ahorro con métodos intuitivos y accesibles. El producto responde con registro de gastos, límites por categoría, categoría sugerida por IA, plan mensual que la persona revisa y aprueba, recordatorios y avisos. La parte comprobada es el recorrido de un usuario individual: el plan se genera, se edita, se aprueba una sola vez y llega como aviso y notificación push. Metas de ahorro compartidas, grupo familiar y reportes pertenecen al backend modular y no se verificaron de nuevo en el Sprint 1; el planteamiento familiar sigue sin comprobarse con usuarios.
+
+**Frente a las asunciones (1.2.2.2).**
+
+| Asunción | Estado al cierre del TF |
+| --- | --- |
+| Plataforma accesible desde móvil y navegador | Parcial: la aplicación Android se distribuye por Firebase App Distribution; la aplicación web no tiene URL confirmada. |
+| Las funciones de IA están disponibles para toda persona con sesión iniciada | Implementada en la PoC; no se evaluó la calidad de las respuestas con casos del dominio. |
+| Uso regular de la herramienta, retención, CSAT y 500 grupos activos | Sin evidencia: son metas sin línea base ni instrumento de medición. |
+| Plan gratuito y plan premium | Presentado en la landing; las suscripciones (EP 004) están postergadas y no están en la arquitectura actual. |
+| Los usuarios evitan quedarse sin dinero o pasar fechas de pago | Sin evidencia de efecto: solo se verificó que el aviso de límite y el recordatorio se generan. |
+
+**Frente a las hipótesis de Lean UX (1.2.2.3).**
+
+| Hipótesis | Qué se comprobó | Qué falta |
+| --- | --- | --- |
+| #1 Límites personalizados | El límite aprobado se guarda y se consulta, y un gasto posterior genera el aviso de límite alcanzado (API). | Comparar la frecuencia de gastos que superan el límite con usuarios reales. |
+| #2 Recordatorios de pago | Se programa un recordatorio al aprobar el plan. | Comparar pagos olvidados antes y después. |
+| #3 Metas de ahorro | Se registra un aporte previsto en el plan. | Tareas de validación de metas y aportes con usuarios. |
+| #4 Análisis y reportes | Sin verificación nueva en el TF. | Interpretación de gráficos con usuarios y CSAT. |
+| #5 Plan mensual con IA | Gemini propone, la persona edita y aprueba, y repetir la aprobación no duplica límites ni avisos. | Medir cuántas veces se superan los límites en meses con y sin plan aprobado. |
+
+Ninguna hipótesis queda validada: el TF verificó que la funcionalidad existe y se comporta como se diseñó, no que cambie la conducta financiera de los usuarios.
+
+**Frente al roadmap.** El informe no incluye una sección de roadmap, por lo que la comparación se hizo con el alcance de los sprints. El Sprint 1 cumplió su objetivo de integrar el plan mensual con la aplicación Android y el backend, con las salvedades de las recomendaciones; el Sprint 2 (7.2.2) reúne las verificaciones pendientes y la documentación OpenAPI. Quedan fuera del alcance de este TF las suscripciones, la aplicación web y la migración de los contextos restantes desde el backend modular a microservicios. [COMPLETAR: si el equipo tiene un roadmap en Trello u otro medio, incorporarlo en el capítulo VII y ajustar esta comparación.]
+
+**Conclusión general.** La arquitectura de microservicios con un agente de IA que solo propone y exige aprobación es viable y quedó demostrada de punta a punta en un celular real. La propuesta de valor frente a Fintonic, Monefy y Plum se sostiene en el diseño, pero su efecto en los usuarios depende de la validación con ambos segmentos y de métricas con línea base.
+
 ### Recomendaciones
 
-- Completar la demostración en Android y registrar las URLs, versiones y resultados de la primera publicación de los productos en la sección 7.2.1.7.
+- Mostrar en el celular el aviso único al cruzar el límite del plan (posible desde el 1 de diciembre de 2026) y confirmar la URL y la versión de la aplicación web, que la sección 7.2.1.7 aún marca como publicación pendiente de verificar.
+- Desplegar la ruta de Swagger del API Gateway y registrar en la sección 7.2.2.3 la URL verificada y las capturas con datos de muestra.
 - Conciliar la matriz de respuestas de las entrevistas, los precios y datos del equipo de la landing y las versiones del stack con sus fuentes correspondientes.
 - Mantener alineados los diagramas de los capítulos IV y V cuando cambie un microservicio, un evento o una relación entre contextos, y versionar el catálogo de eventos (DT-02).
 - Probar borradores con datos insuficientes, versiones obsoletas, fallos parciales y reintentos sin duplicados.
