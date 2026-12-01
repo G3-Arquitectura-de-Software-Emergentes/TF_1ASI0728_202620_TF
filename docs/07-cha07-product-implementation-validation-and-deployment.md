@@ -66,30 +66,31 @@ Para el control de versiones se usará Git, y GitHub como plataforma de alojamie
 
 Los nombres de los repositorios seguirán el formato usado en la versión anterior de Intiva (intiva-landing-page, intiva-web-application, intiva-mobile-application e intiva-api-platform). Todo el backend estará en un solo repositorio, con una carpeta por microservicio, además del API Gateway y la configuración de Docker Compose. Así, el equipo puede levantar todos los servicios juntos y revisar en un mismo *pull request* los cambios que afectan a más de uno.
 
-- Organización en GitHub: https://github.com/G3-Arquitectura-de-Software-Emergentes
-- Informe del proyecto: https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF
+- Organización en GitHub: [https://github.com/G3-Arquitectura-de-Software-Emergentes](https://github.com/G3-Arquitectura-de-Software-Emergentes)
+- Informe del proyecto: [https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF)
 
 
-| Repositorio | Contenido | Enlace |
-| --- | --- | --- |
-| Landing page | Sitio estático en Astro | https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page |
-| Aplicación móvil | Aplicación Android en Kotlin | https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application |
-| Aplicación web | Aplicación Vue | Pendiente de crear en la organización (`intiva-web-application`) |
-| Backend | Microservicios en Spring Boot (una carpeta por servicio), Spring Cloud Gateway y Docker Compose | https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform |
+| Repositorio      | Contenido                                                                                       | Enlace                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Landing page     | Sitio estático en Astro                                                                         | [https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page)             |
+| Aplicación móvil | Aplicación Android en Kotlin                                                                    | [https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application) |
+| Aplicación web   | Aplicación Vue                                                                                  | Pendiente de crear en la organización (`intiva-web-application`)                                                                                                           |
+| Backend          | Microservicios en Spring Boot (una carpeta por servicio), Spring Cloud Gateway y Docker Compose | [https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform)             |
+
 
 **Estrategia de ramas: GitFlow**
 
-Se seguirá el modelo GitFlow, propuesto por Vincent Driessen (https://nvie.com/posts/a-successful-git-branching-model/), porque separa el trabajo en curso de las versiones estables y permite que varios integrantes desarrollen funcionalidades al mismo tiempo sin afectar lo que ya está publicado.
+Se seguirá el modelo GitFlow, propuesto por Vincent Driessen ([https://nvie.com/posts/a-successful-git-branching-model/](https://nvie.com/posts/a-successful-git-branching-model/)), porque separa el trabajo en curso de las versiones estables y permite que varios integrantes desarrollen funcionalidades al mismo tiempo sin afectar lo que ya está publicado.
 
 - **main:** contiene solo versiones estables, listas para desplegarse. Cada integración a esta rama se marca con una etiqueta de versión.
 - **develop:** rama de integración. Aquí se juntan las funcionalidades terminadas antes de preparar una nueva versión.
-- **feature/\*:** parten de develop y contienen una sola funcionalidad. Se nombran en inglés y en *kebab-case*, según la funcionalidad o el microservicio. Por ejemplo: `feature/ai-monthly-plan`, `feature/household-invitations`. Al terminar, se integran a develop mediante un *pull request* revisado por otro integrante.
-- **release/\*:** parten de develop cuando se prepara una nueva versión. En ellas solo se corrigen detalles menores y se actualiza el número de versión antes de integrarla a main y a develop. Por ejemplo: `release/1.0.0`.
-- **hotfix/\*:** parten de main para corregir un error urgente en producción y se integran tanto a main como a develop. Por ejemplo: `hotfix/1.0.1`.
+- **feature/*:** parten de develop y contienen una sola funcionalidad. Se nombran en inglés y en *kebab-case*, según la funcionalidad o el microservicio. Por ejemplo: `feature/ai-monthly-plan`, `feature/household-invitations`. Al terminar, se integran a develop mediante un *pull request* revisado por otro integrante.
+- **release/*:** parten de develop cuando se prepara una nueva versión. En ellas solo se corrigen detalles menores y se actualiza el número de versión antes de integrarla a main y a develop. Por ejemplo: `release/1.0.0`.
+- **hotfix/*:** parten de main para corregir un error urgente en producción y se integran tanto a main como a develop. Por ejemplo: `hotfix/1.0.1`.
 
 **Versionado semántico**
 
-Para numerar las versiones se usará Semantic Versioning 2.0.0 (https://semver.org/), con el formato `MAJOR.MINOR.PATCH`:
+Para numerar las versiones se usará Semantic Versioning 2.0.0 ([https://semver.org/](https://semver.org/)), con el formato `MAJOR.MINOR.PATCH`:
 
 - **MAJOR:** cambios incompatibles con la versión anterior, por ejemplo, un cambio en un contrato de la API que obliga a actualizar los clientes.
 - **MINOR:** nuevas funcionalidades compatibles con la versión anterior.
@@ -99,7 +100,7 @@ Cada versión publicada en main se marcará con una etiqueta de Git, por ejemplo
 
 **Convenciones para los mensajes de commit**
 
-Los mensajes de commit seguirán la especificación Conventional Commits (https://www.conventionalcommits.org/en/v1.0.0/), con el formato `type(scope): description`. Se escribirán en inglés, en tiempo presente y en modo imperativo, y el *scope* indicará el microservicio o módulo afectado. Los tipos que se usarán son:
+Los mensajes de commit seguirán la especificación Conventional Commits ([https://www.conventionalcommits.org/en/v1.0.0/](https://www.conventionalcommits.org/en/v1.0.0/)), con el formato `type(scope): description`. Se escribirán en inglés, en tiempo presente y en modo imperativo, y el *scope* indicará el microservicio o módulo afectado. Los tipos que se usarán son:
 
 - **feat:** nueva funcionalidad.
 - **fix:** corrección de un error.
@@ -107,7 +108,6 @@ Los mensajes de commit seguirán la especificación Conventional Commits (https:
 - **refactor:** reestructuración del código sin cambiar su comportamiento.
 - **test:** creación o actualización de pruebas.
 - **chore:** cambios en la configuración, las dependencias o el proceso de construcción.
-
 
 ### 7.1.3. Source Code Style Guide & Conventions
 
@@ -121,7 +121,7 @@ En esta sección se presentan las convenciones de estilo que seguirá el equipo 
 
 **Backend: Java y Spring Boot**
 
-- Se sigue el Google Java Style Guide (https://google.github.io/styleguide/javaguide.html).
+- Se sigue el Google Java Style Guide ([https://google.github.io/styleguide/javaguide.html](https://google.github.io/styleguide/javaguide.html)).
 - Clases e interfaces en *PascalCase*; métodos y variables en *camelCase*; constantes en *UPPER_SNAKE_CASE*; paquetes en minúscula.
 - Las carpetas de los microservicios se nombran en *kebab-case* con el sufijo `-service`, por ejemplo `finances-service` o `agent-service`.
 - Cada microservicio organiza sus paquetes según las capas definidas en AD-02: `domain.model`, `domain.services`, `application.internal`, `infrastructure` e `interfaces.rest`.
@@ -131,27 +131,27 @@ En esta sección se presentan las convenciones de estilo que seguirá el equipo 
 
 **Aplicación móvil: Kotlin y Jetpack Compose**
 
-- Se siguen las Kotlin Coding Conventions (https://kotlinlang.org/docs/coding-conventions.html) y la guía de estilo de Kotlin para Android (https://developer.android.com/kotlin/style-guide).
-- Las funciones `@Composable` que dibujan interfaz se nombran en *PascalCase* como sustantivos, por ejemplo `TransactionCard` o `HomeScreen`, según las Compose API Guidelines (https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md).
+- Se siguen las Kotlin Coding Conventions ([https://kotlinlang.org/docs/coding-conventions.html](https://kotlinlang.org/docs/coding-conventions.html)) y la guía de estilo de Kotlin para Android ([https://developer.android.com/kotlin/style-guide](https://developer.android.com/kotlin/style-guide)).
+- Las funciones `@Composable` que dibujan interfaz se nombran en *PascalCase* como sustantivos, por ejemplo `TransactionCard` o `HomeScreen`, según las Compose API Guidelines ([https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md](https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md)).
 - El código se organiza por funcionalidad (por ejemplo, `transactions`, `savings`, `household`), y dentro de cada una se separan las capas de datos, dominio y presentación.
 - Los ViewModels terminan en `ViewModel` y los repositorios en `Repository`.
 
 **Aplicación web: Vue y JavaScript**
 
-- Se sigue la guía de estilo oficial de Vue (https://vuejs.org/style-guide/), con sus reglas esenciales y fuertemente recomendadas.
+- Se sigue la guía de estilo oficial de Vue ([https://vuejs.org/style-guide/](https://vuejs.org/style-guide/)), con sus reglas esenciales y fuertemente recomendadas.
 - Los componentes se nombran en *PascalCase* y con más de una palabra, por ejemplo `ExpenseChart.vue` o `ReportFilters.vue`.
 - Los *composables* empiezan con `use` (por ejemplo, `useReports`) y los stores de Pinia siguen el patrón `useXStore` (por ejemplo, `useAuthStore`).
 - Variables y funciones en *camelCase*; carpetas y archivos que no son componentes en *kebab-case*.
 
 **Landing page: Astro, HTML y CSS**
 
-- Para el marcado y los estilos se sigue el Google HTML/CSS Style Guide (https://google.github.io/styleguide/htmlcssguide.html).
+- Para el marcado y los estilos se sigue el Google HTML/CSS Style Guide ([https://google.github.io/styleguide/htmlcssguide.html](https://google.github.io/styleguide/htmlcssguide.html)).
 - Los componentes de Astro se nombran en *PascalCase* (por ejemplo, `HeroSection.astro`) y las páginas en *kebab-case*.
 - Los estilos se escriben con las clases utilitarias de Tailwind CSS, y los textos de cada idioma se guardan en archivos de traducción separados.
 
 **Pruebas de aceptación: Gherkin**
 
-- Se siguen las convenciones de la referencia oficial de Gherkin (https://cucumber.io/docs/gherkin/reference/).
+- Se siguen las convenciones de la referencia oficial de Gherkin ([https://cucumber.io/docs/gherkin/reference/](https://cucumber.io/docs/gherkin/reference/)).
 - Cada historia de usuario tiene un archivo `.feature` con sus escenarios, redactados desde el punto de vista del usuario y con la estructura Dado (*Given*), Cuando (*When*) y Entonces (*Then*), igual que en el Capítulo III.
 
 ### 7.1.4. Software Deployment Configuration
@@ -194,13 +194,15 @@ Integrar el recorrido del plan mensual con la aplicación Android y el backend d
 
 #### 7.2.1.2. Sprint Backlog 1
 
-| Trabajo | Alcance del incremento |
-| --- | --- |
-| US 032 · Plan mensual | Generar un borrador con Gemini, editar y aprobar una versión. Registrar aportes previstos y programar recordatorios. |
-| US 033 · Categorización | Sugerir una categoría para el registro de un gasto y permitir que el usuario la confirme antes de guardar. |
-| US 034 · Asistente financiero | Consultar el recuento y el total de gastos hormiga del mes en la PoC. |
-| US 035 · Seguimiento | Verificar el aviso de límite alcanzado tras registrar un gasto personal nuevo en PEN. |
+
+| Trabajo                         | Alcance del incremento                                                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| US 032 · Plan mensual           | Generar un borrador con Gemini, editar y aprobar una versión. Registrar aportes previstos y programar recordatorios.                                         |
+| US 033 · Categorización         | Sugerir una categoría para el registro de un gasto y permitir que el usuario la confirme antes de guardar.                                                   |
+| US 034 · Asistente financiero   | Consultar el recuento y el total de gastos hormiga del mes en la PoC.                                                                                        |
+| US 035 · Seguimiento            | Verificar el aviso de límite alcanzado tras registrar un gasto personal nuevo en PEN.                                                                        |
 | TS 023 · Aplicación idempotente | Guardar el límite en Finances, publicar el evento en RabbitMQ y comprobar que repetir la aprobación de la misma versión produce un solo aviso de aplicación. |
+
 
 #### 7.2.1.3. Development Evidence for Sprint Review
 
@@ -242,6 +244,19 @@ Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergent
 El Sprint 2 comenzó el 25 de noviembre de 2026. Al cierre del Sprint 1, el recorrido del plan mensual funcionaba en local, pero faltaban la interfaz de la aplicación, el aviso push en el celular, el backend publicado con HTTPS y el APK distribuido. El equipo repartió ese trabajo en cuatro frentes, uno por integrante, y ordenó sus dependencias: el backend debía estar estable antes del despliegue, y el APK de publicación necesitaba la URL HTTPS del gateway.
 
 **Objetivo del Sprint 2:** que una persona instale Intiva desde Firebase App Distribution y complete en su celular el plan mensual con IA, desde el borrador hasta el aviso push, contra el backend publicado. El objetivo se cumple si ese recorrido funciona en un celular real conectado al gateway HTTPS.
+
+| Dato | Valor |
+| --- | --- |
+| Fecha | 22/11/2026 |
+| Hora | 16:00 |
+| Lugar | Reunión virtual por Google Meet |
+| Preparada por | Solis Solis, Leonardo José |
+| Asistentes | Loli Ramirez, Camila Cristina · Meza Solórzano, Didier Sebastián · Solis Solis, Leonardo José · Rivera Ticllacuri, Omar Harold |
+| Sprint Review del Sprint 1 | Se recorrió el plan mensual con Gemini hasta la aprobación idempotente (7.2.1.5). Quedaron pendientes la interfaz de la aplicación, el aviso push en el celular, el backend publicado con HTTPS y el APK distribuido. |
+| Sprint Retrospective del Sprint 1 | Funcionó: las pruebas de la aplicación inicial. No funcionó: la IA, cuyas respuestas fallaron en algunos casos. Acuerdos: mejorar la IA, integrar los microservicios actualizados y evaluar n8n a futuro. |
+| Objetivo del Sprint 2 | Que una persona instale Intiva desde Firebase App Distribution y complete en su celular el plan mensual con IA, desde el borrador hasta el aviso push, contra el backend publicado. |
+| Velocity | 25 story points en el Sprint 1: US 032, US 033, US 034, US 035 y TS 023, de 5 puntos cada una según el Product Backlog del capítulo III |
+| Suma de story points del Sprint 2 | 31: US 032 (5), US 033 (5), US 034 (5), US 035 (5), TS 017 (3), TS 023 (5), TS 020 (1) y TS 021 (2) |
 
 #### 7.2.2.2. Sprint Backlog 2
 
@@ -298,6 +313,24 @@ Pasaron las tres pruebas del módulo PoC y las cinco pruebas nuevas del backend 
 | intiva-api-platform | feature/ai-plan-poc | 5ce69fb | fix(transactions): validate owners and repair amount edit test fixtures | 26/11/2026 |
 | Intiva-mobile-application | feature/ai-plan-poc | e1277f4 | test(auth): align signup fixtures with multipart registration | 30/11/2026 |
 
+
+Pruebas BDD en Gherkin (en español), ejecutadas con Cucumber-JVM sobre JUnit Platform, en la rama [feature/bdd-gherkin-tests](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/tree/feature/bdd-gherkin-tests/poc/src/test):
+
+| Historia | Archivo `.feature` | Escenarios |
+| --- | --- | --- |
+| US 033 · Categorización | `poc/src/test/resources/features/us033-categorizacion.feature` | Categoría sugerida, categoría ajena a la persona y tres solicitudes inválidas |
+| US 034 · Asistente financiero | `poc/src/test/resources/features/us034-asistente-financiero.feature` | Resumen de gastos hormiga, mes sin gastos y mes con formato inválido |
+| US 032, US 035 y TS 023 · Plan mensual | `poc/src/test/resources/features/us032-plan-mensual.feature` | Borrador sin límites aplicados, edición y versión obsoleta, aprobación repetida con un solo límite y un solo aviso, aviso único de límite alcanzado y acceso de otra persona |
+
+Los steps están en `PlanningSteps.java` y el ejecutor en `RunCucumberTest.java`, en `poc/src/test/java/com/resolum/intiva/poc/`. Los escenarios de US 033 y US 034 usan dobles de prueba; los de plan mensual usan PostgreSQL y se omiten si no está definida `INTIVA_TEST_DB`. Resultado de `mvn test` el 30 de noviembre de 2026: 13 escenarios, 8 aprobados, 5 omitidos por no haber base de datos de prueba y ninguno fallido. Los 5 con base de datos aún no se ejecutaron.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+| --- | --- | --- | --- | --- |
+| intiva-api-platform | feature/bdd-gherkin-tests | 3accbf5 | fix(gateway): route Swagger UI and OpenAPI docs to the legacy backend | 30/11/2026 |
+| intiva-api-platform | feature/bdd-gherkin-tests | 38812b2 | test(bdd): add Cucumber runner and dependencies | 30/11/2026 |
+| intiva-api-platform | feature/bdd-gherkin-tests | b10c461 | test(bdd): add Gherkin features for US 032, US 033, US 034, US 035 and TS 023 | 30/11/2026 |
+| intiva-api-platform | feature/bdd-gherkin-tests | 9930c6b | test(bdd): implement step definitions for the sprint features | 30/11/2026 |
+
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
 El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (build 1008), instalada desde Firebase App Distribution y conectada al gateway publicado en AWS. El video de evidencia muestra, con narración, los siguientes flujos de navegación:
@@ -308,7 +341,7 @@ El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (bui
 4. **Aprobación y aplicación del plan.** Al aprobar, el límite y el recordatorio quedan aplicados y la persona recibe el aviso dentro de la aplicación y como notificación push.
 5. **Consulta de límites.** Pantalla de límites del mes del plan, con el límite aprobado, lo gastado y lo disponible, y saldo actualizado en el inicio.
 
-[<img src="../assets/img/cap07/deployment-evidence-plan-aplicado-push.jpg" width="320" alt="Captura del video de evidencia de despliegue: plan aplicado y notificación push en el celular"/>](https://youtu.be/J-HCOQTsc5w)
+[<img src="../assets/img/cap07/deployment-evidence-plan-aplicado-push.jpg" width="320" alt="Captura del video de evidencia de despliegue: plan aplicado y notificación push en el celular"/>]([https://youtu.be/J-HCOQTsc5w](https://youtu.be/J-HCOQTsc5w))
 
 *Captura del video de evidencia (02:11): plan activo, límite de Alimentación aplicado y notificación push recibida en el celular. El video se reproduce desde el enlace de la captura. Fuente: elaboración propia.*
 
@@ -316,13 +349,6 @@ El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (bui
 
 *Captura del video de evidencia (01:40): borrador del plan mensual generado por el agente, con el límite propuesto editado antes de aprobar. Fuente: elaboración propia.*
 
-| Dato del video | Valor |
-| --- | --- |
-| Nombre del archivo | upc-pre-202620-si728-16363-balanza-deployment-evidence-tb2.mp4 |
-| Duración | 03:21, con narración en español (voz sintética) |
-| Dispositivo | Samsung Galaxy A34, aplicación 3.0.8 (build 1008) instalada desde Firebase App Distribution |
-| URL en Microsoft Stream | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQAU3ttesv-6QJ3wrLUs2kxSAev2c7hX6lyWG7ny6pTt9y8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RO0SUM) |
-| URL en YouTube (oculto) | [https://youtu.be/J-HCOQTsc5w](https://youtu.be/J-HCOQTsc5w) |
 
 Observaciones del recorrido: el saldo del inicio se actualiza con un movimiento de retraso hasta que se vuelve a cargar la pantalla, y el botón «Sugerir categoría con IA» solo se habilita cuando ya hay un monto escrito.
 
@@ -342,6 +368,16 @@ Los endpoints que usa la aplicación móvil están documentados en la sección C
 | GET /api/v1/plan-limits?month=AAAA-MM | Mes | Límites del titular con `planId`, `month`, `categoryId`, `categoryLabel`, `amount`, `spent`, `remaining` y `currency`. |
 | GET /api/v1/monthly-plans/{id} | — | Estado y resultado del límite. |
 | GET /api/v1/plan-notifications | — | Avisos del titular, cada uno con el ID del plan. |
+
+La documentación OpenAPI del backend modular usa springdoc-openapi y Swagger UI, con el esquema de seguridad `bearerAuth` (JWT). El 30 de noviembre de 2026 la ruta `https://intiva-g3.duckdns.org/swagger-ui/index.html` respondía 404, porque el gateway solo enrutaba `/api/v1/**` y los endpoints del agente y de Communications. Se agregó la ruta `legacy-openapi` (`/v3/api-docs/**`, `/swagger-ui.html`, `/swagger-ui/**` y `/webjars/**` hacia el backend modular) y una comprobación en `GatewayRoutesTest` (commit `3accbf5`, rama [feature/bdd-gherkin-tests](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/tree/feature/bdd-gherkin-tests)). Los endpoints de la tabla anterior pertenecen al agente y no están en esa documentación OpenAPI.
+
+| Dato | Valor |
+| --- | --- |
+| URL de la documentación desplegada | `https://intiva-g3.duckdns.org/swagger-ui/index.html` (pendiente de colocar tras el despliegue) |
+| Especificación OpenAPI | `https://intiva-g3.duckdns.org/v3/api-docs` (pendiente de colocar tras el despliegue) |
+| Estado | Cambio implementado en el repositorio; pendiente de desplegar y verificar en el servidor |
+
+Pendiente de colocar: capturas de Swagger UI con la interacción con datos de muestra (Authorize con el token, `POST /api/v1/authentication/sign-up`, `POST /api/v1/authentication/sign-in` y una consulta protegida con su respuesta 200).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
 | --- | --- | --- | --- | --- |
@@ -388,13 +424,15 @@ La validación busca comprobar si los dos segmentos entienden la propuesta de In
 
 **Apertura del moderador:** «Estamos evaluando Intiva, no tu desempeño. Usa la página como lo harías normalmente y cuéntame qué piensas al navegar. Si algo te confunde, dilo con confianza. ¿Nos autorizas a grabar la sesión para el informe del curso?».
 
-| Tarea | Consigna para leer | Evidencia que observar |
-| --- | --- | --- |
-| T1 · Landing, ambos segmentos | «Mira la página. ¿Para qué crees que sirve Intiva y dónde entrarías para probarla?» | Si identifica el propósito y encuentra el acceso sin ayuda. |
-| T2 · Registrar gasto, ambos segmentos | «Registra una compra de supermercado de S/ 48.90. Si no estás de acuerdo con la categoría sugerida, cámbiala.» | Si distingue sugerir de guardar y puede cambiar la categoría antes de registrar. |
-| T3 · Asistente, ambos segmentos | «Busca qué gastos pequeños se repiten y revisa cómo se relacionan con una meta de ahorro.» | Si encuentra el asistente y explica qué es una recomendación. |
-| T4 · Plan mensual, segmento 1 | «Mira cuánto podrías gastar en Comida el próximo mes y revisa qué pasa si tu límite es S/ 500.» | Si distingue S/ 580 proyectados de S/ 500 de límite y reconoce la diferencia de S/ 80. |
-| T4 · Plan mensual, segmento 2 | «Prepara un plan para el próximo mes. Revisa el límite de Comida, un aporte previsto de S/ 100 y un recordatorio para el día 15. Cambia un valor y aprueba la versión elegida.» | Si encuentra los controles, entiende cuándo se aplica el plan y distingue un aporte previsto de un movimiento de dinero. Si un control es estático, registrar la limitación del prototipo. |
+
+| Tarea                                 | Consigna para leer                                                                                                                                                              | Evidencia que observar                                                                                                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| T1 · Landing, ambos segmentos         | «Mira la página. ¿Para qué crees que sirve Intiva y dónde entrarías para probarla?»                                                                                             | Si identifica el propósito y encuentra el acceso sin ayuda.                                                                                                                                |
+| T2 · Registrar gasto, ambos segmentos | «Registra una compra de supermercado de S/ 48.90. Si no estás de acuerdo con la categoría sugerida, cámbiala.»                                                                  | Si distingue sugerir de guardar y puede cambiar la categoría antes de registrar.                                                                                                           |
+| T3 · Asistente, ambos segmentos       | «Busca qué gastos pequeños se repiten y revisa cómo se relacionan con una meta de ahorro.»                                                                                      | Si encuentra el asistente y explica qué es una recomendación.                                                                                                                              |
+| T4 · Plan mensual, segmento 1         | «Mira cuánto podrías gastar en Comida el próximo mes y revisa qué pasa si tu límite es S/ 500.»                                                                                 | Si distingue S/ 580 proyectados de S/ 500 de límite y reconoce la diferencia de S/ 80.                                                                                                     |
+| T4 · Plan mensual, segmento 2         | «Prepara un plan para el próximo mes. Revisa el límite de Comida, un aporte previsto de S/ 100 y un recordatorio para el día 15. Cambia un valor y aprueba la versión elegida.» | Si encuentra los controles, entiende cuándo se aplica el plan y distingue un aporte previsto de un movimiento de dinero. Si un control es estático, registrar la limitación del prototipo. |
+
 
 **Preguntas después de la demostración:** ¿Qué entendiste que hace Intiva? ¿En qué situación usarías lo que viste? ¿En qué parte esperabas encontrar la opción y qué te hizo dudar? Según el flujo: ¿cómo supiste que el gasto se guardó?, ¿cómo distinguiste lo gastado de lo proyectado?, o ¿qué crees que cambia cuando apruebas el plan? Si la persona usó el producto y quiere compartir su opinión: «¿Qué parte te resultó útil y por qué?». Grabar su respuesta espontánea; no dictarle un elogio.
 
@@ -408,27 +446,31 @@ Se presenta una ficha por segmento. Los resúmenes describen el contenido previs
 
 **Entrevista S1-01 — Valeria Ponce**
 
-| Evidencia | Datos de la entrevista |
-| --- | --- |
-| <img src="https://i.imgur.com/vH2KJPK.jpeg" width="240" alt="Captura de la entrevista a Valeria Ponce" /> | **Nombres y apellidos:** Valeria Ponce |
-| [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQC7Y5a1eaVXTYdJjgQ7sb7ZAfhdlSrSBVmGxQptKZN4Z8A?e=ueCAtH&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) | **Edad:** 21 años |
-| **Inicio:** | **Distrito:** San Juan de Miraflores |
-| **Duración:** | **Fecha:** |
-| | **Tarea:** Corrección de categoría |
-| | **Resumen:** El video está previsto para mostrar la revisión de un gasto de S/ 48.90, el cambio de categoría de «Otros» a «Alimentación» y la confirmación del guardado. También incluye la diferencia entre las compras pequeñas ya registradas y los S/ 580 estimados para Comida el próximo mes. |
+
+| Evidencia                                                                                                                                                                                                                                                                                                                            | Datos de la entrevista                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="https://i.imgur.com/vH2KJPK.jpeg" width="240" alt="Captura de la entrevista a Valeria Ponce" />                                                                                                                                                                                                                            | **Nombres y apellidos:** Valeria Ponce                                                                                                                                                                                                                                                              |
+| [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQC7Y5a1eaVXTYdJjgQ7sb7ZAfhdlSrSBVmGxQptKZN4Z8A?e=ueCAtH&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) | **Edad:** 21 años                                                                                                                                                                                                                                                                                   |
+| **Inicio:**                                                                                                                                                                                                                                                                                                                          | **Distrito:** San Juan de Miraflores                                                                                                                                                                                                                                                                |
+| **Duración:**                                                                                                                                                                                                                                                                                                                        | **Fecha:**                                                                                                                                                                                                                                                                                          |
+|                                                                                                                                                                                                                                                                                                                                      | **Tarea:** Corrección de categoría                                                                                                                                                                                                                                                                  |
+|                                                                                                                                                                                                                                                                                                                                      | **Resumen:** El video está previsto para mostrar la revisión de un gasto de S/ 48.90, el cambio de categoría de «Otros» a «Alimentación» y la confirmación del guardado. También incluye la diferencia entre las compras pequeñas ya registradas y los S/ 580 estimados para Comida el próximo mes. |
+
 
 #### Segmento 2: Responsables de la economía familiar
 
 **Entrevista S2-01 — Ricardo Medina**
 
-| Evidencia | Datos de la entrevista |
-| --- | --- |
-| <img src="https://i.imgur.com/ZRT9oXs.jpeg" width="240" alt="Captura de la entrevista a Ricardo Medina" /> | **Nombres y apellidos:** Ricardo Medina |
-| [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQDoZeeiDscdR5ru7_mLr5E2AUf8eux-DCYuAdaZsrbxEyE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xKqSjS) | **Edad:** 34 años |
-| **Inicio:** | **Distrito:** Chorrillos |
-| **Duración:** | **Fecha:** |
-| | **Tarea:** Presupuesto familiar |
-| | **Resumen:** El video está previsto para mostrar la revisión del presupuesto del hogar: S/ 580 proyectados frente a un límite de S/ 500 para Comida, el ajuste de un aporte previsto de S/ 100 a S/ 80 y la revisión del recordatorio de pago del día 15. El recorrido termina en la consulta del estado del plan tras aprobarlo. |
+
+| Evidencia                                                                                                                                                                                                                                                                                                                                 | Datos de la entrevista                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="https://i.imgur.com/ZRT9oXs.jpeg" width="240" alt="Captura de la entrevista a Ricardo Medina" />                                                                                                                                                                                                                                | **Nombres y apellidos:** Ricardo Medina                                                                                                                                                                                                                                                                                           |
+| [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQDoZeeiDscdR5ru7_mLr5E2AUf8eux-DCYuAdaZsrbxEyE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xKqSjS) | **Edad:** 34 años                                                                                                                                                                                                                                                                                                                 |
+| **Inicio:**                                                                                                                                                                                                                                                                                                                               | **Distrito:** Chorrillos                                                                                                                                                                                                                                                                                                          |
+| **Duración:**                                                                                                                                                                                                                                                                                                                             | **Fecha:**                                                                                                                                                                                                                                                                                                                        |
+|                                                                                                                                                                                                                                                                                                                                           | **Tarea:** Presupuesto familiar                                                                                                                                                                                                                                                                                                   |
+|                                                                                                                                                                                                                                                                                                                                           | **Resumen:** El video está previsto para mostrar la revisión del presupuesto del hogar: S/ 580 proyectados frente a un límite de S/ 500 para Comida, el ajuste de un aporte previsto de S/ 100 a S/ 80 y la revisión del recordatorio de pago del día 15. El recorrido termina en la consulta del estado del plan tras aprobarlo. |
+
 
 ### 7.3.3. Evaluaciones según heurísticas
 
@@ -447,25 +489,29 @@ Se presenta una ficha por segmento. Los resúmenes describen el contenido previs
 
 **Escala de severidad**
 
-| Nivel | Descripción |
-| --- | --- |
-| 1 | Superficial: afecta la presentación, pero la tarea se puede completar con normalidad. |
-| 2 | Menor: causa una duda o demora, pero existe una forma clara de continuar. |
-| 3 | Mayor: dificulta completar la tarea o puede llevar a una decisión equivocada. |
-| 4 | Muy grave: bloquea la tarea principal o puede provocar una acción difícil de revertir. |
+
+| Nivel | Descripción                                                                            |
+| ----- | -------------------------------------------------------------------------------------- |
+| 1     | Superficial: afecta la presentación, pero la tarea se puede completar con normalidad.  |
+| 2     | Menor: causa una duda o demora, pero existe una forma clara de continuar.              |
+| 3     | Mayor: dificulta completar la tarea o puede llevar a una decisión equivocada.          |
+| 4     | Muy grave: bloquea la tarea principal o puede provocar una acción difícil de revertir. |
+
 
 **Tabla de resumen**
 
 Los siguientes problemas son puntos por verificar en la versión evaluada. La severidad es preliminar y se ajustará según lo que ocurra al realizar la tarea.
 
-| N.º | Problema por verificar | Severidad | Heurística o principio | Recomendación |
-| --- | --- | ---: | --- | --- |
-| 1 | La sugerencia de categoría se confunde con un gasto guardado. | 2 | Usabilidad · Visibilidad del estado del sistema | Distinguir «Gasto sin guardar» de «Gasto registrado». |
-| 2 | La opción para cambiar la categoría queda lejos de la sugerencia. | 2 | Arquitectura de información · Encontrabilidad | Colocar «Cambiar» junto a la categoría sugerida. |
-| 3 | El monto proyectado puede leerse como un gasto ya realizado. | 3 | Usabilidad · Correspondencia con el mundo real | Mostrar el período junto al importe y distinguir «Ya gastado» de «Estimado para el próximo mes». |
-| 4 | El riesgo por categoría no se entiende si se expresa solo con color. | 2 | Diseño inclusivo · Información perceptible | Acompañar el color con texto, por ejemplo, «S/ 80 sobre el límite». |
-| 5 | El aporte previsto se puede interpretar como un débito inmediato. | 3 | Usabilidad · Prevención de errores | Indicar antes de aprobar que se guardará el monto previsto y que no se descontará dinero. |
-| 6 | Un error general no permite saber qué cambios del plan quedaron pendientes. | 3 | Usabilidad · Recuperación de errores | Mostrar el estado por acción y permitir reintentar solo las pendientes. |
+
+| N.º | Problema por verificar                                                      | Severidad | Heurística o principio                          | Recomendación                                                                                    |
+| --- | --------------------------------------------------------------------------- | ---------: | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 1   | La sugerencia de categoría se confunde con un gasto guardado.               | 2         | Usabilidad · Visibilidad del estado del sistema | Distinguir «Gasto sin guardar» de «Gasto registrado».                                            |
+| 2   | La opción para cambiar la categoría queda lejos de la sugerencia.           | 2         | Arquitectura de información · Encontrabilidad   | Colocar «Cambiar» junto a la categoría sugerida.                                                 |
+| 3   | El monto proyectado puede leerse como un gasto ya realizado.                | 3         | Usabilidad · Correspondencia con el mundo real  | Mostrar el período junto al importe y distinguir «Ya gastado» de «Estimado para el próximo mes». |
+| 4   | El riesgo por categoría no se entiende si se expresa solo con color.        | 2         | Diseño inclusivo · Información perceptible      | Acompañar el color con texto, por ejemplo, «S/ 80 sobre el límite».                              |
+| 5   | El aporte previsto se puede interpretar como un débito inmediato.           | 3         | Usabilidad · Prevención de errores              | Indicar antes de aprobar que se guardará el monto previsto y que no se descontará dinero.        |
+| 6   | Un error general no permite saber qué cambios del plan quedaron pendientes. | 3         | Usabilidad · Recuperación de errores            | Mostrar el estado por acción y permitir reintentar solo las pendientes.                          |
+
 
 ## 7.4. Video About-the-Product
 
@@ -475,31 +521,35 @@ El tono es el mismo que el de la marca: cercano, moderno y confiable. Se usan fr
 
 **Contenido del video**
 
-| Tiempo | Escena | Qué se muestra |
-| --- | --- | --- |
-| 00:00 – 00:06 | Gancho | Gastos cotidianos que reducen el saldo del mes: «…y el mes se acaba antes que la plata». |
-| 00:06 – 00:13 | Problema | Finanzas dispersas en hojas de Excel, notas del celular y pagos olvidados. |
-| 00:13 – 00:20 | Presentación | Logo de Intiva y propuesta de valor: «Tus finanzas, con un plan hecho para ti». |
-| 00:20 – 00:30 | Landing · Hero | Título principal y vista previa de la aplicación con la tarjeta «Intiva IA». |
-| 00:30 – 00:40 | Landing · Funcionalidades | Presupuesto inteligente, límites de gasto por categoría y metas en familia. |
-| 00:40 – 00:48 | Landing · Intiva IA | Sección «Un agente que planifica contigo»: plan del mes editable y botón «Aprobar plan». |
-| 00:48 – 00:54 | App · Inicio | Balance total, accesos a gasto e ingreso, límite mensual y actividad reciente. |
-| 00:54 – 01:08 | App · Categoría con IA | Registro de un gasto de S/ 48.90: la IA sugiere «Alimentación», el usuario la acepta y guarda. |
-| 01:08 – 01:14 | App · Gastos hormiga | Resumen del mes: 23 gastos pequeños que suman S/ 186.40. |
+
+| Tiempo        | Escena                              | Qué se muestra                                                                                                                                  |
+| ------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 00:00 – 00:06 | Gancho                              | Gastos cotidianos que reducen el saldo del mes: «…y el mes se acaba antes que la plata».                                                        |
+| 00:06 – 00:13 | Problema                            | Finanzas dispersas en hojas de Excel, notas del celular y pagos olvidados.                                                                      |
+| 00:13 – 00:20 | Presentación                        | Logo de Intiva y propuesta de valor: «Tus finanzas, con un plan hecho para ti».                                                                 |
+| 00:20 – 00:30 | Landing · Hero                      | Título principal y vista previa de la aplicación con la tarjeta «Intiva IA».                                                                    |
+| 00:30 – 00:40 | Landing · Funcionalidades           | Presupuesto inteligente, límites de gasto por categoría y metas en familia.                                                                     |
+| 00:40 – 00:48 | Landing · Intiva IA                 | Sección «Un agente que planifica contigo»: plan del mes editable y botón «Aprobar plan».                                                        |
+| 00:48 – 00:54 | App · Inicio                        | Balance total, accesos a gasto e ingreso, límite mensual y actividad reciente.                                                                  |
+| 00:54 – 01:08 | App · Categoría con IA              | Registro de un gasto de S/ 48.90: la IA sugiere «Alimentación», el usuario la acepta y guarda.                                                  |
+| 01:08 – 01:14 | App · Gastos hormiga                | Resumen del mes: 23 gastos pequeños que suman S/ 186.40.                                                                                        |
 | 01:14 – 01:30 | App · Plan mensual con agente de IA | Proyección de S/ 580 frente a un límite de S/ 500, aporte previsto de S/ 100 a S/ 80, recordatorio del día 15 y aprobación hasta «Plan activo». |
-| 01:30 – 01:38 | App · Metas y familia | Progreso de metas de ahorro e invitación al grupo familiar mediante código QR. |
-| 01:38 – 01:46 | Modelo de negocio | Planes de la landing: Gratuito (S/ 0) y Premium (S/ 14.90 al mes, mediante Google Play Billing). |
-| 01:46 – 02:12 | Testimonios | Fragmentos de las entrevistas de validación, uno por segmento objetivo, con subtítulos. |
-| 02:12 – 02:19 | Cierre | Logo y eslogan: «Controla tus finanzas, transforma tu vida». |
+| 01:30 – 01:38 | App · Metas y familia               | Progreso de metas de ahorro e invitación al grupo familiar mediante código QR.                                                                  |
+| 01:38 – 01:46 | Modelo de negocio                   | Planes de la landing: Gratuito (S/ 0) y Premium (S/ 14.90 al mes, mediante Google Play Billing).                                                |
+| 01:46 – 02:12 | Testimonios                         | Fragmentos de las entrevistas de validación, uno por segmento objetivo, con subtítulos.                                                         |
+| 02:12 – 02:19 | Cierre                              | Logo y eslogan: «Controla tus finanzas, transforma tu vida».                                                                                    |
+
 
 **Testimonios incluidos**
 
 Los testimonios son fragmentos de las entrevistas de validación registradas en la sección 7.3.2. Se transcriben las palabras de cada participante tal como aparecen subtituladas en el video.
 
-| Segmento | Participante | Tiempo en el video | Testimonio |
-| --- | --- | --- | --- |
-| Segmento 1: Integrantes de familias con problemas de gestión financiera | Valeria Ponce | 01:47 – 01:57 | «Bueno, yo elegiría la de registro con categoría. La usaría si puedo anotar una compra rápida y corregirlo sin tener que salir de la pantalla». |
-| Segmento 2: Responsables de la economía familiar | Ricardo Medina | 01:58 – 02:11 | «Normalmente separamos la plata al comienzo del mes, pero a veces recién en la última semana nos damos cuenta de que queda poco. Y me serviría revisar la proyección antes de decidir cuánto separar». |
+
+| Segmento                                                                | Participante   | Tiempo en el video | Testimonio                                                                                                                                                                                             |
+| ----------------------------------------------------------------------- | -------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Segmento 1: Integrantes de familias con problemas de gestión financiera | Valeria Ponce  | 01:47 – 01:57      | «Bueno, yo elegiría la de registro con categoría. La usaría si puedo anotar una compra rápida y corregirlo sin tener que salir de la pantalla».                                                        |
+| Segmento 2: Responsables de la economía familiar                        | Ricardo Medina | 01:58 – 02:11      | «Normalmente separamos la plata al comienzo del mes, pero a veces recién en la última semana nos damos cuenta de que queda poco. Y me serviría revisar la proyección antes de decidir cuánto separar». |
+
 
 **Capturas del video**
 
@@ -513,13 +563,15 @@ Los testimonios son fragmentos de las entrevistas de validación registradas en 
 
 **Datos del video**
 
-| Dato | Valor |
-| --- | --- |
-| Nombre del archivo | upc-pre-202620-si728-16363-balanza-about-the-product-tb2.mp4 |
-| Duración (timing) | 02:19 |
-| Formato | MP4 (H.264 y AAC), 1920 × 1080 px, 30 fps, horizontal |
-| Idioma | Español, con subtítulos en los testimonios |
-| Audio | Música original sin derechos de autor y audio de las entrevistas de validación |
-| URL en Microsoft Stream | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQDaOF-2QXVMTL5Lsp1VHpGhAZHPJ_Wm-agz1emzrTa1-Fk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=YFWbC4) |
-| URL en YouTube (incrustado en la landing page) | [https://youtu.be/YTV-Xf1Z5Mo](https://youtu.be/YTV-Xf1Z5Mo) |
+
+| Dato                                           | Valor                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombre del archivo                             | upc-pre-202620-si728-16363-balanza-about-the-product-tb2.mp4                                                                                                                                                                                                                                                                                       |
+| Duración (timing)                              | 02:19                                                                                                                                                                                                                                                                                                                                              |
+| Formato                                        | MP4 (H.264 y AAC), 1920 × 1080 px, 30 fps, horizontal                                                                                                                                                                                                                                                                                              |
+| Idioma                                         | Español, con subtítulos en los testimonios                                                                                                                                                                                                                                                                                                         |
+| Audio                                          | Música original sin derechos de autor y audio de las entrevistas de validación                                                                                                                                                                                                                                                                     |
+| URL en Microsoft Stream                        | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQDaOF-2QXVMTL5Lsp1VHpGhAZHPJ_Wm-agz1emzrTa1-Fk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=YFWbC4) |
+| URL en YouTube (incrustado en la landing page) | [https://youtu.be/YTV-Xf1Z5Mo](https://youtu.be/YTV-Xf1Z5Mo)                                                                                                                                                                                                                                                                                       |
+
 
