@@ -91,11 +91,15 @@ El registro de un movimiento involucra a dos servicios: `finances-service` (due�
 
 ### Diagramas C4 de contexto y contenedores
 
-El modelo C4 de referencia utilizado para alinear este capítulo corresponde al archivo Structurizr DSL de Intiva. La versión suministrada define explícitamente la vista maestra `Containers_Master_View`, que incluye los contenedores de frontend, API Gateway, los nueve *Bounded Contexts*, sus bases de datos, RabbitMQ, Redis y las integraciones externas. Las vistas de componentes y los diagramas dinámicos que aparecen en las secciones particulares de este capítulo constituyen el diseño táctico detallado de cada servicio; no forman parte de la vista maestra de contenedores suministrada y deben mantenerse sincronizados con ella cuando se actualice el workspace.
+Los diagramas de esta sección y de las secciones 5.X.5 provienen del workspace de Structurizr de Intiva y representan lo que hoy está implementado y desplegado. Los contextos de IAM, Profiles, Categories & Financial Accounts, Household y Analytics se ejecutan dentro del Legacy Backend. Finances, Savings y Communications están repartidos entre el Legacy Backend y un servicio extraído para el plan mensual, y AI Agent ya es un servicio independiente. Las tablas de clases y las explicaciones de cada contexto describen el diseño objetivo como microservicio, hacia el que avanza la migración.
 
-![Intiva System Context Diagram](../assets/img/cap05/context-dark.png)
+![Intiva System Context Diagram](../assets/img/cap04/c4-context.png)
 
-![Intiva Container Diagram](../assets/img/cap05/C4%20Containers.png)
+![Intiva Container Diagram](../assets/img/cap04/c4-containers-implemented.png)
+
+El API Gateway concentra el enrutamiento: Caddy le reenvía todo el tráfico público, y el componente `GatewayRoutes` envía las rutas explícitas del agente a AI Agent, los avisos del plan a Communications y el resto de `/api/v1/**` al Legacy Backend.
+
+![API Gateway Component Diagram](../assets/img/cap05/gateway-components.png)
 
 ---
 
@@ -153,7 +157,9 @@ Este contexto, desplegado como **`iam-service`**, gestiona el ciclo de vida de l
 
 ### 5.1.5. Bounded Context Software Architecture Component Level Diagrams
 
-![IAM Service Component Diagram](../assets/img/cap05/iam-components-dark.png)
+El diagrama muestra los componentes implementados hoy: este contexto se ejecuta dentro del Legacy Backend y guarda sus datos en la base `intiva_platform`. La explicación describe su diseño objetivo como microservicio independiente.
+
+![IAM Component Diagram](../assets/img/cap05/iam-components-implemented.png)
 
 **Explicación del diagrama:**
 El API Gateway enruta las solicitudes de autenticación y consulta a **`IAM REST Controllers`**, que las delega a **`IAM Application Services`**. Esta capa coordina los casos de uso apoyándose en **`IAM Domain Layer`**, e invoca a **`Security Adapters (BCrypt & JWT)`**, a **`Google OAuth2 Adapter`**, a **`IAM Redis Token Adapter`** y a **`IAM Persistence Repositories`** (PostgreSQL `iam_db`). Al registrar un usuario, el servicio de aplicación entrega el evento a **`Event Publisher (Outbox)`**, que lo publica en RabbitMQ.
@@ -221,7 +227,9 @@ Este contexto, desplegado como **`profiles-service`**, administra la informació
 
 ### 5.2.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Profiles Service Component Diagram](../assets/img/cap05/profiles-components-dark.png)
+El diagrama muestra los componentes implementados hoy: este contexto se ejecuta dentro del Legacy Backend y guarda sus datos en la base `intiva_platform`. La explicación describe su diseño objetivo como microservicio independiente.
+
+![Profiles Component Diagram](../assets/img/cap05/profiles-components-implemented.png)
 
 **Explicación del diagrama:**
 Las peticiones de perfil y tutorial llegan desde el API Gateway a **`Profiles REST Controllers`**. El evento `UserRegistered` llega desde RabbitMQ a **`User Registered Listener`**. Ambos delegan en **`Profiles Application Services`**, que aplica las reglas de **`Profiles Domain Layer`**. Los avatares se almacenan mediante **`Cloudinary Storage Adapter`** y los datos estructurados en PostgreSQL (`profiles_db`) mediante **`Profiles Persistence Repositories`**.
@@ -288,7 +296,9 @@ Este contexto, desplegado como **`catalog-accounts-service`**, administra el cat
 
 ### 5.3.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Categories & Financial Accounts Service Component Diagram](../assets/img/cap05/catalog-components-dark.png)
+El diagrama muestra los componentes implementados hoy: este contexto se ejecuta dentro del Legacy Backend y guarda sus datos en la base `intiva_platform`. La explicación describe su diseño objetivo como microservicio independiente.
+
+![Categories & Financial Accounts Component Diagram](../assets/img/cap05/categories-components-implemented.png)
 
 **Explicación del diagrama:**
 Las solicitudes de usuario llegan desde el API Gateway a **`Catalog REST Controllers`**; las consultas internas de `finances-service` y las lecturas del agente ingresan por **`Catalog Internal Controller`** y los controladores públicos respectivamente. El evento `UserRegistered` llega a **`User Registered Listener`**. Todos delegan en **`Catalog Application Services`**, que valida saldo, activación, versión e idempotencia en **`Catalog Domain Layer`**, persiste en PostgreSQL (`catalog_db`) mediante **`Catalog Persistence Repositories`** y publica `CategoryUpserted` mediante **`Event Publisher (Outbox)`**.
@@ -360,7 +370,11 @@ Este contexto, desplegado como **`finances-service`**, gestiona ingresos, gastos
 
 ### 5.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Finances Service Component Diagram](../assets/img/cap05/finances-components-dark.png)
+Hoy este contexto está repartido en dos contenedores. El primer diagrama muestra la parte que sigue en el Legacy Backend (transacciones, pagos recurrentes y límites de gasto) y el segundo, el servicio extraído (límites del plan y gastos personales reenviados por el Legacy Backend, con publicación de eventos de presupuesto en RabbitMQ). La explicación describe el diseño objetivo del contexto como un solo microservicio.
+
+![Finances Component Diagram — Legacy Backend](../assets/img/cap05/finances-legacy-components.png)
+
+![Finances Component Diagram — servicio extraído](../assets/img/cap05/finances-service-components.png)
 
 **Explicación del diagrama:**
 **`Finances REST Controllers`** recibe desde el API Gateway los movimientos, los límites (incluidos los que aplica el agente con un plan aprobado) y los pagos recurrentes, y los delega en **`Finances Application Services`**. Para registrar un movimiento, el servicio actúa como orquestador de la saga: verifica la pertenencia con Household y aplica el cargo en Categories & Financial Accounts mediante **`Outbound ACL Clients`**, con el identificador de la transacción como clave de idempotencia. Luego evalúa los límites con las reglas de **`Finances Domain Layer`**, persiste en `finances_db` y entrega los eventos a **`Event Publisher (Outbox)`**, que los publica en RabbitMQ. **`Payment Reminder Scheduler`** dispara los recordatorios de vencimiento y recupera las transacciones que quedaron en `PENDING`.
@@ -431,7 +445,11 @@ Coordina la creación y actualización de metas, valida las ventanas de modifica
 
 En esta sección se presenta el diagrama de componentes del contenedor **Financial Goals (Savings) Service**, con sus componentes internos y su integración con la base de datos, Household y RabbitMQ.
 
-![Financial Goals Component Diagram](../assets/img/cap05/savings-components-dark.png)
+Hoy este contexto está repartido en dos contenedores. El primer diagrama muestra la parte que sigue en el Legacy Backend (metas de ahorro y sus aportes) y el segundo, el servicio extraído (aportes previstos del plan, que se registran sin mover saldos). La explicación describe el diseño objetivo del contexto como un solo microservicio.
+
+![Savings Component Diagram — Legacy Backend](../assets/img/cap05/savings-legacy-components.png)
+
+![Savings Component Diagram — servicio extraído](../assets/img/cap05/savings-service-components.png)
 
 **Explicación del diagrama:**
 El componente **`Savings REST Controllers`** recibe las solicitudes HTTP desde el API Gateway y las delega a **`Savings Application Services`**. Esta capa aplica las reglas de negocio sobre los agregados `SavingGoal`, `GoalContribution` y `PlannedContribution` definidos en **`Savings Domain Layer`**. Antes de aceptar un aporte a una meta familiar, verifica la pertenencia mediante **`Household ACL Client`**. **`Savings Persistence Repositories`** guarda el estado en PostgreSQL (`savings_db`), **`Event Publisher (Outbox)`** publica los eventos de la meta en RabbitMQ y **`Goal Deadline Scheduler`** marca las metas vencidas.
@@ -497,7 +515,9 @@ Este contexto modela la colaboración financiera familiar (*Core Subdomain*): ge
 
 ### 5.6.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Household Service Component Diagram](../assets/img/cap05/household-components-dark.png)
+El diagrama muestra los componentes implementados hoy: este contexto se ejecuta dentro del Legacy Backend y guarda sus datos en la base `intiva_platform`. La explicación describe su diseño objetivo como microservicio independiente.
+
+![Household Component Diagram](../assets/img/cap05/household-components-implemented.png)
 
 **Explicación del diagrama:**
 **`Household REST Controllers`** atiende desde el API Gateway la gestión familiar y las invitaciones, mientras que **`Household Internal Controller`** atiende las verificaciones de membresía y rol que realizan los demás servicios (**AD-04**). Ambos delegan en **`Household Application Services`**, que hace cumplir las invariantes de rol, unicidad de miembro y vigencia de tokens definidas en **`Household Domain Layer`**. La persistencia se realiza en PostgreSQL (`household_db`) y los eventos de invitación se publican mediante **`Event Publisher (Outbox)`**.
@@ -568,7 +588,11 @@ En esta capa se modelan los agregados `Notification`, `NotificationDevice` y `Sc
 
 ### 5.7.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Communications Service Component Diagram](../assets/img/cap05/communications-components-dark.png)
+Hoy este contexto está repartido en dos contenedores. El primer diagrama muestra la parte que sigue en el Legacy Backend (notificaciones y envío push con Firebase Cloud Messaging) y el segundo, el servicio extraído (avisos del plan, recordatorios programados y solicitudes de envío push). La explicación describe el diseño objetivo del contexto como un solo microservicio.
+
+![Communications Component Diagram — Legacy Backend](../assets/img/cap05/communications-legacy-components.png)
+
+![Communications Component Diagram — servicio extraído](../assets/img/cap05/communications-service-components.png)
 
 **Explicación del diagrama:**
 **`Domain Events Listener`** recibe desde RabbitMQ los eventos de negocio de los demás servicios y los delega en **`Communications Application Services`**. Cuando se trata de un evento familiar, consulta los miembros activos mediante **`Household ACL Client`**. El servicio construye y persiste la `Notification` en `communications_db`, obtiene los tokens activos y utiliza **`Firebase Messaging Adapter`** para enviar la alerta a FCM. Si el envío falla, conserva la alerta in-app y registra el resultado controlado; los tokens inválidos se desactivan. **`Notifications & Devices Controllers`** sirven la bandeja y el registro de dispositivos a las aplicaciones cliente.
@@ -639,7 +663,9 @@ Implementa *cache-aside* sobre Redis (**AD-11**, Scenario 5 de la sección 4.1.5
 
 ### 5.8.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Analytics Service Component Diagram](../assets/img/cap05/analytics-components-dark.png)
+El diagrama muestra los componentes implementados hoy: este contexto se ejecuta dentro del Legacy Backend y guarda sus datos en la base `intiva_platform`. La explicación describe su diseño objetivo como microservicio independiente.
+
+![Analytics Component Diagram](../assets/img/cap05/analytics-components-implemented.png)
 
 **Explicación del diagrama:**
 Cuando la persona usuaria abre el *dashboard*, el API Gateway enruta la petición a **`Analytics REST Controllers`**, que invoca a **`Analytics Application Services`**. Siguiendo *cache-aside* (**AD-11**), el servicio consulta primero a **`Analytics Redis Cache Adapter`**; si no hay resumen vigente, agrega los datos desde **`Projection Repositories`** (`analytics_db`), calcula las métricas con **`Analytics Domain Layer`**, guarda el resultado con TTL y responde. En paralelo, **`Projection Event Listeners`** reciben los eventos de RabbitMQ, actualizan las proyecciones e invalidan la caché del titular afectado.
@@ -776,7 +802,9 @@ El `ownerType` y el `ownerId` **no figuran como parámetros**: los fija `ToolArg
 
 ### 5.9.5. Bounded Context Software Architecture Component Level Diagrams
 
-![AI Agent Service Component Diagram](../assets/img/cap05/agent-components-dark.png)
+El diagrama muestra el servicio AI Agent implementado: `AgentController` valida y orquesta los planes, `GeminiPlanner` arma las instrucciones y valida las respuestas de Gemini, `GeminiPlanner.ProjectionTools` es la herramienta de solo lectura que el modelo consulta, y `LegacyClient` lee del Legacy Backend la información autorizada de la persona. La explicación describe el diseño objetivo del servicio.
+
+![AI Agent Component Diagram](../assets/img/cap05/agent-components-implemented.png)
 
 **Explicación del diagrama:**
 **`Agent REST Controllers`** recibe desde el API Gateway las solicitudes del plan, las sugerencias de categoría y las consultas al asistente, y las delega en **`Agent Application Services`**. Estos verifican la cuota y, para preparar un borrador, usan **`Plan Orchestrator`**, que invoca a **`Spring AI Gemini Adapter`** y ejecuta las herramientas de lectura mediante **`Tool Gateway (read)`**, que consulta Catalog, Analytics, Finances y Savings con el JWT de la persona. Los planes, versiones y acciones se guardan en `agent_db` mediante **`Agent Persistence Repositories`**. Cuando la persona aprueba una versión, **`Plan Action Gateway`** aplica cada acción en Finances, Savings o Communications con su clave idempotente, y **`Event Publisher (Outbox)`** publica `MonthlyPlanActivated` en RabbitMQ. **`Agent Domain Layer`** concentra las reglas de versión, aprobación y estado de cada acción.

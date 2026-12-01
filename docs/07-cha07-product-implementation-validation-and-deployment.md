@@ -42,7 +42,7 @@ En esta sección se definen las herramientas, prácticas y convenciones que usar
 - **Spring Cloud Gateway:** será el API Gateway, el único punto de entrada para la aplicación móvil y la aplicación web. Enrutará cada petición al microservicio correspondiente según su ruta (`/api/v1/{recurso}`), sin exponer directamente los servicios internos. Se escogió porque es parte del ecosistema Spring y se configura igual que el resto de microservicios.
 - **RabbitMQ:** será el message broker para la comunicación asíncrona. Cuando un servicio necesita una respuesta para continuar, llama por REST a otro servicio; cuando solo avisa que algo pasó (por ejemplo, que se registró un gasto), publica un evento en RabbitMQ y los servicios interesados lo procesan después.
 - **Docker y Docker Compose:** cada microservicio se empaquetará en una imagen Docker. Con Docker Compose el equipo levantará en local los servicios, el gateway, PostgreSQL, Redis y RabbitMQ con un solo comando, en una red interna.
-- No se usará un servidor de descubrimiento de servicios como Eureka, porque la red interna de Docker en local y Azure Container Apps en la nube ya resuelven los servicios por su nombre.
+- No se usará un servidor de descubrimiento de servicios como Eureka, porque la red interna de Docker ya resuelve los servicios por su nombre, tanto en local como en el servidor de AWS.
 
 **Software Documentation**
 
@@ -156,17 +156,20 @@ En esta sección se presentan las convenciones de estilo que seguirá el equipo 
 
 ### 7.1.4. Software Deployment Configuration
 
-Para desplegar Intiva se usarán servicios en la nube que publican cada producto a partir de su repositorio en GitHub. Así, cada versión estable queda disponible para los usuarios sin que el equipo tenga que configurar servidores manualmente para cada cambio.
+La landing, la aplicación web y la aplicación móvil se publican a partir de su repositorio en GitHub, sin pasos manuales para cada cambio. El backend se despliega en una máquina virtual de AWS que administra el equipo, con los mismos archivos de Docker Compose que se usan en local.
 
 **Herramientas**
 
 - **Landing page: Vercel.** Vercel se conecta al repositorio de la landing, construye el sitio de Astro y publica una nueva versión cada vez que se integra un cambio en main. También genera una vista previa por cada *pull request*, lo que permite revisar los cambios antes de publicarlos.
 - **Aplicación web: Vercel.** La aplicación Vue se publicará del mismo modo, con la URL del API Gateway configurada como variable de entorno del proyecto.
 - **Aplicación móvil: Firebase App Distribution.** Un flujo de GitHub Actions compilará y firmará el APK cada vez que se suba una rama `release/*` y lo enviará a Firebase App Distribution, desde donde los integrantes y los usuarios de prueba podrán instalarlo (TS 021).
-- **Microservicios: Azure Container Apps.** Cada microservicio y el API Gateway se desplegarán como contenedores en Azure Container Apps (TS 020). Este servicio ejecuta las imágenes Docker, resuelve los nombres de los servicios en su red interna y permite que solo el gateway quede expuesto a internet.
-- **Base de datos: Azure Database for PostgreSQL.** Un servidor gestionado alojará la base de datos de cada microservicio.
-- **Caché: Redis Cloud.** Se mantiene como servicio gestionado para la caché (TS 022).
-- **Proveedor de IA: Gemini API.** No requiere despliegue propio. El microservicio del agente se conecta a la API con su clave, guardada como secreto en Azure.
+- **Microservicios: máquina virtual en AWS con Docker Compose.** Los microservicios, el API Gateway, PostgreSQL, RabbitMQ y Redis corren como contenedores en una sola máquina virtual de AWS (TS 020). La red interna de Docker resuelve los servicios por su nombre, y el gateway solo escucha en la interfaz local del servidor.
+- **Proxy inverso y HTTPS: Caddy.** Caddy atiende los puertos 80 y 443, obtiene y renueva automáticamente el certificado TLS de Let's Encrypt y reenvía las peticiones al API Gateway. Las peticiones por HTTP se redirigen a HTTPS (C-09).
+- **Dominio: DuckDNS.** El subdominio gratuito `intiva-g3.duckdns.org` apunta a la IP pública del servidor. La URL del gateway es `https://intiva-g3.duckdns.org/api/v1/`.
+- **Base de datos: PostgreSQL.** Un servidor PostgreSQL en contenedor aloja la base de datos de cada microservicio. Sus datos se guardan en volúmenes de Docker, que se conservan al actualizar los contenedores.
+- **Caché: Redis.** Corre como contenedor en el mismo servidor. Redis Cloud (TS 022) queda como opción gestionada si la carga lo requiere.
+- **Proveedor de IA: Gemini API.** No requiere despliegue propio. El microservicio del agente se conecta a la API con su clave, guardada como variable de entorno del servidor. El modelo configurado es `gemini-3.1-flash-lite`.
+- **Notificaciones push: Firebase Cloud Messaging.** El proyecto de Firebase `intiva-emergentes` envía los avisos al celular. La cuenta de servicio se carga en el servidor como variable de entorno y nunca se sube al repositorio.
 
 **Prueba de concepto local**
 
@@ -178,8 +181,8 @@ La PoC local usa Docker Compose y ejecuta AI Agent, Finances, Savings y Communic
 2. Al preparar una versión, se crea una rama `release/x.y.z`, se verifica su funcionamiento y se integra a main con su etiqueta de versión.
 3. Vercel detecta el cambio en main y publica automáticamente la landing page y la aplicación web.
 4. Al subir la rama `release/*` de la aplicación móvil, GitHub Actions genera el APK y lo distribuye mediante Firebase App Distribution.
-5. Se construyen las imágenes Docker de los microservicios y del API Gateway, y se despliegan en Azure Container Apps con sus variables de entorno (conexión a Azure Database for PostgreSQL, Redis, RabbitMQ y clave de la Gemini API).
-6. Los clientes (aplicación móvil y aplicación web) se comunican con los servicios únicamente mediante HTTPS a través del API Gateway.
+5. En la máquina virtual de AWS se descarga la versión de main de la API y se ejecuta `docker compose --env-file .env.poc -f compose.poc.yml up -d --build`, que reconstruye y recrea los contenedores que cambiaron. El archivo `.env.poc` guarda en el servidor las contraseñas de las bases, la clave de Gemini API y las credenciales de Firebase, y queda fuera de Git.
+6. Los clientes (aplicación móvil y aplicación web) se comunican con los servicios únicamente mediante HTTPS: Caddy recibe la petición y la reenvía al API Gateway.
 
 ## 7.2. Solution Implementation
 
@@ -217,9 +220,87 @@ La [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/i
 
 #### 7.2.1.7. Software Deployment Evidence for Sprint Review
 
-En este Sprint se completó la cadena de despliegue de la aplicación móvil y se verificó en un celular real contra el API Gateway publicado con HTTPS. El trabajo cubrió cuatro frentes: la configuración del proyecto de Firebase (`intiva-emergentes`) con la aplicación Android registrada; la configuración del repositorio móvil en GitHub, con variables y secretos para el flujo de GitHub Actions; la compilación firmada del APK de publicación apuntando al gateway HTTPS; y su distribución por Firebase App Distribution a una cuenta de prueba. La URL del gateway se guarda como variable del repositorio (`INTIVA_GATEWAY_URL`) y el flujo se detiene si no es una URL HTTPS válida.
+Al cierre del Sprint 1, la integración se comprobó en local. La publicación del backend con HTTPS y la distribución de la aplicación móvil se completaron en el Sprint 2 (sección 7.2.2.7).
 
-El video de evidencia muestra, con narración, los siguientes flujos de navegación en la aplicación instalada desde App Distribution:
+| Entorno o producto | Estado al cierre del Sprint 1 | Evidencia o actividad pendiente |
+| --- | --- | --- |
+| Backend local con Docker Compose | Verificado | El gateway respondió en el puerto 18080 y se ejecutó la prueba de la sección 7.2.1.5 con PostgreSQL y RabbitMQ. |
+| Android local | Compilado | Se generó el APK de depuración con Firebase y la URL del gateway local. Quedó pendiente instalarlo y verificar el recorrido en pantalla. |
+| Backend en la nube | Pendiente de publicación | Publicar el gateway con HTTPS y registrar la URL, la versión desplegada y una comprobación de disponibilidad. |
+| Aplicación móvil de distribución | Pendiente de publicación | Generar una compilación que use el gateway HTTPS y registrar su versión y enlace de Firebase App Distribution. |
+| Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
+| Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
+
+#### 7.2.1.8. Team Collaboration Insights during Sprint
+
+Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commits/feature/ai-plan-poc/) y [Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/commits/feature/ai-plan-poc/) permiten revisar los cambios de implementación por rama.
+
+### 7.2.2. Sprint 2
+
+#### 7.2.2.1. Sprint Planning 2
+
+El Sprint 2 comenzó el 25 de noviembre de 2026. Al cierre del Sprint 1, el recorrido del plan mensual funcionaba en local, pero faltaban la interfaz de la aplicación, el aviso push en el celular, el backend publicado con HTTPS y el APK distribuido. El equipo repartió ese trabajo en cuatro frentes, uno por integrante, y ordenó sus dependencias: el backend debía estar estable antes del despliegue, y el APK de publicación necesitaba la URL HTTPS del gateway.
+
+**Objetivo del Sprint 2:** que una persona instale Intiva desde Firebase App Distribution y complete en su celular el plan mensual con IA, desde el borrador hasta el aviso push, contra el backend publicado. El objetivo se cumple si ese recorrido funciona en un celular real conectado al gateway HTTPS.
+
+#### 7.2.2.2. Sprint Backlog 2
+
+| Frente | Responsable | Alcance del incremento |
+| --- | --- | --- |
+| Aplicación móvil e interfaz | Loli Ramirez, Camila Cristina | Plan financiero en una sola pantalla (generar, editar, descartar, aprobar y aplicar), sugerencia de categoría con IA al registrar un gasto, tarjeta del agente en el inicio y etiqueta «(IA)» en los movimientos (US 032, US 033). |
+| Backend, mensajería y notificaciones | Meza Solórzano, Didier Sebastián | Prompts en UTF-8, descarte de borradores con control de versión, límites del plan expuestos por el gateway, ingresos previstos opcionales, gastos hormiga por categoría y aviso push del plan con reintentos (US 032, US 034, US 035, TS 017, TS 023). |
+| Despliegue e integración | Solis Solis, Leonardo José | Backend publicado en una máquina virtual de AWS con Caddy y HTTPS, y credenciales de Firebase y modelo de Gemini configurados en el servidor (TS 020). |
+| APK, pruebas y demo | Rivera Ticllacuri, Omar Harold | Variables y secretos del flujo de GitHub Actions, APK firmado y distribuido por Firebase App Distribution, prueba en un celular real y video de evidencia (TS 021). |
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+En este Sprint, la API incorporó el descarte de borradores, la consulta de límites del plan por el gateway, los ingresos previstos, el desglose de gastos hormiga y el envío push de los avisos del plan. La aplicación Android adoptó la interfaz del plan financiero en una sola pantalla y se conectó al proyecto de Firebase del equipo. Los commits están en las ramas [feature/ai-plan-poc de la API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/tree/feature/ai-plan-poc), [feature/ai-plan-poc de Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/tree/feature/ai-plan-poc) y [main de la landing](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page/tree/main).
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+| --- | --- | --- | --- | --- |
+| intiva-api-platform | feature/ai-plan-poc | 3b3f961 | fix(agent): restore UTF-8 prompts and validation messages | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | a9554d9 | feat(plan): discard owned drafts with version checks | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | 6f6d4bf | feat(finances): expose authenticated monthly plan budgets through the gateway | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | 08c2795 | feat(insights): return small expense totals by category | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | eaea52d | feat(transactions): persist and return AI categorization metadata | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | bab2381 | feat(agent): include optional expected income in monthly plans | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | 53e5524 | feat(communications): retry plan push delivery through the legacy Firebase bridge | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | dfaa042 | fix(gemini): default to stable Gemini 3.1 Flash Lite | 28/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | 64c187a | fix(push): retire tokens from the previous Firebase project | 30/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | f841395 | feat: add AI Agent feature. | 25/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | ae3106e | feat: update screen appearance. | 25/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | cad7a51 | feat(android): preserve accepted AI categories and label transactions | 26/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | 18b49f2 | feat(android): connect draft discard and expected income to the agent | 26/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | af40931 | feat(android): display approved plan budgets by month | 26/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | 284c1f4 | feat(firebase): connect Android to the team's Firebase project | 30/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | e3bd251 | ci(android): configure restricted Firebase release distribution | 30/11/2026 |
+| intiva-landing-page | main | 68efeeb | feat: update content. | 25/11/2026 |
+| intiva-landing-page | main | c7cdf82 | feat: remove redirection | 30/11/2026 |
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+Las pruebas automatizadas del Sprint cubren los contratos del plan, el envío push y la categorización con IA. Se ejecutaron en local el 26 de noviembre de 2026, según la [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/blob/feature/ai-plan-poc/poc/README.md).
+
+| Prueba | Tipo | Qué comprueba |
+| --- | --- | --- |
+| `PlanPersistenceTest` | Integración con PostgreSQL de prueba | Aprobar dos veces la misma versión deja un solo límite, un solo aporte previsto y un solo recordatorio, aunque se pierda la confirmación o se repita la entrega al consumidor. |
+| `PlanPushDeliveryTest` | Integración con PostgreSQL y un servidor HTTP de prueba | Los avisos del plan se reintentan cuando falla el envío. |
+| `GatewayRoutesTest` | Integración | Enrutamiento del gateway hacia los servicios de la PoC. |
+| `PlanPushControllerTest` | Controlador con Firebase simulado | Autenticación de la ruta interna, recibos de envío y desactivación de tokens inválidos. |
+| `TransactionAiCategorizationTest` | Dominio | El gasto conserva la marca de la categoría sugerida por IA. |
+| `verify_local_flow.py` | Recorrido de extremo a extremo contra el gateway | Descarte repetido, aislamiento entre usuarios, versiones obsoletas, ingresos previstos, desglose por categoría, marca IA y aprobación con RabbitMQ detenido sin avisos duplicados. Terminó en `PASS`. |
+
+Pasaron las tres pruebas del módulo PoC y las cinco pruebas nuevas del backend anterior. Tras corregir los casos de `TransactionTests`, la ejecución conjunta de esas clases terminó con 17 pruebas aprobadas.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+| --- | --- | --- | --- | --- |
+| intiva-api-platform | feature/ai-plan-poc | 3768350 | test(poc): cover plan contracts, push retries, reminders, and broker recovery | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | 5ce69fb | fix(transactions): validate owners and repair amount edit test fixtures | 26/11/2026 |
+| Intiva-mobile-application | feature/ai-plan-poc | e1277f4 | test(auth): align signup fixtures with multipart registration | 30/11/2026 |
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (build 1008), instalada desde Firebase App Distribution y conectada al gateway publicado en AWS. El video de evidencia muestra, con narración, los siguientes flujos de navegación:
 
 1. **Registro e ingreso a la aplicación.** Inicio de sesión con una cuenta nueva y guía de bienvenida de cinco pasos para registrar el primer ingreso (categoría Salario).
 2. **Registro de gastos con categoría sugerida por IA.** Alta de un gasto con descripción, monto y categoría, y uso de «Sugerir categoría con IA», que solo propone: el gasto no se guarda hasta que la persona confirma.
@@ -243,21 +324,54 @@ El video de evidencia muestra, con narración, los siguientes flujos de navegaci
 | URL en Microsoft Stream | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQAU3ttesv-6QJ3wrLUs2kxSAev2c7hX6lyWG7ny6pTt9y8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RO0SUM) |
 | URL en YouTube (oculto) | [https://youtu.be/J-HCOQTsc5w](https://youtu.be/J-HCOQTsc5w) |
 
+Observaciones del recorrido: el saldo del inicio se actualiza con un movimiento de retraso hasta que se vuelve a cargar la pantalla, y el botón «Sugerir categoría con IA» solo se habilita cuando ya hay un monto escrito.
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+Los endpoints que usa la aplicación móvil están documentados en la sección Contrato de la [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/blob/feature/ai-plan-poc/poc/README.md). Todos pasan por el gateway en `https://intiva-g3.duckdns.org/api/v1/` y requieren el token de la sesión: sin él, el gateway responde 401. El servidor obtiene el titular a partir del token y nunca del cuerpo de la solicitud.
+
+| Método y ruta | Solicitud | Respuesta |
+| --- | --- | --- |
+| POST /api/v1/category-suggestions | `description`, `amount`, `currency=PEN` | `SUGGESTED` con ID y nombre del catálogo activo, o `UNAVAILABLE`. No registra un gasto. |
+| GET /api/v1/financial-insights?month=AAAA-MM | Mes | Cantidad y total de gastos de hasta S/ 10 y `categories` con `categoryId`, `label` y `total`. |
+| POST /api/v1/monthly-plans | `month` y `expectedIncome` opcional en PEN | Borrador con ID, versión, explicación, ingreso declarado y propuesta de límite. |
+| GET /api/v1/planning-goals | — | Metas personales activas en PEN. |
+| PATCH /api/v1/monthly-plans/{id} | `version`, `proposedLimit` y, opcionalmente, `goalId` con `contribution`, o `reminderDate` con `reminderLabel` | Borrador con nueva versión, o 409 si la versión no coincide. |
+| POST /api/v1/monthly-plans/{id}/approve | `version` | Estado de aplicación. Repetir la aprobación de la misma versión es seguro. |
+| POST /api/v1/monthly-plans/{id}/discard | `version` | Estado `DISCARDED` para un borrador propio. Repetir el descarte es seguro. Un plan aplicado o en aplicación devuelve 409. |
+| GET /api/v1/plan-limits?month=AAAA-MM | Mes | Límites del titular con `planId`, `month`, `categoryId`, `categoryLabel`, `amount`, `spent`, `remaining` y `currency`. |
+| GET /api/v1/monthly-plans/{id} | — | Estado y resultado del límite. |
+| GET /api/v1/plan-notifications | — | Avisos del titular, cada uno con el ID del plan. |
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+| --- | --- | --- | --- | --- |
+| intiva-api-platform | feature/ai-plan-poc | 09a3ba2 | docs(poc): document mobile contracts and Firebase delivery setup | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | d3b58f9 | docs(poc): record verified Gemini flow and RabbitMQ recovery | 26/11/2026 |
+| intiva-api-platform | feature/ai-plan-poc | f7c3e28 | docs(poc): add demo script for the AI monthly plan | 29/11/2026 |
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+El backend se publicó en una máquina virtual de AWS. Allí corren con Docker Compose (`compose.poc.yml`) el API Gateway, los servicios AI Agent, Finances, Savings y Communications, el backend modular anterior, PostgreSQL, RabbitMQ y Redis. Caddy recibe el tráfico de internet con un certificado de Let's Encrypt para `intiva-g3.duckdns.org` y lo reenvía al gateway, que solo escucha en la interfaz local del servidor. Al cambiar el proyecto de Firebase, se cargaron sus credenciales en el entorno del servidor, se desplegó la versión actualizada de la API y se recrearon los contenedores `legacy` y `communications`.
+
+En este Sprint se completó la cadena de despliegue de la aplicación móvil y se verificó en un celular real contra el API Gateway publicado con HTTPS. El trabajo cubrió cuatro frentes: la configuración del proyecto de Firebase (`intiva-emergentes`) con la aplicación Android registrada; la configuración del repositorio móvil en GitHub, con variables y secretos para el flujo de GitHub Actions; la compilación firmada del APK de publicación apuntando al gateway HTTPS; y su distribución por Firebase App Distribution a una cuenta de prueba. La URL del gateway se guarda como variable del repositorio (`INTIVA_GATEWAY_URL`) y el flujo se detiene si no es una URL HTTPS válida.
+
 | Entorno o producto | Estado | Evidencia |
 | --- | --- | --- |
-| Backend local con Docker Compose | Verificado | El gateway respondió en el puerto 18080 y se ejecutó la prueba de la sección 7.2.1.5 con PostgreSQL y RabbitMQ. |
-| API Gateway con HTTPS | Verificado | Disponible en `https://intiva-g3.duckdns.org/api/v1/`: `GET /health` responde 200 y una ruta protegida sin sesión responde 401. Es el destino configurado en la compilación de publicación. |
+| API Gateway con HTTPS | Verificado | Disponible en `https://intiva-g3.duckdns.org/api/v1/`. `GET /health` responde 200 y una ruta protegida sin sesión responde 401. Una petición por HTTP se redirige a HTTPS con estado 308. El certificado lo emite Let's Encrypt (comprobado el 30/11/2026). |
+| Backend en AWS | Desplegado | Máquina virtual con Docker Compose y Caddy como proxy inverso. Modelo de Gemini `gemini-3.1-flash-lite` y push con el proyecto de Firebase `intiva-emergentes`. |
 | Flujo de GitHub Actions de la aplicación móvil | Verificado | Se ejecutó dos veces con disparo manual: sin publicar, para obtener el APK firmado (artefacto `intiva-release-7`), y publicando, para enviarlo a Firebase. Ambas ejecuciones terminaron en verde. |
 | Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.8 (build 1008) en el proyecto `intiva-emergentes`, con invitación a una cuenta de prueba. |
 | Aplicación móvil en celular real | Verificado en parte | Recorrido completo hasta la aprobación del plan y la notificación push recibida. Queda pendiente mostrar en el celular el aviso único al cruzar el límite: el plan es de diciembre y esa prueba solo es posible desde el 1 de diciembre. |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
 | Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
 
-Observaciones del recorrido: el saldo del inicio se actualiza con un movimiento de retraso hasta que se vuelve a cargar la pantalla, y el botón «Sugerir categoría con IA» solo se habilita cuando ya hay un monto escrito.
+El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
-#### 7.2.1.8. Team Collaboration Insights during Sprint
+#### 7.2.2.8. Team Collaboration Insights during Sprint
 
-Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commits/feature/ai-plan-poc/) y [Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/commits/feature/ai-plan-poc/) permiten revisar los cambios de implementación por rama.
+Entre el 25 y el 30 de noviembre de 2026, el equipo trabajó sobre la rama `feature/ai-plan-poc` de la API y del repositorio móvil, y sobre `main` en la landing. Didier Meza concentró los cambios del backend (16 commits en la API y 8 en el repositorio móvil). Camila Loli implementó la interfaz del agente en la aplicación y quitó la página intermedia de redirección de la landing. Leonardo Solis desplegó el backend en AWS y configuró Caddy, el dominio y las credenciales del servidor. Omar Rivera configuró la distribución del APK, probó el recorrido en un celular real, actualizó los README y el guion de la demo, y registró la evidencia en este informe. La rama de la PoC se integró en `main` de la API mediante el pull request #1.
+
+Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commits/feature/ai-plan-poc/), [Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/commits/feature/ai-plan-poc/) y [landing](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page/commits/main/) permiten revisar los aportes de cada integrante.
 
 ## 7.3. Validation Interviews
 

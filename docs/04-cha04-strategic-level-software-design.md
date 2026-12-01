@@ -7,6 +7,56 @@ El propósito del diseño de Intiva es establecer una arquitectura de software q
 La solución busca reemplazar los métodos manuales identificados en la etapa de needfinding (hojas de cálculo en Excel, notas del celular y revisión de billeteras digitales) por una plataforma que registre ingresos y gastos, los clasifique por categorías, controle límites de presupuesto, gestione metas de ahorro y envíe recordatorios automáticos de pagos. Adicionalmente, el diseño debe soportar un modelo colaborativo de grupo familiar que permita compartir información financiera entre miembros, respetando la privacidad de los gastos personales de cada integrante, requisito levantado explícitamente durante las entrevistas.
 
 La plataforma también incorpora IA agéntica. Un agente proyecta los gastos del próximo mes, compara la proyección con los límites y las metas del usuario y le propone un plan con ajustes. El agente puede consultar datos y preparar acciones por su cuenta, pero solo aplica la versión del plan que el usuario revisa y aprueba. Además, sugiere una categoría al registrar un gasto y responde consultas en un chat que solo recomienda, sin registrar ni modificar datos. Estas funciones estarán disponibles para toda persona que inicie sesión; el plan premium se definirá en una etapa posterior.
+
+#### Papel de las tecnologías emergentes
+
+Intiva integra inteligencia artificial agéntica y una arquitectura de microservicios en la nube para ayudar a las personas y a las familias a planificar sus gastos. La IA propone cada mes un plan con límites por categoría a partir de los gastos registrados y sugiere la categoría de cada gasto nuevo. Los microservicios separan cada parte del negocio en un servicio propio, de modo que una falla en una de ellas no detiene a las demás. Como mejora futura, n8n coordinaría los procesos que se repiten cada mes, según se explica más adelante.
+
+**Inteligencia artificial agéntica con Gemini**
+
+En las entrevistas, las personas anotaban sus gastos en Excel, en notas del celular o en sus billeteras digitales, pero no usaban esos registros para decidir cuánto gastar el mes siguiente. El servicio AI Agent cubre ese paso. Consulta la proyección de gastos del mes, la compara con los límites vigentes y propone un borrador del plan con una explicación breve. También sugiere la categoría de un gasto a partir de su descripción, para que registrarlo tome menos tiempo.
+
+El agente usa *function calling*: el modelo decide cuándo consultar la proyección mediante una herramienta de solo lectura, y no tiene ninguna herramienta que guarde o modifique datos. La respuesta llega en formato JSON y el servicio la valida antes de mostrarla: la categoría debe pertenecer a la lista de la persona, y el límite debe ser un monto positivo que no supere los ingresos que la persona declaró. Si la respuesta no es válida o Gemini no responde, la aplicación pide intentarlo de nuevo, y la persona puede seguir registrando y categorizando sus gastos de forma manual (AD-22). El plan solo se aplica cuando la persona aprueba la versión que revisó (AD-23 y AD-24).
+
+Escogimos Gemini, con el modelo `gemini-3.1-flash-lite`, por estas razones:
+
+- Google AI Studio ofrece un nivel gratuito que permite operar sin costo en la etapa actual de la startup (C-08). La cuota diaria por usuario de AD-27 mantiene el consumo dentro de ese nivel.
+- Spring AI tiene integración oficial con Gemini, así que el agente se escribe en Java con el mismo stack que el resto de los microservicios (AD-21).
+- Gemini soporta *function calling*, que el agente necesita para consultar la proyección sin acceder directamente a las bases de datos de otros servicios.
+- La variante Flash Lite responde rápido y a bajo costo, lo que basta para tareas cortas como proponer un límite o elegir una categoría.
+
+Gemini también permite fijar un esquema JSON para la respuesta (*structured output*). Hoy el formato se pide en las instrucciones del modelo y se valida en el servidor; activar el esquema es la siguiente mejora, porque reduciría las respuestas descartadas por formato.
+
+La incorporación de la IA se justifica si, frente a una regla fija como usar de límite el promedio de gasto de los últimos tres meses, las personas aprueban el plan propuesto con menos ediciones y se mantienen dentro del límite durante más meses.
+
+**Microservicios en la nube**
+
+Cada bounded context se despliega como un microservicio con su propia base de datos (AD-01). Los servicios se comunican por REST cuando necesitan una respuesta inmediata y por eventos en RabbitMQ cuando solo avisan que algo ocurrió. De este modo, una falla queda dentro del servicio donde ocurre:
+
+- Si AI Agent o Gemini dejan de responder, la persona sigue registrando gastos, consultando su saldo y gestionando sus metas. Solo pierde la sugerencia de categoría y el plan mensual, y puede elegir la categoría a mano.
+- Si Communications se detiene, los eventos que publican los demás servicios esperan en su cola de RabbitMQ, y los avisos se envían cuando el servicio vuelve.
+- Si Analytics falla, el dashboard no carga, pero el registro de ingresos y gastos sigue funcionando.
+
+Este aislamiento tiene un límite: para registrar un gasto, Finances valida el saldo por REST contra Categories & Financial Accounts, así que si ese servicio no responde, el registro se rechaza (Scenario 3 de la sección 4.1.5). Además, cada servicio se puede actualizar o escalar sin detener a los demás. El costo es operar más piezas (gateway, broker y varias bases de datos), como se evalúa en la sección 4.1.4. En el despliegue actual en AWS, AI Agent, Finances, Savings y Communications ya corren como servicios separados, mientras que el inicio de sesión y el registro de gastos siguen en el backend modular anterior.
+
+#### Uso propuesto de n8n (mejora futura)
+
+n8n es una herramienta de automatización de flujos de trabajo que se puede instalar en un servidor propio. Cada flujo empieza con un disparador, como una hora programada o la llamada a un webhook, y continúa con nodos que consultan APIs, evalúan condiciones, llaman a un modelo de IA o envían mensajes por correo y otros canales. n8n registra cada ejecución con sus datos de entrada y de salida.
+
+En Intiva, n8n coordinaría dos procesos que se repiten cada mes y que hoy dependen de que la persona abra la aplicación. No forma parte de la solución actual: se considera una mejora futura.
+
+1. **Inicio del plan de cada mes.** El primer día de cada mes, un flujo programado obtiene las personas que activaron el plan automático. Para cada una, pide al servicio AI Agent el borrador del plan del mes a través del API Gateway, con una credencial de servicio. Cuando el borrador está listo, envía el aviso «Tu plan de diciembre está listo para revisar». n8n no aprueba ni aplica nada: el borrador espera la revisión de la persona, igual que cuando lo solicita desde la aplicación. Si Gemini no responde, el flujo lo reintenta más tarde y registra el fallo. Este flujo implementaría la generación del borrador al cierre de mes prevista en AD-25.
+2. **Resumen mensual por correo.** El mismo día, otro flujo consulta en Analytics los gastos del mes anterior: el total, el gasto por categoría, los límites superados y los gastos hormiga. Con esos datos pide a Gemini un resumen breve en lenguaje sencillo y lo envía por correo a la persona o a quien administra la economía familiar. El resumen familiar solo incluye las transacciones compartidas, no los gastos personales de cada integrante (Scenario 2 de la sección 4.1.5). Cada envío queda registrado en n8n.
+
+Se propone n8n en lugar de programar estos procesos dentro de un microservicio por las siguientes razones:
+
+- Son procesos de coordinación: llaman en orden a servicios que ya existen y aplican reglas sencillas. Programarlos dentro de un microservicio mezclaría la programación de tareas con la lógica del dominio.
+- Desde el editor visual se puede cambiar la fecha, el texto del aviso o el canal (correo, WhatsApp o Telegram) sin volver a desplegar los microservicios.
+- El historial de ejecuciones permite revisar qué se envió, a quién y cuándo, y detectar los envíos que fallaron.
+- Se puede ejecutar como un contenedor más en la máquina virtual de AWS, sin costo de licencia en su versión autoalojada (C-08).
+
+La incorporación de n8n se justifica si, con el aviso de inicio de mes, aumenta la proporción de personas que revisan y aprueban su plan durante la primera semana del mes, frente a cuando deben solicitarlo por su cuenta.
+
 ### 4.1.2. Attribute-Driven Design Inputs
 Esta sección contiene las secciones para los tres tipos de input para el proceso de diseño con Attribute-Driven Design.
 #### 4.1.2.1. Primary Functionality (Primary User Stories)
@@ -34,7 +84,7 @@ En esta sección se detallan los escenarios de atributos de calidad que tienen m
 | **Rendimiento** | Usuario | Registra una transacción de ingreso o gasto | API REST de transacciones | Producción bajo condiciones normales | El sistema persiste la operación y actualiza el saldo | Tiempo de respuesta menor a 1.5 s en operaciones de escritura y 2 s en consultas |
 | **Seguridad** | Usuario no autorizado | Intenta acceder con credenciales inválidas o con un token manipulado | Servicio de autenticación (IAM) | Producción | El sistema rechaza el acceso con estado 401 sin exponer detalles internos | 100% de intentos inválidos bloqueados; contraseñas almacenadas con hash BCrypt |
 | **Privacidad** | Integrante de un grupo familiar | Intenta consultar los gastos personales de otro miembro del grupo | Microservicio Household | Producción, entorno compartido | El sistema restringe la visualización según el rol y la marca de privacidad del registro | 0 accesos no autorizados a gastos marcados como personales |
-| **Disponibilidad** | Usuario | Solicita acceso a su información financiera en cualquier momento | Backend desplegado en Azure | Producción | El sistema responde sin interrupciones del servicio | Uptime mensual no menor al 95% |
+| **Disponibilidad** | Usuario | Solicita acceso a su información financiera en cualquier momento | Backend desplegado en AWS | Producción | El sistema responde sin interrupciones del servicio | Uptime mensual no menor al 95% |
 | **Interoperabilidad** | Servicio externo (Firebase Cloud Messaging, Cloudinary, Google OAuth2, Gemini API) | Devuelve un error, un token inválido o no está disponible | Adaptadores de integración de cada microservicio | Producción | El sistema maneja la excepción sin interrumpir el flujo principal de la aplicación | 100% de fallos de terceros manejados sin caída del servicio |
 | **Disponibilidad** | Microservicio consumidor de eventos (por ejemplo, Communications) | Se detiene mientras otros servicios siguen publicando eventos | Message broker (RabbitMQ) y colas de cada servicio | Producción | Los eventos se conservan en la cola del servicio caído y se procesan cuando vuelve a estar disponible | 0 eventos perdidos; el resto de servicios sigue respondiendo |
 | **Modificabilidad** | Equipo de desarrollo | Necesita añadir un nuevo tipo de cuenta financiera o una nueva categoría de análisis | Microservicios del backend | Desarrollo | El cambio se realiza dentro de un solo microservicio sin afectar a los demás | Modificación localizada en un único microservicio, que se redespliega sin detener a los demás |
@@ -52,7 +102,7 @@ En esta sección reunimos aquellas condiciones que no son opcionales y son restr
 | C-05 | Arquitectura RESTful obligatoria | La comunicación entre los frontends y el backend debe realizarse mediante APIs RESTful propias, con rutas versionadas y nomenclatura consistente. | Dado que se diseña un nuevo endpoint, cuando se define su ruta, entonces sigue el patrón `/api/{versión}/{recurso}` en plural, minúsculas y usando sustantivos. | TS 008 |
 | C-06 | Persistencia y caché | La persistencia principal debe realizarse en PostgreSQL mediante JPA, con una base de datos propia para cada microservicio, Redis desplegado en Redis Cloud para caché y tokens temporales, y Room para persistencia local en la app móvil. | Dado que se requiere reducir tiempos de respuesta en consultas frecuentes, cuando se consulten datos del dashboard, entonces el sistema los obtiene desde Redis sin consultar directamente la base de datos. | TS 014, TS 015, TS 022, TS 026 |
 | C-07 | Dependencia de servicios externos | La solución depende de Firebase Cloud Messaging para notificaciones push, Google OAuth 2.0 para autenticación federada, Cloudinary para almacenamiento de imágenes, Gemini API (Google AI Studio) para las funciones de IA y, cuando se implementen las suscripciones en una etapa posterior, Google Play Billing. | Dado que un servicio externo no esté disponible, cuando el sistema intente consumirlo, entonces informa del error sin afectar al resto de funcionalidades de la aplicación. | TS 011, TS 017, TS 018, TS 019, TS 024 |
-| C-08 | Despliegue en la nube con planes gratuitos | Los microservicios deben desplegarse en Microsoft Azure como imágenes Docker (Azure Container Apps), y la infraestructura debe apoyarse en planes gratuitos o de bajo costo, dada la condición de startup sin financiamiento. | Dado que existe una imagen lista para producción de cada microservicio, cuando se despliega en Azure, entonces el servicio queda accesible a través del API Gateway y responde con estado 200 al health check definido. | TS 020 |
+| C-08 | Despliegue en la nube con planes gratuitos | Los microservicios deben desplegarse como contenedores Docker en la nube (una máquina virtual de AWS), y la infraestructura debe apoyarse en planes gratuitos o de bajo costo, dada la condición de startup sin financiamiento. | Dado que existe una imagen lista para producción de cada microservicio, cuando se despliega en AWS, entonces el servicio queda accesible a través del API Gateway y responde con estado 200 al health check definido. | TS 020 |
 | C-09 | Cifrado de comunicaciones y datos sensibles | Toda comunicación cliente-servidor debe realizarse mediante HTTPS con TLS, y las contraseñas deben almacenarse únicamente como hash. | Dado que un cliente intenta conectarse mediante HTTP, cuando el servidor recibe la solicitud, entonces redirige automáticamente a HTTPS o rechaza la conexión. | TS 001, TS 003 |
 | C-10 | Alcance y plazos académicos | El desarrollo debe ejecutarse por un equipo de estudiantes dentro de los plazos de los hitos TB1, TP1, TB2 y TF1, entregando obligatoriamente landing page, aplicación web, aplicación móvil y APIs propias. | Dado que el proyecto es académico, cuando se planifique cada sprint, entonces el alcance comprometido debe ser alcanzable dentro del hito correspondiente. | — |
 ### 4.1.3. Architectural Drivers Backlog
@@ -207,7 +257,7 @@ La cuarta iteración definió la parte externa del sistema. Faltaba decidir cóm
 | AD-15 | Entregar alertas y recordatorios mediante notificaciones push, disparadas por los eventos de dominio que las originan. | Da cumplimiento a D-04 y a las historias US 026, US 027, US 029 y US 030. |
 | AD-16 | Aislar cada servicio externo tras un adaptador propio en la capa de infraestructura, que traduzca su respuesta y absorba sus fallos. | Impide que la caída de un tercero se propague al dominio, según exige C-07. |
 | AD-17 | Asignar responsabilidades diferenciadas por cliente: la landing comunica la propuesta de valor, la aplicación móvil concentra el registro cotidiano y la aplicación web concentra la analítica. | Alinea cada cliente con la tarea predominante identificada en el User Task Matrix. |
-| AD-18 | Exponer los microservicios detrás de Spring Cloud Gateway como API Gateway. Es el único servicio con acceso desde internet: recibe las peticiones por HTTPS y envía cada ruta al microservicio correspondiente por la red interna. | Cumple C-09 y el objetivo de TS 016 (un punto de entrada frente al backend) sin exponer los puertos de los servicios. Al ser parte del ecosistema Spring, se configura y despliega como un microservicio más. Como Docker en local y Azure Container Apps en la nube resuelven los servicios por su nombre, no se necesita un servidor de descubrimiento como Eureka. |
+| AD-18 | Exponer los microservicios detrás de Spring Cloud Gateway como API Gateway. Es el único servicio que recibe tráfico de internet: el proxy inverso Caddy atiende las peticiones por HTTPS y se las reenvía, y el gateway envía cada ruta al microservicio correspondiente por la red interna. | Cumple C-09 y el objetivo de TS 016 (un punto de entrada frente al backend) sin exponer los puertos de los servicios. Al ser parte del ecosistema Spring, se configura y despliega como un microservicio más. Como la red interna de Docker resuelve los servicios por su nombre, tanto en local como en el servidor de AWS, no se necesita un servidor de descubrimiento como Eureka. |
 | AD-19 | Cuando se implementen las suscripciones (etapa posterior), validar toda compra del lado del servidor contra el proveedor de pagos, sin confiar en el resultado que informe el cliente. | Previene la activación fraudulenta de beneficios premium, requisito implícito de D-10 y US 010. |
 
 
@@ -1091,10 +1141,10 @@ El diagrama muestra a la startup Balanza como el límite empresarial ("Enterpris
 
 En esta sección se presenta el Context Level Diagram. A diferencia del Landscape, este diagrama hace un acercamiento para mostrar a Intiva Platform como un recuadro único en el centro, rodeado por sus usuarios y otros sistemas con los que interactúa directamente.
 
-![Software Architecture Context Level Diagram](../assets/img/cap04/context-diagram.png)
+![Software Architecture Context Level Diagram](../assets/img/cap04/c4-context.png)
 
 **Explicación del diagrama:**
-Intiva Platform se posiciona como el núcleo de la solución para la gestión financiera. La persona usuaria, ya sea un individuo o un integrante de una familia, la usa para gestionar gastos, ingresos y ahorros. Para lograrlo, el sistema delega responsabilidades a servicios externos: la verificación de identidad federada a Google OAuth2, el almacenamiento de imágenes a Cloudinary, el envío de notificaciones push a Firebase Cloud Messaging y la clasificación, el plan mensual y las respuestas del asistente a Gemini API, mediante *function calling*.
+Intiva Platform se posiciona como el núcleo de la solución para la gestión financiera. Los visitantes consultan la información pública del producto. Los integrantes de una familia registran sus finanzas diarias y usan el agente de IA, y la persona responsable de la economía familiar administra además el grupo y sus finanzas compartidas. Para lograrlo, el sistema delega responsabilidades a servicios externos: la verificación de identidad federada a Google OAuth2, el almacenamiento de imágenes a Cloudinary, el envío de notificaciones push a Firebase Cloud Messaging y la clasificación, el plan mensual y las respuestas del asistente a Gemini API, mediante *function calling*.
 
 ### 4.3.3. Software Architecture Container Level Diagrams
 
@@ -1140,6 +1190,17 @@ flowchart LR
  O -. MonthlyPlanActivated .-> C
 ```
 
+**Vista de contenedores implementada**
+
+El diagrama anterior representa la arquitectura objetivo. El siguiente muestra los contenedores que hoy están desplegados en AWS (sección 4.3.4), donde la migración a microservicios avanza por etapas.
+
+![Vista de contenedores implementada de Intiva](../assets/img/cap04/c4-containers-implemented.png)
+
+**Explicación del diagrama:**
+La aplicación móvil envía sus peticiones por HTTPS a Caddy, que las reenvía al API Gateway dentro del servidor. El gateway dirige las rutas del agente (sugerencias de categoría, análisis de gastos, planes mensuales, metas y límites del plan) al servicio AI Agent, y los avisos del plan a Communications. El resto de las rutas `/api/v1/**` pasan al Legacy Backend, que todavía contiene los ocho bounded contexts originales: identidad, perfiles, categorías y cuentas, finanzas, metas, familia, comunicaciones y analítica.
+
+AI Agent pide los borradores y las sugerencias a Gemini API y, cuando la persona aprueba un plan, aplica el límite en Finances, el aporte previsto en Savings y el recordatorio en Communications, mediante una clave de servicio. El Legacy Backend reenvía a Finances los gastos personales nuevos a través de una bandeja de salida (*outbox*). Finances publica en RabbitMQ los eventos de límite aplicado y de alerta de presupuesto, y Communications los consume para guardar los avisos y pedir el envío push, que el Legacy Backend entrega mediante Firebase Cloud Messaging. Un solo servidor PostgreSQL aloja cinco bases lógicas: `intiva_platform` para el Legacy Backend, y `agent_db`, `finances_db`, `savings_db` y `communications_db` para los servicios extraídos. Redis guarda la caché de analítica y los códigos temporales del Legacy Backend. La aplicación web no aparece en esta vista porque su publicación sigue pendiente.
+
 ### 4.3.4. Software Architecture Deployment Diagrams
 
 En esta sección se presenta y explica el Deployment Diagram, el cual ilustra cómo los contenedores de software descritos anteriormente se mapean a la infraestructura de nube para su ejecución en producción.
@@ -1149,4 +1210,4 @@ En esta sección se presenta y explica el Deployment Diagram, el cual ilustra c�
 **Explicación del diagrama:**
 Por el lado del cliente, la aplicación móvil de Kotlin se ejecuta en los dispositivos Android de los usuarios (versión 8.0 o superior), mientras que la aplicación web (Vue.js) y el sitio estático (Astro.js) se publican en Vercel y se ejecutan en el navegador.
 
-El despliegue objetivo del backend se plantea en **Microsoft Azure**, en un entorno de **Azure Container Apps**. Las peticiones entrantes llegan a Spring Cloud Gateway, que es el único contenedor con acceso desde internet y enruta el tráfico hacia los nueve microservicios Spring Boot, que corren como contenedores en una red interna. En el mismo entorno se despliega RabbitMQ para los eventos entre servicios. Los datos se guardan en un servidor gestionado de PostgreSQL, representado como **Azure Database for PostgreSQL**, que aloja una base de datos separada para cada microservicio; el proveedor definitivo se confirmará con la Spike Story SS 001, que compara opciones con plan gratuito. La caché de analíticas y los códigos temporales se guardan en **Redis Cloud** mediante conexiones cifradas con TLS. Fuera de Azure, el servicio AI Agent se conecta a **Gemini API** (Google AI Studio) con una clave guardada como secreto, y Communications envía las notificaciones push a través de Firebase Cloud Messaging. La PoC local usa Docker Compose y ejecuta un subconjunto de estos servicios, según la sección 7.2.
+El backend se despliega en **Amazon Web Services (AWS)**, en una máquina virtual que ejecuta los contenedores con **Docker Compose**. **Caddy** funciona como proxy inverso: es el único proceso que recibe tráfico de internet (puertos 80 y 443), obtiene y renueva el certificado TLS de Let's Encrypt para el dominio `intiva-g3.duckdns.org` y redirige a HTTPS las peticiones que llegan por HTTP. Caddy reenvía cada petición a Spring Cloud Gateway, que solo escucha en la interfaz local del servidor y enruta el tráfico hacia los microservicios por la red interna de Docker. En la misma máquina corren RabbitMQ para los eventos entre servicios, Redis para la caché y un servidor PostgreSQL con una base de datos separada para cada microservicio. Hoy el servidor ejecuta el subconjunto de la PoC: AI Agent, Finances, Savings y Communications como microservicios, y el backend modular anterior para las funciones que todavía no se han migrado, como el inicio de sesión y el registro de gastos. Fuera de AWS, AI Agent se conecta a **Gemini API** (modelo `gemini-3.1-flash-lite`) con una clave guardada como variable de entorno del servidor, y Communications envía las notificaciones push mediante Firebase Cloud Messaging, en el proyecto `intiva-emergentes`. La aplicación móvil se conecta al gateway en `https://intiva-g3.duckdns.org/api/v1/`.

@@ -41,7 +41,7 @@ El TB2 reúne el diseño de arquitectura y experiencia de Intiva, la validación
 
 ### Sobre el Capítulo VII: Product Implementation, Validation & Deployment
 
-- La configuración del desarrollo define un mismo entorno para los cuatro integrantes: GitFlow, Conventional Commits, guías de estilo por lenguaje, Docker Compose en local y Azure Container Apps para los microservicios.
+- La configuración del desarrollo define un mismo entorno para los cuatro integrantes: GitFlow, Conventional Commits, guías de estilo por lenguaje, Docker Compose tanto en local como en la máquina virtual de AWS, con Caddy como proxy inverso HTTPS.
 - La sección 7.2 registra la implementación y las pruebas del plan mensual. Se comprobó por API que repetir la aprobación de la misma versión conserva un solo límite, un solo evento de aplicación y un solo aviso.
 - La sección 7.3 reúne una entrevista por segmento y una evaluación heurística. Estas evidencias orientan ajustes de UX. La facilidad de uso de la aplicación integrada requiere una prueba adicional con usuarios.
 

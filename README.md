@@ -39,7 +39,7 @@ Producto
 | u20211g163   | Solis Solis, Leonardo José          |
 | u202214214   | Rivera Ticllacuri, Omar Harold          |
 
-**Setiembre 2026**
+**Noviembre 2026**
 
 </div>
 
@@ -62,6 +62,9 @@ Producto
 | TB2 — capítulo V | 11/11/2026 | Solis Solis, Leonardo José | Diseño táctico de los nueve microservicios, catálogo de eventos, saga de registro de transacciones y diagramas C4 de contenedores y componentes. |
 | TB2 — 7.3 | 11/11/2026 | Meza Solórzano, Didier Sebastián | Diseño y registro de las entrevistas de validación y evaluación heurística. |
 | TB2 — alineación del alcance | 12/11/2026 | Loli Ramirez, Camila Cristina | Alineación de los capítulos I a VII con el alcance acordado: plan mensual y sugerencia de categoría con IA, chat que solo recomienda, IA para toda persona con sesión iniciada, Gemini con Spring AI, REST para consultas y RabbitMQ para avisos. Se retiran los restos de smart contracts; se agregan 2.4 Ubiquitous Language, TS 025, TS 026, la historia 6 de Domain Storytelling y el tramo de IA del EventStorming; se rehacen el Landscape, el Context Map, los canvases, el diagrama de despliegue y los diagramas del agente. |
+| TF — Sprint 2 y despliegue en AWS | 30/11/2026 | Loli Ramirez, Camila Cristina | Incorporación de la sección 7.2.2 Sprint 2, con el video de evidencia del recorrido en un celular real, que pasa desde la sección 7.2.1.7. Actualización del despliegue del backend de Azure a una máquina virtual de AWS con Caddy y HTTPS en los capítulos III, IV y VII. |
+| TF — 4.1.1 tecnologías emergentes y n8n | 30/11/2026 | Loli Ramirez, Camila Cristina | Incorporación en la sección 4.1.1 del papel de la IA agéntica con Gemini y de los microservicios en la solución, y del uso propuesto de n8n como mejora futura: inicio del plan de cada mes y resumen mensual por correo. |
+| TF — diagramas C4 implementados | 30/11/2026 | Loli Ramirez, Camila Cristina | Incorporación de los diagramas C4 del workspace de Structurizr: contexto (4.3.2), vista de contenedores implementada (4.3.3) y, en el capítulo V, contenedores, API Gateway y componentes de los nueve bounded contexts según su estado actual. |
 
 <div style="page-break-after: always;"></div>
 
@@ -119,6 +122,8 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
 - [Capítulo IV: Strategic-Level Software Design](#capítulo-iv-strategic-level-software-design)
   - [4.1. Strategic-Level Attribute-Driven Design](#41-strategic-level-attribute-driven-design)
     - [4.1.1. Design Purpose](#411-design-purpose)
+      - [Papel de las tecnologías emergentes](#papel-de-las-tecnologías-emergentes)
+      - [Uso propuesto de n8n (mejora futura)](#uso-propuesto-de-n8n-mejora-futura)
     - [4.1.2. Attribute-Driven Design Inputs](#412-attribute-driven-design-inputs)
       - [4.1.2.1. Primary Functionality (Primary User Stories)](#4121-primary-functionality-primary-user-stories)
       - [4.1.2.2. Quality Attribute Scenarios](#4122-quality-attribute-scenarios)
@@ -182,6 +187,15 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
       - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
       - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
       - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+    - [7.2.2. Sprint 2](#722-sprint-2)
+      - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+      - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+      - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+      - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+      - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
+      - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
+      - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
+      - [7.2.2.8. Team Collaboration Insights during Sprint](#7228-team-collaboration-insights-during-sprint)
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -290,6 +304,10 @@ ABET – EAC - Student Outcome 3
 ## 4.1. Strategic-Level Attribute-Driven Design
 
 ### 4.1.1. Design Purpose
+
+#### Papel de las tecnologías emergentes
+
+#### Uso propuesto de n8n (mejora futura)
 
 ### 4.1.2. Attribute-Driven Design Inputs
 
@@ -573,6 +591,24 @@ ABET – EAC - Student Outcome 3
 
 #### 7.2.1.8. Team Collaboration Insights during Sprint
 
+### 7.2.2. Sprint 2
+
+#### 7.2.2.1. Sprint Planning 2
+
+#### 7.2.2.2. Sprint Backlog 2
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
+
 ## 7.3. Validation Interviews
 
 ### 7.3.1. Diseño de Entrevistas
@@ -628,7 +664,7 @@ El TB2 reúne el diseño de arquitectura y experiencia de Intiva, la validación
 
 ### Sobre el Capítulo VII: Product Implementation, Validation & Deployment
 
-- La configuración del desarrollo define un mismo entorno para los cuatro integrantes: GitFlow, Conventional Commits, guías de estilo por lenguaje, Docker Compose en local y Azure Container Apps para los microservicios.
+- La configuración del desarrollo define un mismo entorno para los cuatro integrantes: GitFlow, Conventional Commits, guías de estilo por lenguaje, Docker Compose tanto en local como en la máquina virtual de AWS, con Caddy como proxy inverso HTTPS.
 - La sección 7.2 registra la implementación y las pruebas del plan mensual. Se comprobó por API que repetir la aprobación de la misma versión conserva un solo límite, un solo evento de aplicación y un solo aviso.
 - La sección 7.3 reúne una entrevista por segmento y una evaluación heurística. Estas evidencias orientan ajustes de UX. La facilidad de uso de la aplicación integrada requiere una prueba adicional con usuarios.
 
