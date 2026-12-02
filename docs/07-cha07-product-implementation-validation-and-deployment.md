@@ -322,7 +322,9 @@ Pruebas BDD en Gherkin (en español), ejecutadas con Cucumber-JVM sobre JUnit Pl
 | US 034 · Asistente financiero | `poc/src/test/resources/features/us034-asistente-financiero.feature` | Resumen de gastos hormiga, mes sin gastos y mes con formato inválido |
 | US 032, US 035 y TS 023 · Plan mensual | `poc/src/test/resources/features/us032-plan-mensual.feature` | Borrador sin límites aplicados, edición y versión obsoleta, aprobación repetida con un solo límite y un solo aviso, aviso único de límite alcanzado y acceso de otra persona |
 
-Los steps están en `PlanningSteps.java` y el ejecutor en `RunCucumberTest.java`, en `poc/src/test/java/com/resolum/intiva/poc/`. Los escenarios de US 033 y US 034 usan dobles de prueba; los de plan mensual usan PostgreSQL y se omiten si no está definida `INTIVA_TEST_DB`. Resultado de `mvn test` el 30 de noviembre de 2026: 13 escenarios, 8 aprobados, 5 omitidos por no haber base de datos de prueba y ninguno fallido. Los 5 con base de datos aún no se ejecutaron.
+Los steps están en `PlanningSteps.java` y el ejecutor en `RunCucumberTest.java`, en `poc/src/test/java/com/resolum/intiva/poc/`. El 30/11 se habían aprobado 8 escenarios y omitido 5 por falta de PostgreSQL. **El 02/12/2026 se ejecutaron los 13: 13 aprobados, 0 fallidos y 0 omitidos**, incluidos los cinco de plan mensual con PostgreSQL 17 en una base exclusiva de pruebas. Se comprobaron el borrador sin efectos, la versión obsoleta, la aprobación idempotente, el aviso único al alcanzar el límite y el aislamiento entre usuarios.
+
+La prueba utiliza PostgreSQL real; Gemini y LegacyClient son dobles y la entrega al consumidor se invoca desde los steps. No equivale a una prueba con RabbitMQ real o con el celular. Se conserva el [procedimiento reproducible y los reportes originales HTML/JSON/XML](../assets/evidence/bdd-2026-12-02/README.md).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
 | --- | --- | --- | --- | --- |
@@ -403,11 +405,33 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
+**Actualización del 02/12/2026:** el despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
+
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
 Entre el 25 y el 30 de noviembre de 2026, el equipo trabajó sobre la rama `feature/ai-plan-poc` de la API y del repositorio móvil, y sobre `main` en la landing. Didier Meza concentró los cambios del backend (16 commits en la API y 8 en el repositorio móvil). Camila Loli implementó la interfaz del agente en la aplicación y quitó la página intermedia de redirección de la landing. Leonardo Solis desplegó el backend en AWS y configuró Caddy, el dominio y las credenciales del servidor. Omar Rivera configuró la distribución del APK, probó el recorrido en un celular real, actualizó los README y el guion de la demo, y registró la evidencia en este informe. La rama de la PoC se integró en `main` de la API mediante el pull request #1.
 
 Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commits/feature/ai-plan-poc/), [Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/commits/feature/ai-plan-poc/) y [landing](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-landing-page/commits/main/) permiten revisar los aportes de cada integrante.
+
+
+**Capturas de GitHub consultadas el 02/12/2026.** Contributors muestra la rama predeterminada `main`, excluye merges y depende del intervalo seleccionado; no representa por sí solo el trabajo de las ramas de funcionalidad. En el informe, la mayor parte del trabajo de TB2 está en `develop`, por lo que se añade también su historial. Los recuentos históricos del párrafo anterior corresponden al período indicado y no se recalculan a partir de estas capturas.
+
+| Evidencia | Fuente y alcance |
+| --- | --- |
+| [Insights de API](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/graphs/contributors) | `main`, sin merges; complementar con las ramas de PoC y BDD. |
+| [Insights de Android](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/graphs/contributors) | Rama predeterminada; el agente también tiene commits en `feature/ai-plan-poc`. |
+| [Insights del informe](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/graphs/contributors) | `main`; no permite atribuir por sí solo TB2. |
+| [Historial del informe en develop](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/commits/develop/) | Evidencia complementaria de documentación y autores de TB2. |
+
+![GitHub Insights de la API, captura real del 2 de diciembre](../assets/img/cap07/github-insights-api-2026-12-02.jpg)
+
+![GitHub Insights de Android, captura real del 2 de diciembre](../assets/img/cap07/github-insights-mobile-2026-12-02.jpg)
+
+![GitHub Insights del informe en main; no representa develop](../assets/img/cap07/github-insights-informe-main-2026-12-02.jpg)
+
+![Historial real del informe en develop](../assets/img/cap07/github-commits-informe-develop-2026-12-02.jpg)
+
+**Estado adicional de la aplicación web:** los cambios de Camila (`15cba80`) se integraron siguiendo `fix → develop → main`. La versión [2.1.0](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/releases/tag/v2.1.0) está etiquetada y publicada como release; `main` incluye el proxy de producción hacia AWS (`b343e21`) y la versión (`d9406f0`). La compilación pasó. Esto no demuestra todavía un despliegue Vercel de esa versión ni una prueba funcional con una cuenta real.
 
 ## 7.3. Validation Interviews
 
@@ -472,6 +496,21 @@ Se presenta una ficha por segmento. Los resúmenes describen el contenido previs
 |                                                                                                                                                                                                                                                                                                                                           | **Resumen:** El video está previsto para mostrar la revisión del presupuesto del hogar: S/ 580 proyectados frente a un límite de S/ 500 para Comida, el ajuste de un aporte previsto de S/ 100 a S/ 80 y la revisión del recordatorio de pago del día 15. El recorrido termina en la consulta del estado del plan tras aprobarlo. |
 
 
+### 7.3.2.1. Entrevistas reutilizadas y trazabilidad
+
+Se reutilizan las seis entrevistas de descubrimiento ya registradas en la sección 2.2.2: tres por segmento. Se mantienen sus grabaciones, participantes y hallazgos originales; no son nuevas sesiones ni pruebas del agente Gemini desplegado. Los registros de Valeria y Ricardo de esta sección se conservan por separado; sus fechas y duraciones no consignadas siguen pendientes de completar con la evidencia original.
+
+| Segmento | Entrevista reutilizada | Evidencia original | Uso en esta entrega |
+| --- | --- | --- | --- |
+| 1 | Giancarlo Díaz Quispe | [Grabación original](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQCEVsF3uplBS62ttFPnQO87AevMwvtKqyyMQcu0hyvZHBQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ%3D%3D&e=ApnZUm) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+| 1 | Rodrigo Pillaca | [Grabación original](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQCr3_yiCuzdSrLEg7olhMXdAXGulBSDHl9W4YRyz1F1Uvo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiJ9fQ%3D%3D&e=StXtFB) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+| 1 | Carlos Huamani | [Grabación original](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQAqi4MbYx30Q7NGkuNO_ugOAQhn3MH2lPzUdcRm7hhJ8cs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ%3D%3D&e=Lvhega) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+| 2 | Renzo Espinoza Nina | [Grabación original](https://upcedupe-my.sharepoint.com/personal/u202319950_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202319950_upc_edu_pe%2FDocuments%2Finterview_renzo%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ%3D%3D&ga=1) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+| 2 | Benjamín Nemías Torres Apolinario | [Grabación original](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQC-DiH_D3iVQIgNE1cZV4GhAXBqWOdnzm7fFe1JlW5z_UA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=EZZiby) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+| 2 | Diego | [Grabación original](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQDnib8xHM57SIOoY3zScJBIAZjdqr-l7sqdPl7n1LU4y4I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=K7gQMe) | Sustento cualitativo de registro, presupuesto y recordatorios; no validación de la nueva IA. |
+
+La reutilización aporta **tres entrevistas históricas por segmento**. La ronda de validación actual mantiene **un registro por segmento**; no se presenta como 3–5 pruebas nuevas de la aplicación. Si la rúbrica exige ese número en la ronda actual, la ampliación continúa pendiente. Tampoco se infieren porcentajes de éxito, SUS o resultados de uso a partir de estas entrevistas.
+
 ### 7.3.3. Evaluaciones según heurísticas
 
 **Sitio y aplicación a evaluar:** landing page y aplicación de Intiva. El alcance incluye la versión disponible del flujo de planificación con IA.
@@ -500,7 +539,7 @@ Se presenta una ficha por segmento. Los resúmenes describen el contenido previs
 
 **Tabla de resumen**
 
-Los siguientes problemas son puntos por verificar en la versión evaluada. La severidad es preliminar y se ajustará según lo que ocurra al realizar la tarea.
+Los siguientes problemas se conservaron como lista inicial de riesgos. No son fallos observados en usuarios. La revisión documental realizada después de esta tabla precisa qué puntos se sustentan en el código y cuáles necesitan una prueba de interacción.
 
 
 | N.º | Problema por verificar                                                      | Severidad | Heurística o principio                          | Recomendación                                                                                    |
@@ -511,6 +550,20 @@ Los siguientes problemas son puntos por verificar en la versión evaluada. La se
 | 4   | El riesgo por categoría no se entiende si se expresa solo con color.        | 2         | Diseño inclusivo · Información perceptible      | Acompañar el color con texto, por ejemplo, «S/ 80 sobre el límite».                              |
 | 5   | El aporte previsto se puede interpretar como un débito inmediato.           | 3         | Usabilidad · Prevención de errores              | Indicar antes de aprobar que se guardará el monto previsto y que no se descontará dinero.        |
 | 6   | Un error general no permite saber qué cambios del plan quedaron pendientes. | 3         | Usabilidad · Recuperación de errores            | Mostrar el estado por acción y permitir reintentar solo las pendientes.                          |
+
+
+**Resultado de inspección documental — 02/12/2026.** Se revisaron el código Android de `feature/ai-plan-poc` (referencia `e1277f4`), las capturas de despliegue ya incorporadas y el contenido documentado del video. Es una inspección técnica, no una nueva entrevista ni una sesión ejecutada en un teléfono. La severidad expresa el riesgo de usabilidad estimado; «por verificar» no significa fallo reproducido.
+
+| Punto | Heurística | Resultado sustentado | Severidad / estado | Acción |
+| --- | --- | --- | --- | --- |
+| Sugerir frente a guardar | Visibilidad del estado | `TransactionFormScreen.kt` muestra «Categoría sugerida aplicada» al aceptar la sugerencia; el guardado del gasto es otra acción. El mensaje puede ser más explícito sobre que falta guardar. | 2, mejora propuesta | Añadir «Falta guardar el gasto» y comprobar comprensión en la siguiente sesión. |
+| Control de borrador | Control y libertad | `PlanScreen.kt` ofrece «Descartar borrador», «Guardar cambios en borrador» y «Aprobar y aplicar plan». La aprobación es explícita. | Sin incidencia documental | Mantener las acciones separadas; verificar su encontrabilidad con usuarios. |
+| Aporte previsto | Correspondencia y prevención de errores | `ContributionCard` muestra «Aporte previsto» y «No mueve dinero: queda planificado». El riesgo inicial ya está tratado en el texto del código. | Tratado en implementación | Verificar que el usuario lo interprete correctamente; no afirmar un débito bancario. |
+| Estado de aplicación | Visibilidad y recuperación | Los chips distinguen DRAFT, APPLYING, ACTIVE y FAILED; se ofrece «Reintentar aplicación» y estado por acción. | Tratado en implementación | Probar visualmente el fallo parcial y el reintento; la idempotencia de aprobación sí está cubierta por BDD. |
+| Proyección, riesgo y ubicación de Cambiar | Información perceptible y encontrabilidad | La legibilidad, el contraste y la cercanía visual no se concluyen solo leyendo el código o una captura. | 2–3, por verificar | Revisar con tamaño de fuente ampliado y realizar las tareas 2–4 en el dispositivo. |
+| Aviso de límite en el celular | Retroalimentación | BDD comprueba que el aviso persistido no se duplica al repetir el gasto. La captura anterior acredita push de aprobación, no push al cruzar el límite. | Prueba física pendiente | Registrar un gasto que cruce el límite y capturar la recepción FCM. |
+
+Fuentes: [pantalla del plan](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/blob/e1277f4/app/src/main/java/com/resolum/intiva/features/agent/presentation/PlanScreen.kt), [registro de transacciones](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/blob/e1277f4/app/src/main/java/com/resolum/intiva/features/finances/presentation/transactions/TransactionFormScreen.kt) y reportes BDD de esta entrega. La inspección cubre decisiones visibles del flujo; la evaluación de interacción con usuarios sigue siendo complementaria.
 
 
 ## 7.4. Video About-the-Product
