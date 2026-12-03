@@ -393,6 +393,34 @@ El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (bui
 
 Observaciones del recorrido: el saldo del inicio se actualiza con un movimiento de retraso hasta que se vuelve a cargar la pantalla, y el botón «Sugerir categoría con IA» solo se habilita cuando ya hay un monto escrito.
 
+##### Prueba en celular real de los avisos push — 02/12/2026
+
+Se instaló la versión 3.0.9 (build 1009), compilada desde `main` (`1110d6c`) y distribuida por Firebase App Distribution, en un Samsung Galaxy A34 conectado al gateway `https://intiva-g3.duckdns.org/api/v1/`, con una cuenta de prueba cuya sesión y permiso de notificaciones ya estaban activos.
+
+| Hora | Paso | Resultado |
+| --- | --- | --- |
+| 21:39–21:41 | Generar el plan de diciembre y aprobarlo | Borrador de Alimentación con límite propuesto de S/ 15; tras aprobar, plan activo, aviso en la aplicación y notificación push recibida (21:41:23). |
+| 21:42:41 | Registrar un gasto de S/ 15 en Alimentación | Notificación push de límite (21:43:29): «Llegaste al límite de Alimentación (S/ 15.00). Revisa tu plan.» |
+| 21:45:43 | Registrar otro gasto de S/ 2 en la misma categoría | El servidor reportó S/ 17 gastados de S/ 15 y no llegó un nuevo aviso de límite hasta las 21:47. |
+
+Las horas de recepción de las notificaciones corresponden al registro del dispositivo.
+
+<img src="../assets/img/cap07/device-test-01-borrador.jpg" width="260" alt="Borrador del plan de diciembre generado por el agente"/>
+
+*Borrador del plan de diciembre generado por el agente, antes de aprobar. Fuente: elaboración propia.*
+
+<img src="../assets/img/cap07/device-test-02-plan-activo-aviso.jpg" width="260" alt="Plan activo con el aviso de límite aplicado"/>
+
+*Plan activo y aviso «Límite de Alimentación aplicado: S/ 15.0» dentro de la aplicación. Fuente: elaboración propia.*
+
+<img src="../assets/img/cap07/device-test-03-gasto-limite.jpg" width="260" alt="Gasto de 15 soles registrado, que alcanza el límite"/>
+
+*Gasto de S/ 15 que alcanza el límite del plan. Fuente: elaboración propia.*
+
+<img src="../assets/img/cap07/device-test-04-segundo-gasto.jpg" width="260" alt="Segundo gasto de 2 soles en la misma categoría"/>
+
+*Segundo gasto en la misma categoría, usado para comprobar que el aviso de límite no se repite. Fuente: elaboración propia.*
+
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
 Los endpoints que usa la aplicación móvil están documentados en la sección Contrato de la [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/blob/feature/ai-plan-poc/poc/README.md). Todos pasan por el gateway en `https://intiva-g3.duckdns.org/api/v1/` y requieren el token de la sesión: sin él, el gateway responde 401. El servidor obtiene el titular a partir del token y nunca del cuerpo de la solicitud.
@@ -438,13 +466,15 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 | Backend en AWS | Desplegado | Máquina virtual con Docker Compose y Caddy como proxy inverso. Modelo de Gemini `gemini-3.1-flash-lite` y push con el proyecto de Firebase `intiva-emergentes`. |
 | Flujo de GitHub Actions de la aplicación móvil | Verificado | Se ejecutó dos veces con disparo manual: sin publicar, para obtener el APK firmado (artefacto `intiva-release-7`), y publicando, para enviarlo a Firebase. Ambas ejecuciones terminaron en verde. |
 | Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.8 (build 1008) en el proyecto `intiva-emergentes`, con invitación a una cuenta de prueba. |
-| Aplicación móvil en celular real | Verificado en parte | Recorrido completo hasta la aprobación del plan y la notificación push recibida. Queda pendiente mostrar en el celular el aviso único al cruzar el límite: el plan es de diciembre y la verificación física sigue pendiente y no se realizó en esta revisión local. |
+| Aplicación móvil en celular real | Verificado | Recorrido hasta la aprobación del plan, notificación push y aviso único al cruzar el límite, comprobados el 02/12/2026 con la versión 3.0.9 (ver 7.2.2.5). |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
 | Aplicación web | Código integrado y release 2.1.0; publicación pendiente de verificar | Proxy hacia AWS y compilación listos. Registrar URL pública, versión publicada, recorrido con sesión y capturas al completar el despliegue. |
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
 **Actualización del 02/12/2026:** la prueba `GatewayRoutesTest` pasó (1 prueba, 0 fallos, 0 omitidas), verificando las rutas locales de Swagger y OpenAPI. El despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
+
+**Prueba posterior en celular (02/12/2026, 21:39–21:47):** el aviso al cruzar el límite se comprobó físicamente con la versión 3.0.9, como detalla la sección 7.2.2.5.
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
@@ -607,7 +637,7 @@ Los siguientes problemas se conservaron como lista inicial de riesgos. No son fa
 | Aporte previsto | Correspondencia y prevención de errores | `ContributionCard` muestra «Aporte previsto» y «No mueve dinero: queda planificado». El riesgo inicial ya está tratado en el texto del código. | Tratado en implementación | Verificar que el usuario lo interprete correctamente; no afirmar un débito bancario. |
 | Estado de aplicación | Visibilidad y recuperación | Los chips distinguen DRAFT, APPLYING, ACTIVE y FAILED; se ofrece «Reintentar aplicación» y estado por acción. | Tratado en implementación | Probar visualmente el fallo parcial y el reintento; la idempotencia de aprobación sí está cubierta por BDD. |
 | Proyección, riesgo y ubicación de Cambiar | Información perceptible y encontrabilidad | La legibilidad, el contraste y la cercanía visual no se concluyen solo leyendo el código o una captura. | 2–3, por verificar | Revisar con tamaño de fuente ampliado y realizar las tareas 2–4 en el dispositivo. |
-| Aviso de límite en el celular | Retroalimentación | BDD comprueba que el aviso persistido no se duplica al repetir el gasto. La captura anterior acredita push de aprobación, no push al cruzar el límite. | Prueba física pendiente | Registrar un gasto que cruce el límite y capturar la recepción FCM. |
+| Aviso de límite en el celular | Retroalimentación | BDD comprueba que el aviso persistido no se duplica al repetir el gasto. La prueba en celular del 02/12/2026 registró la recepción del push al cruzar el límite y ningún aviso nuevo con un segundo gasto (7.2.2.5). | Verificado en dispositivo | Sin acción pendiente |
 
 Fuentes: [pantalla del plan](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/blob/e1277f4/app/src/main/java/com/resolum/intiva/features/agent/presentation/PlanScreen.kt), [registro de transacciones](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/blob/e1277f4/app/src/main/java/com/resolum/intiva/features/finances/presentation/transactions/TransactionFormScreen.kt) y reportes BDD de esta entrega. La inspección cubre decisiones visibles del flujo; la evaluación de interacción con usuarios sigue siendo complementaria.
 
