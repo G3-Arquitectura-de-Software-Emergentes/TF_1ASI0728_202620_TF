@@ -2368,7 +2368,11 @@ En esta sección, el equipo presenta y explica la representación de la Arquitec
 
 En esta sección se presenta el System Landscape Diagram, el cual ilustra el panorama tecnológico completo, delimitando la frontera de la empresa frente a los sistemas externos que no controla.
 
-![Software Architecture System Landscape Diagram](assets/img/cap04/system-landscape.png)
+![Software Architecture System Landscape Diagram](assets/img/cap04/system-landscape-structurizr.png)
+
+*Vista System Landscape exportada directamente de Structurizr Local 2026.10.26 el 02/12/2026. [Abrir imagen completa](assets/img/cap04/system-landscape-structurizr.png). Se conserva la [ilustración anterior](assets/img/cap04/system-landscape.png) como antecedente.*
+
+Fuente editable y reproducción: [workspace.dsl](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/workspace.dsl) y [guía local](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/README.md). El DSL se validó sin errores. La web 2.1.0 figura como pendiente de despliegue verificado; las integraciones opcionales no se presentan como probadas.
 
 **Explicación del diagrama:**
 El diagrama muestra a la startup Balanza como el límite empresarial ("Enterprise Boundary") que agrupa a sus usuarios registrados (integrantes de familia y responsables de la economía familiar) y a su producto central, Intiva Platform. Fuera de este límite se ubican los visitantes anónimos, que conocen el producto en la landing page, y los sistemas externos con los que la empresa interactúa: Google OAuth2 (autenticación federada), Firebase Cloud Messaging (notificaciones push), Cloudinary (imágenes de perfil) y Gemini API de Google AI Studio (funciones de IA). Google Play Billing no se incluye porque las suscripciones se postergan a una etapa posterior.
@@ -2441,7 +2445,11 @@ AI Agent pide los borradores y las sugerencias a Gemini API y, cuando la persona
 
 En esta sección se presenta y explica el Deployment Diagram, el cual ilustra cómo los contenedores de software descritos anteriormente se mapean a la infraestructura de nube para su ejecución en producción.
 
-![Software Architecture Deployment Diagram](assets/img/cap04/deployment-diagram.png)
+![Software Architecture Deployment Diagram](assets/img/cap04/deployment-structurizr.png)
+
+*Vista Deployment exportada directamente de Structurizr Local 2026.10.26 el 02/12/2026. [Abrir imagen completa](assets/img/cap04/deployment-structurizr.png). Se conserva la [ilustración anterior](assets/img/cap04/deployment-diagram.png) como antecedente.*
+
+Fuente editable y reproducción: [workspace.dsl](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/workspace.dsl) y [guía local](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/README.md). El DSL se validó sin errores. La web 2.1.0 figura como pendiente de despliegue verificado; las integraciones opcionales no se presentan como probadas.
 
 **Explicación del diagrama:**
 Por el lado del cliente, la aplicación móvil de Kotlin se ejecuta en los dispositivos Android de los usuarios (versión 8.0 o superior), mientras que la aplicación web (Vue.js) y el sitio estático (Astro.js) se publican en Vercel y se ejecutan en el navegador.
@@ -4204,6 +4212,8 @@ Pruebas BDD en Gherkin (en español), ejecutadas con Cucumber-JVM sobre JUnit Pl
 
 Los steps están en `PlanningSteps.java` y el ejecutor en `RunCucumberTest.java`, en `poc/src/test/java/com/resolum/intiva/poc/`. El 30/11 se habían aprobado 8 escenarios y omitido 5 por falta de PostgreSQL. **El 02/12/2026 se ejecutaron los 13: 13 aprobados, 0 fallidos y 0 omitidos**, incluidos los cinco de plan mensual con PostgreSQL 17 en una base exclusiva de pruebas. Se comprobaron el borrador sin efectos, la versión obsoleta, la aprobación idempotente, el aviso único al alcanzar el límite y el aislamiento entre usuarios.
 
+La ejecución reproducible se publica en [API, commit 3d0f711](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commit/3d0f711), que habilita los reportes HTML, JSON y XML.
+
 La prueba utiliza PostgreSQL real; Gemini y LegacyClient son dobles y la entrega al consumidor se invoca desde los steps. No equivale a una prueba con RabbitMQ real o con el celular. Se conserva el [procedimiento reproducible y los reportes originales HTML/JSON/XML](assets/evidence/bdd-2026-12-02/README.md).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
@@ -4285,7 +4295,7 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
-**Actualización del 02/12/2026:** el despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
+**Actualización del 02/12/2026:** la prueba `GatewayRoutesTest` pasó (1 prueba, 0 fallos, 0 omitidas), verificando las rutas locales de Swagger y OpenAPI. El despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
@@ -4311,7 +4321,14 @@ Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergent
 
 ![Historial real del informe en develop](assets/img/cap07/github-commits-informe-develop-2026-12-02.jpg)
 
-**Estado adicional de la aplicación web:** los cambios de Camila (`15cba80`) se integraron siguiendo `fix → develop → main`. La versión [2.1.0](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/releases/tag/v2.1.0) está etiquetada y publicada como release; `main` incluye el proxy de producción hacia AWS (`b343e21`) y la versión (`d9406f0`). La compilación pasó. Esto no demuestra todavía un despliegue Vercel de esa versión ni una prueba funcional con una cuenta real.
+**Estado adicional de la aplicación web:** los cambios de Camila (`15cba80`) se integraron siguiendo `fix → develop → main`. La versión [2.1.0](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/releases/tag/v2.1.0) está etiquetada y publicada como release; `main` incluye el proxy de producción hacia AWS (`b343e21`) y la versión (`d9406f0`). La compilación pasó. Esto no demuestra todavía un despliegue Vercel de esa versión ni una prueba funcional con una cuenta real. En la cuenta de Vercel del equipo, el intento de importar el repositorio devolvió «Could not access the repository»; falta conectar GitHub con los permisos del repositorio. No se creó otra cuenta ni se activó un plan de pago.
+
+
+**Evidencia del modelo de despliegue:** las vistas System Landscape y Deployment se crearon y exportaron en Structurizr Local 2026.10.26, sin crear cuentas. Se incorporaron en 4.3.1 y 4.3.4 junto con el DSL validado y las instrucciones de reproducción. Las capturas siguientes acreditan la herramienta utilizada; los PNG originales enlazados en el capítulo IV permiten ampliar los detalles.
+
+![System Landscape en el visor real de Structurizr](assets/img/cap07/structurizr-landscape-2026-12-02.jpg)
+
+![Deployment en el visor real de Structurizr](assets/img/cap07/structurizr-deployment-2026-12-02.jpg)
 
 ## 7.3. Validation Interviews
 

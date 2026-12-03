@@ -324,6 +324,8 @@ Pruebas BDD en Gherkin (en español), ejecutadas con Cucumber-JVM sobre JUnit Pl
 
 Los steps están en `PlanningSteps.java` y el ejecutor en `RunCucumberTest.java`, en `poc/src/test/java/com/resolum/intiva/poc/`. El 30/11 se habían aprobado 8 escenarios y omitido 5 por falta de PostgreSQL. **El 02/12/2026 se ejecutaron los 13: 13 aprobados, 0 fallidos y 0 omitidos**, incluidos los cinco de plan mensual con PostgreSQL 17 en una base exclusiva de pruebas. Se comprobaron el borrador sin efectos, la versión obsoleta, la aprobación idempotente, el aviso único al alcanzar el límite y el aislamiento entre usuarios.
 
+La ejecución reproducible se publica en [API, commit 3d0f711](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/commit/3d0f711), que habilita los reportes HTML, JSON y XML.
+
 La prueba utiliza PostgreSQL real; Gemini y LegacyClient son dobles y la entrega al consumidor se invoca desde los steps. No equivale a una prueba con RabbitMQ real o con el celular. Se conserva el [procedimiento reproducible y los reportes originales HTML/JSON/XML](../assets/evidence/bdd-2026-12-02/README.md).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
@@ -405,7 +407,7 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
-**Actualización del 02/12/2026:** el despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
+**Actualización del 02/12/2026:** la prueba `GatewayRoutesTest` pasó (1 prueba, 0 fallos, 0 omitidas), verificando las rutas locales de Swagger y OpenAPI. El despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
@@ -431,7 +433,14 @@ Los historiales de [API](https://github.com/G3-Arquitectura-de-Software-Emergent
 
 ![Historial real del informe en develop](../assets/img/cap07/github-commits-informe-develop-2026-12-02.jpg)
 
-**Estado adicional de la aplicación web:** los cambios de Camila (`15cba80`) se integraron siguiendo `fix → develop → main`. La versión [2.1.0](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/releases/tag/v2.1.0) está etiquetada y publicada como release; `main` incluye el proxy de producción hacia AWS (`b343e21`) y la versión (`d9406f0`). La compilación pasó. Esto no demuestra todavía un despliegue Vercel de esa versión ni una prueba funcional con una cuenta real.
+**Estado adicional de la aplicación web:** los cambios de Camila (`15cba80`) se integraron siguiendo `fix → develop → main`. La versión [2.1.0](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/releases/tag/v2.1.0) está etiquetada y publicada como release; `main` incluye el proxy de producción hacia AWS (`b343e21`) y la versión (`d9406f0`). La compilación pasó. Esto no demuestra todavía un despliegue Vercel de esa versión ni una prueba funcional con una cuenta real. En la cuenta de Vercel del equipo, el intento de importar el repositorio devolvió «Could not access the repository»; falta conectar GitHub con los permisos del repositorio. No se creó otra cuenta ni se activó un plan de pago.
+
+
+**Evidencia del modelo de despliegue:** las vistas System Landscape y Deployment se crearon y exportaron en Structurizr Local 2026.10.26, sin crear cuentas. Se incorporaron en 4.3.1 y 4.3.4 junto con el DSL validado y las instrucciones de reproducción. Las capturas siguientes acreditan la herramienta utilizada; los PNG originales enlazados en el capítulo IV permiten ampliar los detalles.
+
+![System Landscape en el visor real de Structurizr](../assets/img/cap07/structurizr-landscape-2026-12-02.jpg)
+
+![Deployment en el visor real de Structurizr](../assets/img/cap07/structurizr-deployment-2026-12-02.jpg)
 
 ## 7.3. Validation Interviews
 

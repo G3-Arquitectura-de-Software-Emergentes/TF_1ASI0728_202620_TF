@@ -1132,7 +1132,11 @@ En esta sección, el equipo presenta y explica la representación de la Arquitec
 
 En esta sección se presenta el System Landscape Diagram, el cual ilustra el panorama tecnológico completo, delimitando la frontera de la empresa frente a los sistemas externos que no controla.
 
-![Software Architecture System Landscape Diagram](../assets/img/cap04/system-landscape.png)
+![Software Architecture System Landscape Diagram](../assets/img/cap04/system-landscape-structurizr.png)
+
+*Vista System Landscape exportada directamente de Structurizr Local 2026.10.26 el 02/12/2026. [Abrir imagen completa](../assets/img/cap04/system-landscape-structurizr.png). Se conserva la [ilustración anterior](../assets/img/cap04/system-landscape.png) como antecedente.*
+
+Fuente editable y reproducción: [workspace.dsl](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/workspace.dsl) y [guía local](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/README.md). El DSL se validó sin errores. La web 2.1.0 figura como pendiente de despliegue verificado; las integraciones opcionales no se presentan como probadas.
 
 **Explicación del diagrama:**
 El diagrama muestra a la startup Balanza como el límite empresarial ("Enterprise Boundary") que agrupa a sus usuarios registrados (integrantes de familia y responsables de la economía familiar) y a su producto central, Intiva Platform. Fuera de este límite se ubican los visitantes anónimos, que conocen el producto en la landing page, y los sistemas externos con los que la empresa interactúa: Google OAuth2 (autenticación federada), Firebase Cloud Messaging (notificaciones push), Cloudinary (imágenes de perfil) y Gemini API de Google AI Studio (funciones de IA). Google Play Billing no se incluye porque las suscripciones se postergan a una etapa posterior.
@@ -1205,7 +1209,11 @@ AI Agent pide los borradores y las sugerencias a Gemini API y, cuando la persona
 
 En esta sección se presenta y explica el Deployment Diagram, el cual ilustra cómo los contenedores de software descritos anteriormente se mapean a la infraestructura de nube para su ejecución en producción.
 
-![Software Architecture Deployment Diagram](../assets/img/cap04/deployment-diagram.png)
+![Software Architecture Deployment Diagram](../assets/img/cap04/deployment-structurizr.png)
+
+*Vista Deployment exportada directamente de Structurizr Local 2026.10.26 el 02/12/2026. [Abrir imagen completa](../assets/img/cap04/deployment-structurizr.png). Se conserva la [ilustración anterior](../assets/img/cap04/deployment-diagram.png) como antecedente.*
+
+Fuente editable y reproducción: [workspace.dsl](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/workspace.dsl) y [guía local](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/blob/develop/docs/architecture/README.md). El DSL se validó sin errores. La web 2.1.0 figura como pendiente de despliegue verificado; las integraciones opcionales no se presentan como probadas.
 
 **Explicación del diagrama:**
 Por el lado del cliente, la aplicación móvil de Kotlin se ejecuta en los dispositivos Android de los usuarios (versión 8.0 o superior), mientras que la aplicación web (Vue.js) y el sitio estático (Astro.js) se publican en Vercel y se ejecutan en el navegador.
