@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="16.483" tests="5" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="anotherRecipientCannotChangeReadStatus" classname="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="10.82">
+    <system-out>20:11:44.560 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.0.1.Final
+20:11:47.485 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:11:47.490 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:11:47.502 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 11 ms
+</system-out>
+  </testcase>
+  <testcase name="recipientCanPersistReadAndRepeatTheRequest" classname="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="0.13">
+    <system-out>20:11:49.250 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:11:49.251 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:11:49.252 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+</system-out>
+  </testcase>
+  <testcase name="anonymousRequestCannotChangeStatus" classname="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="0.176">
+    <system-out>20:11:49.471 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:11:49.471 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:11:49.472 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+</system-out>
+  </testcase>
+  <testcase name="principalWithoutAnAccountIsRejected" classname="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="0.185">
+    <system-out>20:11:49.748 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:11:49.748 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:11:49.748 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+</system-out>
+  </testcase>
+  <testcase name="missingNotificationReturnsNotFound" classname="com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest" time="0.227">
+    <system-out>20:11:49.898 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:11:49.899 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:11:49.900 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+</system-out>
+  </testcase>
+</testsuite>

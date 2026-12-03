@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.resolum.intiva.poc.RunCucumberTest" time="27.953" tests="13" errors="0" skipped="0" failures="0">
+  <testcase name="El borrador no aplica ningún límite hasta la aprobación" classname="RunCucumberTest" time="4.799">
+    <system-out>
+@US032 @TS023 @US035 @sprint2 @db
+Escenario: El borrador no aplica ningún límite hasta la aprobación            &amp;amp#27;[90m# features/us032-plan-mensual.feature:13&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun entorno con base de datos de prueba&amp;amp#27;[0m                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.entornoConBase()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32muna persona con gastos de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m580.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) en &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.personaConGastos(java.math.BigDecimal,java.lang.String,int,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mque Gemini propone un límite de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m520.00&amp;amp#27;[0m&amp;amp#27;[32m para la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m               &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.geminiPropone(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona genera el plan de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-12"&amp;amp#27;[0m                               &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.generaPlan(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mel plan queda en estado &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"DRAFT"&amp;amp#27;[0m                                    &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.estadoPlan(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mno existe ningún límite mensual guardado&amp;amp#27;[0m                                  &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.sinLimites()&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Editar el límite crea una nueva versión y una versión obsoleta no se aprueba" classname="RunCucumberTest" time="5.52">
+    <system-out>
+@US032 @TS023 @US035 @sprint2 @db
+Escenario: Editar el límite crea una nueva versión y una versión obsoleta no se aprueba &amp;amp#27;[90m# features/us032-plan-mensual.feature:18&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun entorno con base de datos de prueba&amp;amp#27;[0m                                           &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.entornoConBase()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32muna persona con gastos de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m580.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) en &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m           &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.personaConGastos(java.math.BigDecimal,java.lang.String,int,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mque Gemini propone un límite de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m520.00&amp;amp#27;[0m&amp;amp#27;[32m para la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m                         &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.geminiPropone(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun plan generado para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-12"&amp;amp#27;[0m                                                  &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.planGenerado(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona edita el límite a &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m510.00&amp;amp#27;[0m                                            &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.editaLimite(java.math.BigDecimal)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mel plan está en la versión &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2&amp;amp#27;[0m                                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.version(int)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32maprobar la versión &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m1&amp;amp#27;[0m&amp;amp#27;[32m se rechaza&amp;amp#27;[0m                                                     &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.aprobarObsoleta(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Aprobar dos veces la misma versión aplica el límite una sola vez" classname="RunCucumberTest" time="4.969">
+    <system-out>
+@US032 @TS023 @US035 @sprint2 @db
+Escenario: Aprobar dos veces la misma versión aplica el límite una sola vez   &amp;amp#27;[90m# features/us032-plan-mensual.feature:24&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun entorno con base de datos de prueba&amp;amp#27;[0m                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.entornoConBase()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32muna persona con gastos de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m580.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) en &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.personaConGastos(java.math.BigDecimal,java.lang.String,int,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mque Gemini propone un límite de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m520.00&amp;amp#27;[0m&amp;amp#27;[32m para la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m               &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.geminiPropone(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun plan generado para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-12"&amp;amp#27;[0m                                        &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.planGenerado(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mel límite editado a &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m510.00&amp;amp#27;[0m                                                &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.limiteEditado(java.math.BigDecimal)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona aprueba la versión &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2&amp;amp#27;[0m&amp;amp#27;[32m dos veces&amp;amp#27;[0m                            &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.apruebaDosVeces(int)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mel plan queda en estado &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"ACTIVE"&amp;amp#27;[0m                                   &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.estadoPlan(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mexiste un solo límite mensual de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m510.00&amp;amp#27;[0m                                   &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.unSoloLimite(java.math.BigDecimal)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mla persona recibe un solo aviso de plan aplicado&amp;amp#27;[0m                          &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.unAvisoAplicado()&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Un gasto que alcanza el límite genera un solo aviso" classname="RunCucumberTest" time="5.782">
+    <system-out>
+@US032 @TS023 @US035 @sprint2 @db
+Escenario: Un gasto que alcanza el límite genera un solo aviso                &amp;amp#27;[90m# features/us032-plan-mensual.feature:32&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun entorno con base de datos de prueba&amp;amp#27;[0m                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.entornoConBase()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32muna persona con gastos de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m580.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) en &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.personaConGastos(java.math.BigDecimal,java.lang.String,int,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mque Gemini propone un límite de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m520.00&amp;amp#27;[0m&amp;amp#27;[32m para la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m               &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.geminiPropone(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun plan generado para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-12"&amp;amp#27;[0m                                        &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.planGenerado(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mel límite editado a &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m510.00&amp;amp#27;[0m                                                &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.limiteEditado(java.math.BigDecimal)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mla versión &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2&amp;amp#27;[0m&amp;amp#27;[32m aprobada&amp;amp#27;[0m                                                     &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.versionAprobada(int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mse registra dos veces un gasto de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m510.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m          &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.registraGasto(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse guarda un solo gasto seguido&amp;amp#27;[0m                                    &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.unGastoSeguido()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mla persona recibe un solo aviso de límite alcanzado&amp;amp#27;[0m                       &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.unAvisoLimite()&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Otra persona no puede ver el plan" classname="RunCucumberTest" time="0.68">
+    <system-out>
+@US032 @TS023 @US035 @sprint2 @db
+Escenario: Otra persona no puede ver el plan                                  &amp;amp#27;[90m# features/us032-plan-mensual.feature:40&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun entorno con base de datos de prueba&amp;amp#27;[0m                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.entornoConBase()&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32muna persona con gastos de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m580.00&amp;amp#27;[0m&amp;amp#27;[32m en la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) en &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.personaConGastos(java.math.BigDecimal,java.lang.String,int,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mque Gemini propone un límite de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m520.00&amp;amp#27;[0m&amp;amp#27;[32m para la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m               &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.geminiPropone(java.math.BigDecimal,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mun plan generado para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-12"&amp;amp#27;[0m                                        &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.planGenerado(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32motra persona no puede consultar el plan&amp;amp#27;[0m                            &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.otraPersona()&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="La IA sugiere una categoría existente" classname="RunCucumberTest" time="0.113">
+    <system-out>
+@US033 @sprint2
+Escenario: La IA sugiere una categoría existente                                      &amp;amp#27;[90m# features/us033-categorizacion.feature:11&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque el modelo clasifica el gasto como la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m                          &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.modeloClasifica(int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona pide una sugerencia para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Almuerzo en el menú"&amp;amp#27;[0m&amp;amp#27;[32m por &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m12.50&amp;amp#27;[0m&amp;amp#27;[32m &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1mPEN&amp;amp#27;[0m      &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.pideSugerencia(java.lang.String,java.math.BigDecimal,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mla respuesta tiene estado &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"SUGGESTED"&amp;amp#27;[0m&amp;amp#27;[32m y la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m              &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.sugerida(java.lang.String,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mno se guarda ningún dato hasta que la persona confirme&amp;amp#27;[0m                            &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.nadaGuardado()&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="La IA devuelve una categoría que no pertenece a la persona" classname="RunCucumberTest" time="0.353">
+    <system-out>
+@US033 @sprint2
+Escenario: La IA devuelve una categoría que no pertenece a la persona                 &amp;amp#27;[90m# features/us033-categorizacion.feature:17&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque el modelo clasifica el gasto como la categoría &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m999&amp;amp#27;[0m                         &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.modeloClasifica(int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona pide una sugerencia para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Gasto raro"&amp;amp#27;[0m&amp;amp#27;[32m por &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m5.00&amp;amp#27;[0m&amp;amp#27;[32m &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1mPEN&amp;amp#27;[0m                &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.pideSugerencia(java.lang.String,java.math.BigDecimal,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mla respuesta tiene estado &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"UNAVAILABLE"&amp;amp#27;[0m&amp;amp#27;[32m y no incluye categoría&amp;amp#27;[0m             &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.noDisponible(java.lang.String)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Example #1.1" classname="RunCucumberTest" time="0.192">
+    <system-out>
+@US033 @sprint2
+Esquema del escenario: Se rechazan solicitudes inválidas                              &amp;amp#27;[90m# features/us033-categorizacion.feature:28&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona pide una sugerencia para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m""&amp;amp#27;[0m&amp;amp#27;[32m por &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m10.00&amp;amp#27;[0m&amp;amp#27;[32m &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1mPEN&amp;amp#27;[0m                         &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.pideSugerencia(java.lang.String,java.math.BigDecimal,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse rechaza la solicitud con el código &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m400&amp;amp#27;[0m                                  &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.solicitudRechazada(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Example #1.2" classname="RunCucumberTest" time="0.097">
+    <system-out>
+@US033 @sprint2
+Esquema del escenario: Se rechazan solicitudes inválidas                              &amp;amp#27;[90m# features/us033-categorizacion.feature:29&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona pide una sugerencia para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Taxi"&amp;amp#27;[0m&amp;amp#27;[32m por &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m10.00&amp;amp#27;[0m&amp;amp#27;[32m &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1mUSD&amp;amp#27;[0m                     &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.pideSugerencia(java.lang.String,java.math.BigDecimal,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse rechaza la solicitud con el código &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m400&amp;amp#27;[0m                                  &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.solicitudRechazada(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Example #1.3" classname="RunCucumberTest" time="0.054">
+    <system-out>
+@US033 @sprint2
+Esquema del escenario: Se rechazan solicitudes inválidas                              &amp;amp#27;[90m# features/us033-categorizacion.feature:30&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona pide una sugerencia para &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Taxi"&amp;amp#27;[0m&amp;amp#27;[32m por &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m-5.00&amp;amp#27;[0m&amp;amp#27;[32m &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1mPEN&amp;amp#27;[0m                     &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.pideSugerencia(java.lang.String,java.math.BigDecimal,java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse rechaza la solicitud con el código &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m400&amp;amp#27;[0m                                  &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.solicitudRechazada(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Resumen de gastos hormiga del mes" classname="RunCucumberTest" time="0.189">
+    <system-out>
+@US034 @sprint2
+Escenario: Resumen de gastos hormiga del mes                                          &amp;amp#27;[90m# features/us034-asistente-financiero.feature:8&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mlos gastos personales de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m2026-11&amp;amp#27;[0m&amp;amp#27;[32m:&amp;amp#27;[0m                                                 &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.gastos(java.lang.String,io.cucumber.datatable.DataTable)&amp;amp#27;[0m
+    | categoria | monto |
+    | 17        | 8.50  |
+    | 17        | 4.00  |
+    | 18        | 10.00 |
+    | 18        | 50.00 |
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona consulta el resumen financiero de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-11"&amp;amp#27;[0m                       &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.consultaResumen(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse cuentan &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m3&amp;amp#27;[0m&amp;amp#27;[32m gastos hormiga por un total de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m22.50&amp;amp#27;[0m                          &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.hormiga(int,java.math.BigDecimal)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mla categoría con mayor total es &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m con &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m12.50&amp;amp#27;[0m                                &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.mayorCategoria(java.lang.String,java.math.BigDecimal)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Mes sin gastos" classname="RunCucumberTest" time="0.07">
+    <system-out>
+@US034 @sprint2
+Escenario: Mes sin gastos                                                             &amp;amp#27;[90m# features/us034-asistente-financiero.feature:20&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mY &amp;amp#27;[0m&amp;amp#27;[32mno tiene gastos registrados&amp;amp#27;[0m                                                       &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.sinGastos()&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona consulta el resumen financiero de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"2026-11"&amp;amp#27;[0m                       &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.consultaResumen(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse rechaza la consulta con el código &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m422&amp;amp#27;[0m                                   &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.consultaRechazada(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+  <testcase name="Mes con formato inválido" classname="RunCucumberTest" time="0.056">
+    <system-out>
+@US034 @sprint2
+Escenario: Mes con formato inválido                                                   &amp;amp#27;[90m# features/us034-asistente-financiero.feature:26&amp;amp#27;[0m
+  &amp;amp#27;[32mDado &amp;amp#27;[0m&amp;amp#27;[32mque la persona tiene las categorías de gasto &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Comida"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m17&amp;amp#27;[0m&amp;amp#27;[32m) y &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"Transporte"&amp;amp#27;[0m&amp;amp#27;[32m (&amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m18&amp;amp#27;[0m&amp;amp#27;[32m)&amp;amp#27;[0m &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.categorias(java.lang.String,int,java.lang.String,int)&amp;amp#27;[0m
+  &amp;amp#27;[32mCuando &amp;amp#27;[0m&amp;amp#27;[32mla persona consulta el resumen financiero de &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m"noviembre"&amp;amp#27;[0m                     &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.consultaResumen(java.lang.String)&amp;amp#27;[0m
+  &amp;amp#27;[32mEntonces &amp;amp#27;[0m&amp;amp#27;[32mse rechaza la consulta con el código &amp;amp#27;[0m&amp;amp#27;[32m&amp;amp#27;[1m400&amp;amp#27;[0m                                   &amp;amp#27;[90m# com.resolum.intiva.poc.PlanningSteps.consultaRechazada(int)&amp;amp#27;[0m
+</system-out>
+  </testcase>
+</testsuite>

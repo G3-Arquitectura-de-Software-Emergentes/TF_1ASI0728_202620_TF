@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.resolum.intiva.features.iam.data.remote.services.AuthServiceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T01:20:45.721Z" hostname="DESKTOP-P96383U" time="0.104">
+  <testcase name="signUp should return success response" classname="com.resolum.intiva.features.iam.data.remote.services.AuthServiceTest" time="0.104" />
+  <system-out />
+  <system-err />
+</testsuite>

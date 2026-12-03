@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.resolum.intiva.poc.PlanPushDeliveryTest" time="3.317" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="failedPushRemainsPendingAndRetriesWithoutCreatingAnotherNotice" classname="com.resolum.intiva.poc.PlanPushDeliveryTest" time="3.311">
+    <system-out>2026-12-02T20:16:25.836-05:00  WARN 5100 --- [           main] c.resolum.intiva.poc.PlanPushPublisher   : Plan push will retry. eventId=58536a9d-3a58-42b4-9d44-5981ac0c1b2f, error=ServiceUnavailable
+</system-out>
+  </testcase>
+</testsuite>

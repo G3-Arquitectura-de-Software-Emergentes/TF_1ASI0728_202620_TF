@@ -1,0 +1,4 @@
+java.lang.AssertionError: Status expected:<401> but was:<500>
+java.lang.AssertionError: Status expected:<401> but was:<500>
+[ERROR]   SignInFailureRegressionTest.unknownEmailReturnsUnauthorizedWithoutIssuingToken:32->requestInvalidCredentials:47 Status expected:<401> but was:<500>
+[ERROR]   SignInFailureRegressionTest.wrongPasswordHasTheSameResponseAsUnknownEmail:40->requestInvalidCredentials:47 Status expected:<401> but was:<500>

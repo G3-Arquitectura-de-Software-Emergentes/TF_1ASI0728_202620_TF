@@ -1,0 +1,17 @@
+dist/assets/sign-in-view-Cjp6JFia.js                  10.18 kB │ gzip:   3.43 kB
+dist/assets/purify-C4FLOZrV.js                        20.78 kB │ gzip:   8.66 kB
+dist/assets/reports-view-CgowF-va.js                  21.77 kB │ gzip:   7.75 kB
+dist/assets/dashboard-view-CquT94cf.js                24.02 kB │ gzip:   7.37 kB
+dist/assets/auth.store--mUkwVIv.js                    45.24 kB │ gzip:  17.27 kB
+dist/assets/index.es-C8r-Nbn-.js                     151.42 kB │ gzip:  48.90 kB
+dist/assets/html2canvas-FwLu9os3.js                  199.55 kB │ gzip:  46.78 kB
+dist/assets/dist-DkB_q8gi.js                         205.03 kB │ gzip:  71.23 kB
+dist/assets/jspdf.es.min-DVnkp7hl.js                 341.72 kB │ gzip: 112.16 kB
+dist/assets/index-Yw6UXAzt.js                      1,044.11 kB │ gzip: 244.90 kB
+
+✓ built in 15.13s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

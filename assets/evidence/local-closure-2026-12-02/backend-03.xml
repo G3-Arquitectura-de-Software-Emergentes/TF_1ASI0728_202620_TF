@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest" time="1.04" tests="4" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="wrongPasswordHasTheSameResponseAsUnknownEmail" classname="com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest" time="0.73">
+    <system-out>20:12:00.601 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:12:00.601 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:12:00.601 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+</system-out>
+  </testcase>
+  <testcase name="unknownEmailReturnsUnauthorizedWithoutIssuingToken" classname="com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest" time="0.041">
+    <system-out>20:12:01.206 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:12:01.207 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:12:01.207 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+</system-out>
+  </testcase>
+  <testcase name="validCredentialsStillReturnAnAuthenticatedUser" classname="com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest" time="0.051">
+    <system-out>20:12:01.247 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:12:01.247 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:12:01.248 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+</system-out>
+  </testcase>
+  <testcase name="infrastructureFailureRemainsAnInternalErrorWithoutLeakingDetails" classname="com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest" time="0.045">
+    <system-out>20:12:01.302 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+20:12:01.302 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+20:12:01.303 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+</system-out>
+  </testcase>
+</testsuite>

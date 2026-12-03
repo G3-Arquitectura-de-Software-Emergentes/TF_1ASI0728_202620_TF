@@ -1,0 +1,17 @@
+8:06:58 p. m. [vite] (client) [optimizer] scanning dependencies...
+8:07:02 p. m. [vite] (client) [optimizer] bundling dependencies...
+✔ 401 displays invalid credentials and removes stale credentials (25.3906ms)
+✔ 500 remains a server error instead of pretending credentials were incorrect (3.3105ms)
+8:07:28 p. m. [vite] (client) [optimizer] scanning dependencies...
+8:07:31 p. m. [vite] (client) [optimizer] bundling dependencies...
+✔ read state is restored from the API after recreating the store (51.0744ms)
+✔ failed persistence leaves the item unread and allows a retry (17.3792ms)
+✔ mark all persists each unread item without sending already-read items (4.8721ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55664.7007

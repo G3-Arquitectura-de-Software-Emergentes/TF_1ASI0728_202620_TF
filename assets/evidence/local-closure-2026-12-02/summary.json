@@ -1,0 +1,119 @@
+{
+  "backend": {
+    "counts": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "com.resolum.intiva.platform.communications.interfaces.rest.controllers.NotificationReadControllerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.platform.communications.NotificationReadPersistenceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.platform.iam.interfaces.rest.controllers.SignInFailureRegressionTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "build": "passed"
+  },
+  "poc": {
+    "counts": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "com.resolum.intiva.poc.GatewayRoutesTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.poc.PlanPersistenceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.poc.PlanPushDeliveryTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.poc.RunCucumberTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "android": {
+    "counts": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "com.resolum.intiva.features.communications.data.remote.services.NotificationReadServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.features.iam.data.remote.services.AuthServiceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.resolum.intiva.features.iam.data.repositories.AuthRepositoryImplTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "build": "passed"
+  },
+  "web": {
+    "counts": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build": "passed"
+  },
+  "main_commits": {
+    "api": "35ebe5b310a2f37b5cb66cb360745f8b1c73b95c",
+    "android": "1110d6c67a2137824a81c781ab5a37be879ba66a",
+    "web": "87fad62115318dd1c41d3e97d805c0a525f84195"
+  },
+  "total_tests": 35
+}

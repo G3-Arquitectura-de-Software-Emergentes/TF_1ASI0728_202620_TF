@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="24.196" tests="13" skipped="0" failures="0" errors="0">
+<testcase classname="US 032, US 035 y TS 023 · Plan mensual con aprobación idempotente" name="El borrador no aplica ningún límite hasta la aprobación" time="4.288">
+<system-out><![CDATA[
+Dado un entorno con base de datos de prueba.................................passed
+Y una persona con gastos de 580.00 en la categoría "Comida" (17) en 2026-11.passed
+Y que Gemini propone un límite de 520.00 para la categoría 17...............passed
+Cuando la persona genera el plan de "2026-12"...............................passed
+Entonces el plan queda en estado "DRAFT"....................................passed
+Y no existe ningún límite mensual guardado..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 032, US 035 y TS 023 · Plan mensual con aprobación idempotente" name="Editar el límite crea una nueva versión y una versión obsoleta no se aprueba" time="5.502">
+<system-out><![CDATA[
+Dado un entorno con base de datos de prueba.................................passed
+Y una persona con gastos de 580.00 en la categoría "Comida" (17) en 2026-11.passed
+Y que Gemini propone un límite de 520.00 para la categoría 17...............passed
+Dado un plan generado para "2026-12"........................................passed
+Cuando la persona edita el límite a 510.00..................................passed
+Entonces el plan está en la versión 2.......................................passed
+Y aprobar la versión 1 se rechaza...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 032, US 035 y TS 023 · Plan mensual con aprobación idempotente" name="Aprobar dos veces la misma versión aplica el límite una sola vez" time="4.953">
+<system-out><![CDATA[
+Dado un entorno con base de datos de prueba.................................passed
+Y una persona con gastos de 580.00 en la categoría "Comida" (17) en 2026-11.passed
+Y que Gemini propone un límite de 520.00 para la categoría 17...............passed
+Dado un plan generado para "2026-12"........................................passed
+Y el límite editado a 510.00................................................passed
+Cuando la persona aprueba la versión 2 dos veces............................passed
+Entonces el plan queda en estado "ACTIVE"...................................passed
+Y existe un solo límite mensual de 510.00...................................passed
+Y la persona recibe un solo aviso de plan aplicado..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 032, US 035 y TS 023 · Plan mensual con aprobación idempotente" name="Un gasto que alcanza el límite genera un solo aviso" time="5.765">
+<system-out><![CDATA[
+Dado un entorno con base de datos de prueba.................................passed
+Y una persona con gastos de 580.00 en la categoría "Comida" (17) en 2026-11.passed
+Y que Gemini propone un límite de 520.00 para la categoría 17...............passed
+Dado un plan generado para "2026-12"........................................passed
+Y el límite editado a 510.00................................................passed
+Y la versión 2 aprobada.....................................................passed
+Cuando se registra dos veces un gasto de 510.00 en la categoría 17..........passed
+Entonces se guarda un solo gasto seguido....................................passed
+Y la persona recibe un solo aviso de límite alcanzado.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 032, US 035 y TS 023 · Plan mensual con aprobación idempotente" name="Otra persona no puede ver el plan" time="0.667">
+<system-out><![CDATA[
+Dado un entorno con base de datos de prueba.................................passed
+Y una persona con gastos de 580.00 en la categoría "Comida" (17) en 2026-11.passed
+Y que Gemini propone un límite de 520.00 para la categoría 17...............passed
+Dado un plan generado para "2026-12"........................................passed
+Entonces otra persona no puede consultar el plan............................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 033 · Categorización sugerida por IA" name="La IA sugiere una categoría existente" time="0.084">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Dado que el modelo clasifica el gasto como la categoría 17..................passed
+Cuando la persona pide una sugerencia para "Almuerzo en el menú" por 12.50 PEN.passed
+Entonces la respuesta tiene estado "SUGGESTED" y la categoría "Comida"......passed
+Y no se guarda ningún dato hasta que la persona confirme....................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 033 · Categorización sugerida por IA" name="La IA devuelve una categoría que no pertenece a la persona" time="0.132">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Dado que el modelo clasifica el gasto como la categoría 999.................passed
+Cuando la persona pide una sugerencia para "Gasto raro" por 5.00 PEN........passed
+Entonces la respuesta tiene estado "UNAVAILABLE" y no incluye categoría.....passed
+]]></system-out>
+</testcase>
+<testcase classname="US 033 · Categorización sugerida por IA" name="Se rechazan solicitudes inválidas - #1.1" time="0.097">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Cuando la persona pide una sugerencia para "" por 10.00 PEN.................passed
+Entonces se rechaza la solicitud con el código 400..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 033 · Categorización sugerida por IA" name="Se rechazan solicitudes inválidas - #1.2" time="0.044">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Cuando la persona pide una sugerencia para "Taxi" por 10.00 USD.............passed
+Entonces se rechaza la solicitud con el código 400..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 033 · Categorización sugerida por IA" name="Se rechazan solicitudes inválidas - #1.3" time="0.04">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Cuando la persona pide una sugerencia para "Taxi" por -5.00 PEN.............passed
+Entonces se rechaza la solicitud con el código 400..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 034 · Asistente financiero y gastos hormiga" name="Resumen de gastos hormiga del mes" time="0.165">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Y los gastos personales de 2026-11:.........................................passed
+Cuando la persona consulta el resumen financiero de "2026-11"...............passed
+Entonces se cuentan 3 gastos hormiga por un total de 22.50..................passed
+Y la categoría con mayor total es "Comida" con 12.50........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 034 · Asistente financiero y gastos hormiga" name="Mes sin gastos" time="0.051">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Y no tiene gastos registrados...............................................passed
+Cuando la persona consulta el resumen financiero de "2026-11"...............passed
+Entonces se rechaza la consulta con el código 422...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="US 034 · Asistente financiero y gastos hormiga" name="Mes con formato inválido" time="0.043">
+<system-out><![CDATA[
+Dado que la persona tiene las categorías de gasto "Comida" (17) y "Transporte" (18).passed
+Cuando la persona consulta el resumen financiero de "noviembre".............passed
+Entonces se rechaza la consulta con el código 400...........................passed
+]]></system-out>
+</testcase>
+</testsuite>

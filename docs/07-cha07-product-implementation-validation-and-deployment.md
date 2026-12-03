@@ -231,7 +231,7 @@ Al cierre del Sprint 1, la integración se comprobó en local. La publicación d
 | Backend en la nube | Pendiente de publicación | Publicar el gateway con HTTPS y registrar la URL, la versión desplegada y una comprobación de disponibilidad. |
 | Aplicación móvil de distribución | Pendiente de publicación | Generar una compilación que use el gateway HTTPS y registrar su versión y enlace de Firebase App Distribution. |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
-| Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
+| Aplicación web | Código integrado y release 2.1.0; publicación pendiente de verificar | Proxy hacia AWS y compilación listos. Registrar URL pública, versión publicada, recorrido con sesión y capturas al completar el despliegue. |
 
 #### 7.2.1.8. Team Collaboration Insights during Sprint
 
@@ -335,6 +335,21 @@ La prueba utiliza PostgreSQL real; Gemini y LegacyClient son dobles y la entrega
 | intiva-api-platform | feature/bdd-gherkin-tests | b10c461 | test(bdd): add Gherkin features for US 032, US 033, US 034, US 035 and TS 023 | 30/11/2026 |
 | intiva-api-platform | feature/bdd-gherkin-tests | 9930c6b | test(bdd): implement step definitions for the sprint features | 30/11/2026 |
 
+##### Cierre local de integración y correcciones — 02/12/2026
+
+Las ramas pendientes se integraron mediante pull requests y se verificó que el código probado coincide con `main`. La revisión corrigió dos comportamientos: el login de credenciales inválidas respondía 500, y la lectura de notificaciones de la web se perdía al recargar. Ahora el login responde 401 con el mismo mensaje para correo inexistente o contraseña incorrecta; la lectura se persiste mediante `PATCH /api/v1/notifications/{id}/read`, validando al destinatario autenticado. El cliente web interpreta el estado READ del servidor y conserva el aviso sin leer si falla la actualización.
+
+| Componente | Resultado local | Integración |
+| --- | --- | --- |
+| API | 10 pruebas nuevas aprobadas; JAR generado. Incluye autorización y recarga del estado READ en PostgreSQL. | [PR #2](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/pull/2), `main` en `35ebe5b`. |
+| PoC | 16 pruebas aprobadas, incluidos 13 escenarios BDD y los cinco con PostgreSQL. | Ramas PoC/Firebase y BDD/Swagger incorporadas al mismo PR de API. |
+| Android | 4 pruebas aprobadas y APK debug generado. Campana de Movimientos, detalle/lectura de avisos, selector para compartir y acceso a ayuda conectados. | [PR #1](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/pull/1), `main` en `1110d6c`. |
+| Web | 5 pruebas aprobadas y compilación de producción correcta. Lectura individual/masiva persistida y mensaje adecuado ante 401. | [PR #1 a develop](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/1) y [PR #2 a main](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/2), `87fad62`. |
+
+**Total: 35 pruebas, 0 fallos, 0 errores y 0 omitidas.** Se publican el [procedimiento, resumen verificable y resultados JUnit/Cucumber](../assets/evidence/local-closure-2026-12-02/README.md). Las pruebas del cliente utilizan HTTP simulado y las de persistencia usan una base PostgreSQL exclusiva. No se presentan como una nueva sesión autenticada contra AWS ni como una entrega FCM en un dispositivo.
+
+**Límite del cierre:** integrar en GitHub y compilar no actualiza los servidores ni la aplicación instalada. La corrección de Swagger y los endpoints nuevos deben publicarse en AWS posteriormente; la web debe publicarse en Vercel y el APK actualizado debe distribuirse antes de verificar el recorrido desplegado. No se ejecutó ningún despliegue ni prueba física en esta revisión. Recuperación de contraseña y Google Sign-In permanecen sin endpoint de soporte; el push web sigue como mejora condicionada al alcance. Compartir abre el selector de Android y ayuda abre el centro existente, sin enviar mensajes o tickets automáticamente.
+
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
 El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (build 1008), instalada desde Firebase App Distribution y conectada al gateway publicado en AWS. El video de evidencia muestra, con narración, los siguientes flujos de navegación:
@@ -345,7 +360,7 @@ El incremento se ejecutó en un Samsung Galaxy A34 con la aplicación 3.0.8 (bui
 4. **Aprobación y aplicación del plan.** Al aprobar, el límite y el recordatorio quedan aplicados y la persona recibe el aviso dentro de la aplicación y como notificación push.
 5. **Consulta de límites.** Pantalla de límites del mes del plan, con el límite aprobado, lo gastado y lo disponible, y saldo actualizado en el inicio.
 
-[<img src="../assets/img/cap07/deployment-evidence-plan-aplicado-push.jpg" width="320" alt="Captura del video de evidencia de despliegue: plan aplicado y notificación push en el celular"/>]([https://youtu.be/J-HCOQTsc5w](https://youtu.be/J-HCOQTsc5w))
+[<img src="../assets/img/cap07/deployment-evidence-plan-aplicado-push.jpg" width="320" alt="Captura del video de evidencia de despliegue: plan aplicado y notificación push en el celular"/>](https://youtu.be/J-HCOQTsc5w)
 
 *Captura del video de evidencia (02:11): plan activo, límite de Alimentación aplicado y notificación push recibida en el celular. El video se reproduce desde el enlace de la captura. Fuente: elaboración propia.*
 
@@ -401,9 +416,9 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 | Backend en AWS | Desplegado | Máquina virtual con Docker Compose y Caddy como proxy inverso. Modelo de Gemini `gemini-3.1-flash-lite` y push con el proyecto de Firebase `intiva-emergentes`. |
 | Flujo de GitHub Actions de la aplicación móvil | Verificado | Se ejecutó dos veces con disparo manual: sin publicar, para obtener el APK firmado (artefacto `intiva-release-7`), y publicando, para enviarlo a Firebase. Ambas ejecuciones terminaron en verde. |
 | Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.8 (build 1008) en el proyecto `intiva-emergentes`, con invitación a una cuenta de prueba. |
-| Aplicación móvil en celular real | Verificado en parte | Recorrido completo hasta la aprobación del plan y la notificación push recibida. Queda pendiente mostrar en el celular el aviso único al cruzar el límite: el plan es de diciembre y esa prueba solo es posible desde el 1 de diciembre. |
+| Aplicación móvil en celular real | Verificado en parte | Recorrido completo hasta la aprobación del plan y la notificación push recibida. Queda pendiente mostrar en el celular el aviso único al cruzar el límite: el plan es de diciembre y la verificación física sigue pendiente y no se realizó en esta revisión local. |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
-| Aplicación web | Publicación pendiente de verificar | Registrar la URL pública y la versión cuando se confirme su disponibilidad. |
+| Aplicación web | Código integrado y release 2.1.0; publicación pendiente de verificar | Proxy hacia AWS y compilación listos. Registrar URL pública, versión publicada, recorrido con sesión y capturas al completar el despliegue. |
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 

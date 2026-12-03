@@ -1,29 +1,38 @@
-# Intiva — estado de evidencias al 2 de diciembre de 2026
+# Intiva — cierre local y pendientes al 2 de diciembre de 2026
 
 ## Hecho
 
-- BDD: 13 escenarios aprobados, cero fallos y cero omitidos; incluye los cinco con PostgreSQL. Reportes originales en `assets/evidence/bdd-2026-12-02`.
-- Swagger: corrección de rutas versionada; `GatewayRoutesTest` aprobado localmente.
-- GitHub Insights: capturas reales de API, móvil e informe; historial de `develop` para complementar el gráfico de `main`.
-- Structurizr: System Landscape y despliegue, PNG exportados, capturas del visor y DSL validado, en 4.3.1 y 4.3.4.
-- Student Outcome: aportes de los cuatro integrantes actualizados; TF ampliado y Leonardo completado con despliegue AWS, verificación de la PoC y coordinación técnica. Sin campos vacíos; se conservan las entregas anteriores.
-- Web: integración `fix → develop → main`, compilación y release 2.1.0.
-- Entrevistas anteriores: registro de reutilización de tres por segmento con sus enlaces originales.
-- Evaluación heurística: inspección documental del código y evidencias; no se presenta como nueva prueba con usuarios.
+- **Integración por PR:** API main en `35ebe5b`, Android main en `1110d6c`, web integrada a develop y main (`87fad62`). Los cuatro PR están fusionados; el código probado coincide con esos main.
+- **Login corregido:** correo inexistente y contraseña incorrecta devuelven 401 genérico; se conserva 200 para credenciales válidas y 500 genérico para fallos internos. La web distingue el mensaje de credenciales y limpia la sesión anterior.
+- **Lectura persistida:** `PATCH /api/v1/notifications/{id}/read` valida al destinatario autenticado. La web guarda y restaura READ, soporta lectura masiva y mantiene sin leer los avisos si falla la solicitud. Se comprobó persistencia en PostgreSQL con sesiones JPA distintas.
+- **Acciones Android:** campana de Movimientos, detalle de avisos y lectura con error/reintento; compartir abre el selector nativo; ayuda abre el centro existente sin crear un ticket automáticamente.
+- **35 pruebas locales aprobadas, 0 fallos, 0 errores y 0 omitidas:** 10 backend, 16 PoC (incluye 13 BDD y cinco con PostgreSQL), 4 Android y 5 web.
+- **Compilaciones:** JAR de la API, APK debug Android y build de producción web generados correctamente. No se publicó una versión nueva.
+- **Informe ordenado:** web definida como incremento complementario del TF, conclusiones TB2 identificadas como históricas, guía actual de la PoC alineada con AWS, enlaces de video corregidos y cero imágenes locales faltantes. Outcome completo y cierre local registrado.
+- **Evidencias previas conservadas:** diagramas Structurizr y DSL, GitHub Insights, entrevistas históricas reutilizadas y heurística documental. No se borraron imágenes anteriores.
 
 ## Parcial
 
-- Swagger publicado: Leonardo debe desplegar la corrección en la VM; no se accedió a AWS.
-- Aviso al cruzar el límite: backend cubierto por BDD; falta comprobar recepción FCM en el celular. El usuario decidió no conectar un dispositivo. El push de aprobación del video anterior es otra evidencia.
-- Web en Vercel: cuenta disponible, importación bloqueada por «Could not access the repository». Falta conectar GitHub y verificar el despliegue 2.1.0 y sus flujos con una cuenta real.
-- Entrevistas de validación: un registro actual por segmento. Las tres históricas reutilizadas no sustituyen 3–5 sesiones nuevas si la rúbrica las exige.
-- Valoración posterior a la sustentación: se añadirá cuando se realice. El Student Outcome ya incluye los aportes de los cuatro integrantes y los de Leonardo sobre AWS, verificación de la PoC y configuración de Gemini; no quedan campos vacíos.
-- Sprint Backlog 2: tabla existente; faltan URL y captura del tablero Trello.
+- **AWS/Swagger:** corrección integrada y probada localmente. Falta publicar y verificar los cambios del Gateway y los endpoints nuevos; corresponde al responsable de infraestructura.
+- **Web/Vercel:** código y build preparados. Falta completar la conexión del repositorio, publicar y probar con cuenta real. La release 2.1.0 existe; las correcciones posteriores están en main y no se afirman como desplegadas.
+- **Android y FCM:** APK debug compilado. Falta publicar/distribuir el incremento y comprobar en celular el aviso al cruzar el límite. El push previo de aprobación es otra evidencia.
+- **Validación:** tres entrevistas históricas reutilizadas por segmento, un registro actual por segmento e inspección documental. Ampliar sesiones e interacción si se exigen 3–5 validaciones actuales.
+- **Sprint Backlog 2:** tabla redactada; faltan URL y captura de Trello. El roadmap se compara con los sprints documentados hasta contar con evidencia del tablero.
 
-## Pendiente
+## Pendiente para el cierre de entrega
 
-- Capturas de las consolas de despliegue AWS/Caddy/Firebase/GitHub Actions que aún no estén respaldadas por imágenes existentes del informe.
-- Anexo de videos de exposiciones.
-- Revisión de baja prioridad de referencias antiguas de Azure en el README de la PoC, imágenes sin uso y Redis Cloud. No se modificaron esos servicios en esta revisión.
+- Tras publicar, verificar web con sesión: panel, gráficos, PDF/CSV, notificaciones persistidas y grupo familiar.
+- Capturas restantes de AWS/Caddy, Firebase, Actions y Vercel Ready con la aplicación funcionando; registrar URL y versión publicadas.
+- Anexo de videos de exposiciones, datos faltantes de validación y valoración posterior a la sustentación cuando se realice.
 
-No se crearon cuentas, no se modificó la VM ni se usó PostgreSQL de producción. La base de los escenarios BDD fue temporal y exclusiva para pruebas.
+## Mejoras condicionadas al alcance
+
+- **Push del navegador:** FCM web sigue como stub; implementarlo si se exige push web. Los avisos consultados por API y su lectura sí están conectados.
+- **Recuperación de contraseña y Google Sign-In:** sin endpoints de soporte en la API actual; continúan pendientes.
+- **Arquitectura futura:** extraer los contextos restantes y usar Redis Cloud no son requisitos del TF documentado. Redis local ya forma parte de la PoC.
+
+## Evidencia
+
+[Procedimiento, resultados y PR](https://github.com/G3-Arquitectura-de-Software-Emergentes/TF_1ASI0728_202620_TF/tree/develop/assets/evidence/local-closure-2026-12-02).
+
+No se realizaron despliegues, publicaciones en Firebase, nuevas sesiones en servicios externos ni pruebas en celular. Se reutilizó la autorización Git existente para los PR. PostgreSQL de producción no se modificó: las pruebas usaron una base local exclusiva.

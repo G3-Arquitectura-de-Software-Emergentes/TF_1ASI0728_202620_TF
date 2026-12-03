@@ -62,6 +62,8 @@ El equipo consolidó el diseño táctico y la experiencia de usuario de Intiva, 
 
 ### TB2: Conclusiones del equipo
 
+*Este apartado conserva el cierre histórico de TB2. Los avances posteriores de Android, AWS y la aplicación web se describen en las conclusiones TF y en el capítulo VII.*
+
 La arquitectura objetivo separa los contextos en microservicios detrás de Spring Cloud Gateway. El Sprint 1 verificó localmente la integración del agente, Finances, Savings y Communications con PostgreSQL y RabbitMQ. El backend modular mantiene las funciones que todavía no se han migrado.
 
 Gemini generó un plan a partir de gastos de prueba. La aprobación persistió el límite editado y el reintento de la misma versión conservó un solo aviso. La segunda ejecución verificó un aporte previsto, un recordatorio programado y un aviso al superar el límite. Los mock-ups, el prototipo y los testimonios documentan los recorridos esperados. Quedan pendientes la demostración desde Android y la evidencia de publicación.
@@ -94,17 +96,17 @@ Las conclusiones comparan el resultado con lo que el informe planteó en el cap�
 
 Ninguna hipótesis queda validada: el TF verificó que la funcionalidad existe y se comporta como se diseñó, no que cambie la conducta financiera de los usuarios.
 
-**Frente al roadmap.** El informe no incluye una sección de roadmap, por lo que la comparación se hizo con el alcance de los sprints. El Sprint 1 cumplió su objetivo de integrar el plan mensual con la aplicación Android y el backend, con las salvedades de las recomendaciones; el Sprint 2 (7.2.2) reúne las verificaciones pendientes y la documentación OpenAPI. Quedan fuera del alcance de este TF las suscripciones, la aplicación web y la migración de los contextos restantes desde el backend modular a microservicios. [COMPLETAR: si el equipo tiene un roadmap en Trello u otro medio, incorporarlo en el capítulo VII y ajustar esta comparación.]
+**Frente al roadmap.** El informe no incluye una sección de roadmap, por lo que la comparación se hizo con el alcance de los sprints. El Sprint 1 cumplió su objetivo de integrar el plan mensual con la aplicación Android y el backend, con las salvedades de las recomendaciones; el Sprint 2 (7.2.2) reúne las verificaciones pendientes y la documentación OpenAPI. La aplicación web se incorpora como incremento complementario del TF: el código está integrado y versionado en 2.1.0, mientras que su publicación y validación con sesión permanecen pendientes. Quedan fuera del alcance implementado las suscripciones y la extracción de los contextos restantes del backend modular a procesos independientes. No se dispone de una URL y captura verificables del roadmap o tablero de Trello; por ello, la comparación se mantiene contra el alcance documentado de los sprints hasta incorporar esa evidencia.
 
 **Conclusión general.** La arquitectura de microservicios con un agente de IA que solo propone y exige aprobación es viable y quedó demostrada de punta a punta en un celular real. La propuesta de valor frente a Fintonic, Monefy y Plum se sostiene en el diseño, pero su efecto en los usuarios depende de la validación con ambos segmentos y de métricas con línea base.
 
 ### Recomendaciones
 
-- Mostrar en el celular el aviso único al cruzar el límite del plan (posible desde el 1 de diciembre de 2026) y confirmar la URL y la versión de la aplicación web, que la sección 7.2.1.7 aún marca como publicación pendiente de verificar.
+- Completar, en una etapa posterior, la verificación física del aviso único al cruzar el límite y registrar la URL y versión de la web publicada. Estas comprobaciones no se realizaron en la revisión local del 02/12/2026.
 - Desplegar la ruta de Swagger del API Gateway y registrar en la sección 7.2.2.3 la URL verificada y las capturas con datos de muestra.
 - Conciliar la matriz de respuestas de las entrevistas, los precios y datos del equipo de la landing y las versiones del stack con sus fuentes correspondientes.
 - Mantener alineados los diagramas de los capítulos IV y V cuando cambie un microservicio, un evento o una relación entre contextos, y versionar el catálogo de eventos (DT-02).
-- Probar borradores con datos insuficientes, versiones obsoletas, fallos parciales y reintentos sin duplicados.
+- Mantener las regresiones automatizadas de versiones obsoletas y reintentos sin duplicados, ya cubiertas por BDD, y ampliar la comprobación de datos insuficientes y fallos parciales en el entorno integrado.
 - Evaluar la categorización y las recomendaciones con casos del dominio, sin presentar confianza como precisión medida. Verificar continuidad manual e información mínima autorizada.
 - Validar la facilidad de uso con personas de ambos segmentos antes de concluir que el producto reduce el esfuerzo de registro o mejora la coordinación familiar.
 

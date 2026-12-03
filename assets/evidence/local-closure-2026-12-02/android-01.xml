@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.resolum.intiva.features.communications.data.remote.services.NotificationReadServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T01:20:43.723Z" hostname="DESKTOP-P96383U" time="1.984">
+  <testcase name="failed read is surfaced instead of reported as success" classname="com.resolum.intiva.features.communications.data.remote.services.NotificationReadServiceTest" time="1.931" />
+  <testcase name="read sends PATCH and accepts no content" classname="com.resolum.intiva.features.communications.data.remote.services.NotificationReadServiceTest" time="0.029" />
+  <system-out />
+  <system-err />
+</testsuite>
