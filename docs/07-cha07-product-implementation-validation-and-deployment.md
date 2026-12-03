@@ -476,6 +476,10 @@ El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Fir
 
 **Prueba posterior en celular (02/12/2026, 21:39–21:47):** el aviso al cruzar el límite se comprobó físicamente con la versión 3.0.9, como detalla la sección 7.2.2.5.
 
+<img src="../assets/img/cap07/firebase-app-distribution-3.0.9.jpg" width="720" alt="Consola de Firebase App Distribution con las versiones 3.0.9 y 3.0.8 de Intiva"/>
+
+*Versiones de Intiva en Firebase App Distribution, proyecto «Intiva Emergentes»: 3.0.9 (1009), publicada el 02/12/2026, y 3.0.8 (1008), del 30/11/2026. Fuente: Firebase console.*
+
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
 Entre el 25 y el 30 de noviembre de 2026, el equipo trabajó sobre la rama `feature/ai-plan-poc` de la API y del repositorio móvil, y sobre `main` en la landing. Didier Meza concentró los cambios del backend (16 commits en la API y 8 en el repositorio móvil). Camila Loli implementó la interfaz del agente en la aplicación y quitó la página intermedia de redirección de la landing. Leonardo Solis desplegó el backend en AWS y configuró Caddy, el dominio y las credenciales del servidor. Omar Rivera configuró la distribución del APK, probó el recorrido en un celular real, actualizó los README y el guion de la demo, y registró la evidencia en este informe. La rama de la PoC se integró en `main` de la API mediante el pull request #1.
