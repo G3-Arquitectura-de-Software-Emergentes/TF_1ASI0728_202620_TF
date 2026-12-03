@@ -102,7 +102,7 @@ Ninguna hipótesis queda validada: el TF verificó que la funcionalidad existe y
 
 ### Recomendaciones
 
-- Completar, en una etapa posterior, la verificación física del aviso único al cruzar el límite y registrar la URL y versión de la web publicada. Estas comprobaciones no se realizaron en la revisión local del 02/12/2026.
+- Registrar la URL y la versión de la web publicada.
 - Desplegar la ruta de Swagger del API Gateway y registrar en la sección 7.2.2.3 la URL verificada y las capturas con datos de muestra.
 - Conciliar la matriz de respuestas de las entrevistas, los precios y datos del equipo de la landing y las versiones del stack con sus fuentes correspondientes.
 - Mantener alineados los diagramas de los capítulos IV y V cuando cambie un microservicio, un evento o una relación entre contextos, y versionar el catálogo de eventos (DT-02).
