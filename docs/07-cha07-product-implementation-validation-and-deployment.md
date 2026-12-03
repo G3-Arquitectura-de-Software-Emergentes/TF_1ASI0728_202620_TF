@@ -292,6 +292,15 @@ En este Sprint, la API incorporó el descarte de borradores, la consulta de lím
 | intiva-landing-page | main | 68efeeb | feat: update content. | 25/11/2026 |
 | intiva-landing-page | main | c7cdf82 | feat: remove redirection | 30/11/2026 |
 
+
+**Integración del TF por repositorio.** Los enlaces de revisión corresponden al código fusionado; no acreditan por sí solos un despliegue.
+
+| Componente | Repositorio y revisión integrada | Estado del código |
+| --- | --- | --- |
+| API | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform) y [PR #2](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/pull/2) | main, `35ebe5b`: PoC/Firebase, BDD/Swagger, login y lectura autenticada. |
+| Android | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application) y [PR #1](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/pull/1) | main, `1110d6c`: incremento IA y acciones compatibles. |
+| Web | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application), [PR #1 a develop](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/1) y [PR #2 a main](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/2) | main, `87fad62`: lectura persistida y manejo de credenciales inválidas. |
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
 
 Las pruebas automatizadas del Sprint cubren los contratos del plan, el envío push y la categorización con IA. Se ejecutaron en local el 26 de noviembre de 2026, según la [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/blob/feature/ai-plan-poc/poc/README.md).
@@ -349,6 +358,19 @@ Las ramas pendientes se integraron mediante pull requests y se verificó que el 
 **Total: 35 pruebas, 0 fallos, 0 errores y 0 omitidas.** Se publican el [procedimiento, resumen verificable y resultados JUnit/Cucumber](../assets/evidence/local-closure-2026-12-02/README.md). Las pruebas del cliente utilizan HTTP simulado y las de persistencia usan una base PostgreSQL exclusiva. No se presentan como una nueva sesión autenticada contra AWS ni como una entrega FCM en un dispositivo.
 
 **Límite del cierre:** integrar en GitHub y compilar no actualiza los servidores ni la aplicación instalada. La corrección de Swagger y los endpoints nuevos deben publicarse en AWS posteriormente; la web debe publicarse en Vercel y el APK actualizado debe distribuirse antes de verificar el recorrido desplegado. No se ejecutó ningún despliegue ni prueba física en esta revisión. Recuperación de contraseña y Google Sign-In permanecen sin endpoint de soporte; el push web sigue como mejora condicionada al alcance. Compartir abre el selector de Android y ayuda abre el centro existente, sin enviar mensajes o tickets automáticamente.
+
+
+**Enlaces de resultados del TF.**
+
+| Verificación | Resultado y evidencia |
+| --- | --- |
+| Resumen reproducible | [Procedimiento y PR](../assets/evidence/local-closure-2026-12-02/README.md), [resumen JSON](../assets/evidence/local-closure-2026-12-02/summary.json). |
+| Backend, 10 pruebas | [Persistencia JPA](../assets/evidence/local-closure-2026-12-02/backend-01.xml), [autorización y lectura](../assets/evidence/local-closure-2026-12-02/backend-02.xml), [login](../assets/evidence/local-closure-2026-12-02/backend-03.xml), [compilación del JAR](../assets/evidence/local-closure-2026-12-02/backend-build-summary.txt). |
+| PoC, 16 pruebas | [Cucumber HTML](../assets/evidence/local-closure-2026-12-02/cucumber-report.html) y [Cucumber JSON](../assets/evidence/local-closure-2026-12-02/cucumber-report.json), incluidos los 13 escenarios BDD. |
+| Android, 4 pruebas | [Lectura de notificaciones](../assets/evidence/local-closure-2026-12-02/android-01.xml), [contrato de autenticación](../assets/evidence/local-closure-2026-12-02/android-02.xml), [repositorio de autenticación](../assets/evidence/local-closure-2026-12-02/android-03.xml), [compilación del APK debug](../assets/evidence/local-closure-2026-12-02/android-build-summary.txt). |
+| Web, 5 pruebas | [Pruebas del cliente](../assets/evidence/local-closure-2026-12-02/web-tests.log) y [build de producción](../assets/evidence/local-closure-2026-12-02/web-build-summary.txt). |
+
+Los XML y JSON se pueden consultar directamente; para visualizar el reporte HTML completo, descargarlo y abrirlo localmente. Los resultados corresponden a pruebas locales, con los límites de alcance descritos arriba.
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 

@@ -87,10 +87,23 @@ El equipo desarrolló el diseño táctico y la experiencia de usuario de Intiva 
 
 En el TB2, Camila actualizó la arquitectura de microservicios y documentó la configuración de desarrollo y despliegue. Leonardo revisó el diseño táctico y actualizó los diagramas C4 y de componentes. Omar desarrolló los mock-ups, los recorridos de usuario y el prototipo, y preparó el video About-the-Product. Didier documentó las entrevistas de validación e implementó y probó la PoC del plan mensual con Gemini. El equipo reunió estos aportes en el informe, Figma y los repositorios de código. La evidencia del Sprint 1 registra la verificación por API y deja pendientes la demostración en Android y la publicación.
 
+## TF
+
+En el TF, Leonardo desplegó la PoC en AWS con Docker Compose, Caddy y HTTPS, y coordinó la configuración del Gateway y Gemini. Camila implementó y ajustó la interfaz del agente en Android, adaptó la aplicación web al backend de AWS y actualizó la arquitectura y la planificación del Sprint 2. Omar desarrolló los escenarios BDD y sus steps, corrigió las rutas de Swagger y preparó el guion, el video y las evidencias del recorrido móvil. Didier integró las ramas de API, Android y web mediante PR, corrigió el login y la lectura persistida de notificaciones, completó las acciones compatibles de Android y consolidó el informe, los diagramas y las evidencias de colaboración.
+
+El cierre local reunió 35 pruebas aprobadas y las compilaciones de API, Android y web. Los cuatro PR quedaron fusionados y el código verificado coincide con main. Las secciones 7.2.2.3, 7.2.2.4 y 7.2.2.8 presentan los enlaces de implementación, pruebas y colaboración. La publicación de los últimos cambios y las verificaciones con sesión y en el celular se mantienen identificadas como pendientes.
+
 <div style="page-break-after: always;"></div>
 
 ## Contenido
 
+- [Registro de Versiones del Informe](#registro-de-versiones-del-informe)
+- [Project Report Collaboration Insights](#project-report-collaboration-insights)
+  - [TB1:](#tb1)
+  - [TP1](#tp1)
+  - [TB2](#tb2)
+  - [TF](#tf)
+- [Student Outcome](#student-outcome)
 - [Capítulo I: Introducción](#capítulo-i-introducción)
   - [1.1. Startup Profile](#11-startup-profile)
     - [1.1.1. Descripción de la Startup](#111-descripción-de-la-startup)
@@ -100,10 +113,24 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
     - [1.2.2. Lean UX Process](#122-lean-ux-process)
       - [1.2.2.1. Lean UX Problem Statements](#1221-lean-ux-problem-statements)
       - [1.2.2.2. Lean UX Assumptions](#1222-lean-ux-assumptions)
+        - [1.2.2.2.1 Business Assumptions](#12221-business-assumptions)
+        - [1.2.2.2.2 User Assumptions](#12222-user-assumptions)
+        - [1.2.2.2.3 Business Outcomes](#12223-business-outcomes)
+        - [1.2.2.2.4 User Outcomes & Benefits](#12224-user-outcomes--benefits)
+        - [1.2.2.2.5 Feature Assumptions](#12225-feature-assumptions)
       - [1.2.2.3. Lean UX Hypothesis Statements](#1223-lean-ux-hypothesis-statements)
+        - [● Hypothesis Statement #1](#-hypothesis-statement-1)
+        - [● Hypothesis Statement #2](#-hypothesis-statement-2)
+        - [● Hypothesis Statement #3](#-hypothesis-statement-3)
+        - [● Hypothesis Statement #4](#-hypothesis-statement-4)
+        - [● Hypothesis Statement #5](#-hypothesis-statement-5)
       - [1.2.2.4. Lean UX Canvas](#1224-lean-ux-canvas)
   - [1.3. Segmentos objetivo](#13-segmentos-objetivo)
-- [Capítulo II: Requirements Elicitation \& Analysis](#capítulo-ii-requirements-elicitation--analysis)
+          - [● Datos demográficos:](#-datos-demográficos)
+          - [● Perfil:](#-perfil)
+          - [● Datos demográficos:](#-datos-demográficos-1)
+          - [● Perfil:](#-perfil-1)
+- [Capítulo II: Requirements Elicitation & Analysis](#capítulo-ii-requirements-elicitation--analysis)
   - [2.1. Competidores](#21-competidores)
     - [2.1.1. Análisis competitivo](#211-análisis-competitivo)
     - [2.1.2. Estrategias y tácticas frente a competidores](#212-estrategias-y-tácticas-frente-a-competidores)
@@ -120,6 +147,10 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
 - [Capítulo III: Requirements Specification](#capítulo-iii-requirements-specification)
   - [3.1. To-Be Scenario Mapping](#31-to-be-scenario-mapping)
   - [3.2. User Stories](#32-user-stories)
+    - [Epics (Themes & Epics)](#epics-themes--epics)
+    - [Historias de usuario y criterios de aceptación](#historias-de-usuario-y-criterios-de-aceptación)
+    - [Technical Stories](#technical-stories)
+    - [Spike Stories](#spike-stories)
   - [3.3. Impact Mapping](#33-impact-mapping)
   - [3.4. Product Backlog](#34-product-backlog)
 - [Capítulo IV: Strategic-Level Software Design](#capítulo-iv-strategic-level-software-design)
@@ -133,32 +164,140 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
       - [4.1.2.3. Constraints](#4123-constraints)
     - [4.1.3. Architectural Drivers Backlog](#413-architectural-drivers-backlog)
     - [4.1.4. Architectural Design Decisions](#414-architectural-design-decisions)
+      - [Iteración 1: estructura general del sistema](#iteración-1-estructura-general-del-sistema)
+      - [Iteración 2: colaboración entre bounded contexts](#iteración-2-colaboración-entre-bounded-contexts)
+      - [Iteración 3: rendimiento de las consultas y disponibilidad](#iteración-3-rendimiento-de-las-consultas-y-disponibilidad)
+      - [Iteración 4: seguridad, clientes y despliegue](#iteración-4-seguridad-clientes-y-despliegue)
+      - [Iteración 5: categorización y asistencia financiera con IA](#iteración-5-categorización-y-asistencia-financiera-con-ia)
+      - [Iteración 6: planificación financiera con IA agéntica](#iteración-6-planificación-financiera-con-ia-agéntica)
+      - [Deuda de diseño asumida](#deuda-de-diseño-asumida)
     - [4.1.5. Quality Attribute Scenario Refinements](#415-quality-attribute-scenario-refinements)
   - [4.2. Strategic-Level Domain-Driven Design](#42-strategic-level-domain-driven-design)
     - [4.2.1. EventStorming](#421-eventstorming)
     - [4.2.2. Candidate Context Discovery](#422-candidate-context-discovery)
     - [4.2.3. Domain Message Flows Modeling](#423-domain-message-flows-modeling)
+      - [4.2.3.1. Historia 1 — Registro y preparación inicial de una nueva persona usuaria](#4231-historia-1--registro-y-preparación-inicial-de-una-nueva-persona-usuaria)
+      - [4.2.3.2. Historia 2 — Una economía familiar se organiza (Household)](#4232-historia-2--una-economía-familiar-se-organiza-household)
+      - [4.2.3.3. Historia 3 — Se registra una transacción familiar y se evalúa un límite de gasto](#4233-historia-3--se-registra-una-transacción-familiar-y-se-evalúa-un-límite-de-gasto)
+      - [4.2.3.4. Historia 4 — Un pago recurrente está por vencer](#4234-historia-4--un-pago-recurrente-está-por-vencer)
+      - [4.2.3.5. Historia 5 — La familia visualiza sus métricas financieras](#4235-historia-5--la-familia-visualiza-sus-métricas-financieras)
+      - [4.2.3.6. Historia 6 — La persona planifica su próximo mes con el agente de IA](#4236-historia-6--la-persona-planifica-su-próximo-mes-con-el-agente-de-ia)
     - [4.2.4. Bounded Context Canvases](#424-bounded-context-canvases)
+      - [4.2.4.1. Identity and Access Management (IAM)](#4241-identity-and-access-management-iam)
+      - [4.2.4.2. Profiles](#4242-profiles)
+      - [4.2.4.3. Categories & Financial Accounts](#4243-categories--financial-accounts)
+      - [4.2.4.4. Finances](#4244-finances)
+      - [4.2.4.5. Financial Goals (Savings)](#4245-financial-goals-savings)
+      - [4.2.4.6. Household](#4246-household)
+      - [4.2.4.7. Communications](#4247-communications)
+      - [4.2.4.8. Analytics](#4248-analytics)
+      - [4.2.4.9. AI Agent](#4249-ai-agent)
     - [4.2.5. Context Mapping](#425-context-mapping)
+      - [Tabla de relaciones entre bounded contexts](#tabla-de-relaciones-entre-bounded-contexts)
+      - [Shared Kernel](#shared-kernel)
+      - [Discusión de diseño: preguntas "¿qué pasaría si…?"](#discusión-de-diseño-preguntas-qué-pasaría-si)
   - [4.3. Software Architecture](#43-software-architecture)
     - [4.3.1. Software Architecture System Landscape Diagram](#431-software-architecture-system-landscape-diagram)
     - [4.3.2. Software Architecture Context Level Diagrams](#432-software-architecture-context-level-diagrams)
     - [4.3.3. Software Architecture Container Level Diagrams](#433-software-architecture-container-level-diagrams)
     - [4.3.4. Software Architecture Deployment Diagrams](#434-software-architecture-deployment-diagrams)
 - [Capítulo V: Tactical-Level Software Design](#capítulo-v-tactical-level-software-design)
+  - [Visión general de la arquitectura de microservicios](#visión-general-de-la-arquitectura-de-microservicios)
+    - [Estrategia de descomposición](#estrategia-de-descomposición)
+    - [Decisiones arquitectónicas transversales](#decisiones-arquitectónicas-transversales)
+    - [Componentes transversales (starters compartidos)](#componentes-transversales-starters-compartidos)
+    - [Catálogo de eventos de integración](#catálogo-de-eventos-de-integración)
+    - [Saga de registro de transacción (orquestación)](#saga-de-registro-de-transacción-orquestación)
+    - [Seguridad y propagación de identidad](#seguridad-y-propagación-de-identidad)
+    - [Diagramas C4 de contexto y contenedores](#diagramas-c4-de-contexto-y-contenedores)
   - [5.1. Bounded Context: Identity and Access Management (IAM)](#51-bounded-context-identity-and-access-management-iam)
+    - [5.1.1. Domain Layer](#511-domain-layer)
+    - [5.1.2. Interface Layer](#512-interface-layer)
+    - [5.1.3. Application Layer](#513-application-layer)
+    - [5.1.4. Infrastructure Layer](#514-infrastructure-layer)
+    - [5.1.5. Bounded Context Software Architecture Component Level Diagrams](#515-bounded-context-software-architecture-component-level-diagrams)
+    - [5.1.6. Bounded Context Software Architecture Code Level Diagrams](#516-bounded-context-software-architecture-code-level-diagrams)
+      - [5.1.6.1. Bounded Context Domain Layer Class Diagrams](#5161-bounded-context-domain-layer-class-diagrams)
+      - [5.1.6.2. Bounded Context Database Design Diagram](#5162-bounded-context-database-design-diagram)
   - [5.2. Bounded Context: Profiles](#52-bounded-context-profiles)
+    - [5.2.1. Domain Layer](#521-domain-layer)
+    - [5.2.2. Interface Layer](#522-interface-layer)
+    - [5.2.3. Application Layer](#523-application-layer)
+    - [5.2.4. Infrastructure Layer](#524-infrastructure-layer)
+    - [5.2.5. Bounded Context Software Architecture Component Level Diagrams](#525-bounded-context-software-architecture-component-level-diagrams)
+    - [5.2.6. Bounded Context Software Architecture Code Level Diagrams](#526-bounded-context-software-architecture-code-level-diagrams)
+      - [5.2.6.1. Bounded Context Domain Layer Class Diagrams](#5261-bounded-context-domain-layer-class-diagrams)
+      - [5.2.6.2. Bounded Context Database Design Diagram](#5262-bounded-context-database-design-diagram)
   - [5.3. Bounded Context: Categories & Financial Accounts](#53-bounded-context-categories--financial-accounts)
+    - [5.3.1. Domain Layer](#531-domain-layer)
+    - [5.3.2. Interface Layer](#532-interface-layer)
+    - [5.3.3. Application Layer](#533-application-layer)
+    - [5.3.4. Infrastructure Layer](#534-infrastructure-layer)
+    - [5.3.5. Bounded Context Software Architecture Component Level Diagrams](#535-bounded-context-software-architecture-component-level-diagrams)
+    - [5.3.6. Bounded Context Software Architecture Code Level Diagrams](#536-bounded-context-software-architecture-code-level-diagrams)
+      - [5.3.6.1. Bounded Context Domain Layer Class Diagrams](#5361-bounded-context-domain-layer-class-diagrams)
+      - [5.3.6.2. Bounded Context Database Design Diagram](#5362-bounded-context-database-design-diagram)
   - [5.4. Bounded Context: Finances](#54-bounded-context-finances)
+    - [5.4.1. Domain Layer](#541-domain-layer)
+    - [5.4.2. Interface Layer](#542-interface-layer)
+    - [5.4.3. Application Layer](#543-application-layer)
+    - [5.4.4. Infrastructure Layer](#544-infrastructure-layer)
+    - [5.4.5. Bounded Context Software Architecture Component Level Diagrams](#545-bounded-context-software-architecture-component-level-diagrams)
+    - [5.4.6. Bounded Context Software Architecture Code Level Diagrams](#546-bounded-context-software-architecture-code-level-diagrams)
+      - [5.4.6.1. Bounded Context Domain Layer Class Diagrams](#5461-bounded-context-domain-layer-class-diagrams)
+      - [5.4.6.2. Bounded Context Database Design Diagram](#5462-bounded-context-database-design-diagram)
   - [5.5. Bounded Context: Financial Goals (Savings)](#55-bounded-context-financial-goals-savings)
+    - [5.5.1. Domain Layer](#551-domain-layer)
+    - [5.5.2. Interface Layer](#552-interface-layer)
+    - [5.5.3. Application Layer](#553-application-layer)
+    - [5.5.4. Infrastructure Layer](#554-infrastructure-layer)
+    - [5.5.5. Bounded Context Software Architecture Component Level Diagrams](#555-bounded-context-software-architecture-component-level-diagrams)
+    - [5.5.6. Bounded Context Software Architecture Code Level Diagrams](#556-bounded-context-software-architecture-code-level-diagrams)
+      - [5.5.6.1. Bounded Context Domain Layer Class Diagrams](#5561-bounded-context-domain-layer-class-diagrams)
+      - [5.5.6.2. Bounded Context Database Design Diagram](#5562-bounded-context-database-design-diagram)
   - [5.6. Bounded Context: Household](#56-bounded-context-household)
+    - [5.6.1. Domain Layer](#561-domain-layer)
+    - [5.6.2. Interface Layer](#562-interface-layer)
+    - [5.6.3. Application Layer](#563-application-layer)
+    - [5.6.4. Infrastructure Layer](#564-infrastructure-layer)
+    - [5.6.5. Bounded Context Software Architecture Component Level Diagrams](#565-bounded-context-software-architecture-component-level-diagrams)
+    - [5.6.6. Bounded Context Software Architecture Code Level Diagrams](#566-bounded-context-software-architecture-code-level-diagrams)
+      - [5.6.6.1. Bounded Context Domain Layer Class Diagrams](#5661-bounded-context-domain-layer-class-diagrams)
+      - [5.6.6.2. Bounded Context Database Design Diagram](#5662-bounded-context-database-design-diagram)
   - [5.7. Bounded Context: Communications](#57-bounded-context-communications)
+    - [5.7.1. Domain Layer](#571-domain-layer)
+    - [5.7.2. Interface Layer](#572-interface-layer)
+    - [5.7.3. Application Layer](#573-application-layer)
+    - [5.7.4. Infrastructure Layer](#574-infrastructure-layer)
+    - [5.7.5. Bounded Context Software Architecture Component Level Diagrams](#575-bounded-context-software-architecture-component-level-diagrams)
+    - [5.7.6. Bounded Context Software Architecture Code Level Diagrams](#576-bounded-context-software-architecture-code-level-diagrams)
+      - [5.7.6.1. Bounded Context Domain Layer Class Diagrams](#5761-bounded-context-domain-layer-class-diagrams)
+      - [5.7.6.2. Bounded Context Database Design Diagram](#5762-bounded-context-database-design-diagram)
   - [5.8. Bounded Context: Analytics](#58-bounded-context-analytics)
+    - [5.8.1. Domain Layer](#581-domain-layer)
+    - [5.8.2. Interface Layer](#582-interface-layer)
+    - [5.8.3. Application Layer](#583-application-layer)
+    - [5.8.4. Infrastructure Layer](#584-infrastructure-layer)
+    - [5.8.5. Bounded Context Software Architecture Component Level Diagrams](#585-bounded-context-software-architecture-component-level-diagrams)
+    - [5.8.6. Bounded Context Software Architecture Code Level Diagrams](#586-bounded-context-software-architecture-code-level-diagrams)
+      - [5.8.6.1. Bounded Context Domain Layer Class Diagrams](#5861-bounded-context-domain-layer-class-diagrams)
+      - [5.8.6.2. Bounded Context Database Design Diagram](#5862-bounded-context-database-design-diagram)
   - [5.9. Bounded Context: AI Agent](#59-bounded-context-ai-agent)
+    - [Casos de uso del agente](#casos-de-uso-del-agente)
+    - [Catálogo de herramientas](#catálogo-de-herramientas)
+    - [Salvaguardas del agente](#salvaguardas-del-agente)
+    - [5.9.1. Domain Layer](#591-domain-layer)
+    - [5.9.2. Interface Layer](#592-interface-layer)
+    - [5.9.3. Application Layer](#593-application-layer)
+    - [5.9.4. Infrastructure Layer](#594-infrastructure-layer)
+    - [5.9.5. Bounded Context Software Architecture Component Level Diagrams](#595-bounded-context-software-architecture-component-level-diagrams)
+    - [5.9.6. Bounded Context Software Architecture Code Level Diagrams](#596-bounded-context-software-architecture-code-level-diagrams)
+      - [5.9.6.1. Bounded Context Domain Layer Class Diagrams](#5961-bounded-context-domain-layer-class-diagrams)
+      - [5.9.6.2. Bounded Context Database Design Diagram](#5962-bounded-context-database-design-diagram)
 - [Capítulo VI: Solution UX Design](#capítulo-vi-solution-ux-design)
   - [6.1. Style Guidelines](#61-style-guidelines)
     - [6.1.1. General Style Guidelines](#611-general-style-guidelines)
-    - [6.1.2. Web, Mobile \& Devices Style Guidelines](#612-web-mobile--devices-style-guidelines)
+    - [6.1.2. Web, Mobile & Devices Style Guidelines](#612-web-mobile--devices-style-guidelines)
   - [6.2. Information Architecture](#62-information-architecture)
     - [6.2.1. Organization Systems](#621-organization-systems)
     - [6.2.2. Labeling Systems](#622-labeling-systems)
@@ -174,11 +313,11 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
     - [6.4.3. Applications Mock-ups](#643-applications-mock-ups)
     - [6.4.4. Applications User Flow Diagrams](#644-applications-user-flow-diagrams)
   - [6.5. Applications Prototyping](#65-applications-prototyping)
-- [Capítulo VII: Product Implementation, Validation \& Deployment](#capítulo-vii-product-implementation-validation--deployment)
+- [Capítulo VII: Product Implementation, Validation & Deployment](#capítulo-vii-product-implementation-validation--deployment)
   - [7.1. Software Configuration Management](#71-software-configuration-management)
     - [7.1.1. Software Development Environment Configuration](#711-software-development-environment-configuration)
     - [7.1.2. Source Code Management](#712-source-code-management)
-    - [7.1.3. Source Code Style Guide \& Conventions](#713-source-code-style-guide--conventions)
+    - [7.1.3. Source Code Style Guide & Conventions](#713-source-code-style-guide--conventions)
     - [7.1.4. Software Deployment Configuration](#714-software-deployment-configuration)
   - [7.2. Solution Implementation](#72-solution-implementation)
     - [7.2.1. Sprint 1](#721-sprint-1)
@@ -195,6 +334,7 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
       - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
       - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
       - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+        - [Cierre local de integración y correcciones — 02/12/2026](#cierre-local-de-integración-y-correcciones--02122026)
       - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
       - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
       - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
@@ -202,14 +342,30 @@ En el TB2, Camila actualizó la arquitectura de microservicios y documentó la c
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
+      - [Segmento 1: Integrantes de familias con problemas de gestión financiera](#segmento-1-integrantes-de-familias-con-problemas-de-gestión-financiera)
+      - [Segmento 2: Responsables de la economía familiar](#segmento-2-responsables-de-la-economía-familiar)
+    - [7.3.2.1. Entrevistas reutilizadas y trazabilidad](#7321-entrevistas-reutilizadas-y-trazabilidad)
     - [7.3.3. Evaluaciones según heurísticas](#733-evaluaciones-según-heurísticas)
   - [7.4. Video About-the-Product](#74-video-about-the-product)
 - [Conclusiones](#conclusiones)
   - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+    - [Sobre el Capítulo I: Introducción](#sobre-el-capítulo-i-introducción)
+    - [Sobre el Capítulo II: Requirements Elicitation & Analysis](#sobre-el-capítulo-ii-requirements-elicitation--analysis)
+    - [Sobre el Capítulo III: Requirements Specification](#sobre-el-capítulo-iii-requirements-specification)
+    - [Sobre el Capítulo IV: Strategic-Level Software Design](#sobre-el-capítulo-iv-strategic-level-software-design)
+    - [Sobre el Capítulo V: Tactical-Level Software Design](#sobre-el-capítulo-v-tactical-level-software-design)
+    - [Sobre el Capítulo VI: Solution UX Design](#sobre-el-capítulo-vi-solution-ux-design)
+    - [Sobre el Capítulo VII: Product Implementation, Validation & Deployment](#sobre-el-capítulo-vii-product-implementation-validation--deployment)
+    - [TP1: Conclusiones del equipo](#tp1-conclusiones-del-equipo)
+    - [TB2: Conclusiones del equipo](#tb2-conclusiones-del-equipo)
+    - [TF: Conclusiones finales](#tf-conclusiones-finales)
+    - [Recomendaciones](#recomendaciones)
   - [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
   - [Anexo A: Vídeos de entrevistas realizadas](#anexo-a-vídeos-de-entrevistas-realizadas)
+    - [Segmento objetivo 1: Integrantes de familias con problemas de gestión financiera](#segmento-objetivo-1-integrantes-de-familias-con-problemas-de-gestión-financiera)
+    - [Segmento objetivo 2: Responsables de la economía familiar](#segmento-objetivo-2-responsables-de-la-economía-familiar)
   - [Anexo B: Diseños de Intiva en Figma — TP1](#anexo-b-diseños-de-intiva-en-figma--tp1)
 
 <div style="page-break-after: always;"></div>
@@ -993,8 +1149,6 @@ El lenguaje ubicuo reúne los términos que el equipo y los usuarios usan con el
 | Agente de IA | AI Agent | Servicio que usa Gemini para proyectar, explicar riesgos y preparar el plan, y que solo aplica lo que el usuario aprueba. |
 | Asistente financiero | Assistant | Chat del agente que responde consultas y da recomendaciones. Solo recomienda: no registra ni modifica datos. |
 
-<div style="page-break-after: always;"></div>
-
 # Capítulo III: Requirements Specification
 
 En este capítulo, se utilizan las fases anteriores de identificación de necesidades
@@ -1231,8 +1385,6 @@ En esta sección, se muestra la tabla del Product Backlog priorizado del product
 | **61** | US 008 | Adquirir un plan de suscripción | **Como** usuario<br>**Quiero** adquirir un plan de suscripción<br>**Para** acceder a la plataforma y sus beneficios en manejo de ingresos, gastos y ahorros | 2 |
 | **62** | US 010 | Realizar pago de suscripción | **Como** usuario<br>**Quiero** pagar un plan de suscripción<br>**Para** activar sus beneficios en la plataforma | 2 |
 | **63** | TS 019 | Integración con Google Play Billing | **Como** desarrollador<br>**Quiero** integrar la API de Google Play Billing en el backend y la app móvil<br>**Para** gestionar suscripciones de forma segura. | 3 |
-
-<div style="page-break-after: always;"></div>
 
 # Capítulo IV: Strategic-Level Software Design
 ## 4.1. Strategic-Level Attribute-Driven Design
@@ -2456,8 +2608,6 @@ Por el lado del cliente, la aplicación móvil de Kotlin se ejecuta en los dispo
 
 El backend se despliega en **Amazon Web Services (AWS)**, en una máquina virtual que ejecuta los contenedores con **Docker Compose**. **Caddy** funciona como proxy inverso: es el único proceso que recibe tráfico de internet (puertos 80 y 443), obtiene y renueva el certificado TLS de Let's Encrypt para el dominio `intiva-g3.duckdns.org` y redirige a HTTPS las peticiones que llegan por HTTP. Caddy reenvía cada petición a Spring Cloud Gateway, que solo escucha en la interfaz local del servidor y enruta el tráfico hacia los microservicios por la red interna de Docker. En la misma máquina corren RabbitMQ para los eventos entre servicios, Redis para la caché y un servidor PostgreSQL con una base de datos separada para cada microservicio. Hoy el servidor ejecuta el subconjunto de la PoC: AI Agent, Finances, Savings y Communications como microservicios, y el backend modular anterior para las funciones que todavía no se han migrado, como el inicio de sesión y el registro de gastos. Fuera de AWS, AI Agent se conecta a **Gemini API** (modelo `gemini-3.1-flash-lite`) con una clave guardada como variable de entorno del servidor, y Communications envía las notificaciones push mediante Firebase Cloud Messaging, en el proyecto `intiva-emergentes`. La aplicación móvil se conecta al gateway en `https://intiva-g3.duckdns.org/api/v1/`.
 
-<div style="page-break-after: always;"></div>
-
 # Capítulo V: Tactical-Level Software Design
 
 En este capítulo se presenta y explica la propuesta para la perspectiva táctica del diseño de la solución de software Intiva. La solución se descompone en **nueve *Bounded Contexts***, cada uno desplegado como un **microservicio** independiente (tecnología emergente 1: *Microservices*). Ocho de ellos provienen del diseño estratégico (IAM, Profiles, Categories & Financial Accounts, Finances, Financial Goals, Household, Communications y Analytics) y el noveno, **AI Agent**, incorpora la tecnología emergente 2: un **agente de inteligencia artificial (*Agentic AI*)** basado en el modelo Gemini de Google AI Studio, integrado con Spring AI. El agente reúne por su cuenta los datos que necesita mediante *function calling*, propone un plan mensual que la persona edita y solo aplica los límites, aportes previstos y recordatorios cuando ella aprueba la versión. También sugiere categorías y ofrece un chat que solo recomienda. Estas funciones están disponibles para toda persona con sesión iniciada.
@@ -3281,8 +3431,6 @@ El diagrama muestra el servicio AI Agent implementado: `AgentController` valida 
 
 ---
 
-<div style="page-break-after: always;"></div>
-
 # Capítulo VI: Solution UX Design
 
 En este capítulo se desarrolla el diseño de la solución planteada para Intiva, la propuesta de Balanza para la gestión de ingresos, gastos y ahorros personales y familiares. Para ello, se definen las guías de estilo y la arquitectura de información que se seguirán en la landing page, la aplicación móvil y la aplicación web, para que el diseño sea coherente y fácil de usar para nuestros segmentos objetivo.
@@ -3884,8 +4032,6 @@ La [sección de prototipo en Figma](https://www.figma.com/design/wV6U6QQC4MEYfj8
 
 Los mock-ups de [6.4.3](#643-applications-mock-ups) muestran el nuevo flujo. La edición de valores y la conexión con los servicios se verifican en la implementación.
 
-<div style="page-break-after: always;"></div>
-
 # Capítulo VII: Product Implementation, Validation & Deployment
 
 En este capítulo se documenta la implementación de Intiva: la configuración del entorno de trabajo, la gestión del código fuente, las convenciones de estilo y el despliegue de los productos (landing page, aplicación móvil, aplicación web y microservicios), así como el avance de cada sprint y la validación con usuarios.
@@ -4180,6 +4326,15 @@ En este Sprint, la API incorporó el descarte de borradores, la consulta de lím
 | intiva-landing-page | main | 68efeeb | feat: update content. | 25/11/2026 |
 | intiva-landing-page | main | c7cdf82 | feat: remove redirection | 30/11/2026 |
 
+
+**Integración del TF por repositorio.** Los enlaces de revisión corresponden al código fusionado; no acreditan por sí solos un despliegue.
+
+| Componente | Repositorio y revisión integrada | Estado del código |
+| --- | --- | --- |
+| API | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform) y [PR #2](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/pull/2) | main, `35ebe5b`: PoC/Firebase, BDD/Swagger, login y lectura autenticada. |
+| Android | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application) y [PR #1](https://github.com/G3-Arquitectura-de-Software-Emergentes/Intiva-mobile-application/pull/1) | main, `1110d6c`: incremento IA y acciones compatibles. |
+| Web | [Repositorio](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application), [PR #1 a develop](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/1) y [PR #2 a main](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-web-application/pull/2) | main, `87fad62`: lectura persistida y manejo de credenciales inválidas. |
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
 
 Las pruebas automatizadas del Sprint cubren los contratos del plan, el envío push y la categorización con IA. Se ejecutaron en local el 26 de noviembre de 2026, según la [guía de la PoC](https://github.com/G3-Arquitectura-de-Software-Emergentes/intiva-api-platform/blob/feature/ai-plan-poc/poc/README.md).
@@ -4237,6 +4392,19 @@ Las ramas pendientes se integraron mediante pull requests y se verificó que el 
 **Total: 35 pruebas, 0 fallos, 0 errores y 0 omitidas.** Se publican el [procedimiento, resumen verificable y resultados JUnit/Cucumber](assets/evidence/local-closure-2026-12-02/README.md). Las pruebas del cliente utilizan HTTP simulado y las de persistencia usan una base PostgreSQL exclusiva. No se presentan como una nueva sesión autenticada contra AWS ni como una entrega FCM en un dispositivo.
 
 **Límite del cierre:** integrar en GitHub y compilar no actualiza los servidores ni la aplicación instalada. La corrección de Swagger y los endpoints nuevos deben publicarse en AWS posteriormente; la web debe publicarse en Vercel y el APK actualizado debe distribuirse antes de verificar el recorrido desplegado. No se ejecutó ningún despliegue ni prueba física en esta revisión. Recuperación de contraseña y Google Sign-In permanecen sin endpoint de soporte; el push web sigue como mejora condicionada al alcance. Compartir abre el selector de Android y ayuda abre el centro existente, sin enviar mensajes o tickets automáticamente.
+
+
+**Enlaces de resultados del TF.**
+
+| Verificación | Resultado y evidencia |
+| --- | --- |
+| Resumen reproducible | [Procedimiento y PR](assets/evidence/local-closure-2026-12-02/README.md), [resumen JSON](assets/evidence/local-closure-2026-12-02/summary.json). |
+| Backend, 10 pruebas | [Persistencia JPA](assets/evidence/local-closure-2026-12-02/backend-01.xml), [autorización y lectura](assets/evidence/local-closure-2026-12-02/backend-02.xml), [login](assets/evidence/local-closure-2026-12-02/backend-03.xml), [compilación del JAR](assets/evidence/local-closure-2026-12-02/backend-build-summary.txt). |
+| PoC, 16 pruebas | [Cucumber HTML](assets/evidence/local-closure-2026-12-02/cucumber-report.html) y [Cucumber JSON](assets/evidence/local-closure-2026-12-02/cucumber-report.json), incluidos los 13 escenarios BDD. |
+| Android, 4 pruebas | [Lectura de notificaciones](assets/evidence/local-closure-2026-12-02/android-01.xml), [contrato de autenticación](assets/evidence/local-closure-2026-12-02/android-02.xml), [repositorio de autenticación](assets/evidence/local-closure-2026-12-02/android-03.xml), [compilación del APK debug](assets/evidence/local-closure-2026-12-02/android-build-summary.txt). |
+| Web, 5 pruebas | [Pruebas del cliente](assets/evidence/local-closure-2026-12-02/web-tests.log) y [build de producción](assets/evidence/local-closure-2026-12-02/web-build-summary.txt). |
+
+Los XML y JSON se pueden consultar directamente; para visualizar el reporte HTML completo, descargarlo y abrirlo localmente. Los resultados corresponden a pruebas locales, con los límites de alcance descritos arriba.
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
@@ -4539,8 +4707,6 @@ Los testimonios son fragmentos de las entrevistas de validación registradas en 
 | URL en Microsoft Stream                        | [Ver en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202214214_upc_edu_pe/IQDaOF-2QXVMTL5Lsp1VHpGhAZHPJ_Wm-agz1emzrTa1-Fk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=YFWbC4) |
 | URL en YouTube (incrustado en la landing page) | [https://youtu.be/YTV-Xf1Z5Mo](https://youtu.be/YTV-Xf1Z5Mo)                                                                                                                                                                                                                                                                                       |
 
-<div style="page-break-after: always;"></div>
-
 # Conclusiones
 
 ## Conclusiones y recomendaciones
@@ -4657,8 +4823,6 @@ Ninguna hipótesis queda validada: el TF verificó que la funcionalidad existe y
 
 [Enlace al video de presentación del equipo](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319950_upc_edu_pe/IQB_Q8u14DyQT4TXefm7wQfSAakkU-BGVGYdRbP-bV8M77M?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=P0yw1r)
 
-<div style="page-break-after: always;"></div>
-
 # Bibliografía
 
 Calderón Patiño, H. J., & Pinto Guillén, R. K. (2025). *Relación entre la educación financiera y las finanzas personales en estudiantes de una universidad de Lima Sur en el año 2025* [Trabajo de investigación, Universidad Autónoma del Perú]. Repositorio de la Universidad Autónoma del Perú. [https://repositorio.autonoma.edu.pe/handle/20.500.13067/4112](https://repositorio.autonoma.edu.pe/handle/20.500.13067/4112)
@@ -4707,8 +4871,6 @@ Spring. (s. f.). *Spring AI Reference*. [Documentación oficial](https://docs.sp
 Google. (s. f.). *Function calling with the Gemini API*. Google AI for Developers. [Documentación oficial](https://ai.google.dev/gemini-api/docs/function-calling).
 
 RabbitMQ. (s. f.). *Exchanges*. RabbitMQ Documentation. [Documentación oficial](https://www.rabbitmq.com/docs/exchanges).
-
-<div style="page-break-after: always;"></div>
 
 # Anexos
 
