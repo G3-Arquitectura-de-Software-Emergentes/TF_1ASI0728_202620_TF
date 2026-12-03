@@ -357,7 +357,7 @@ Las ramas pendientes se integraron mediante pull requests y se verificó que el 
 
 **Total: 35 pruebas, 0 fallos, 0 errores y 0 omitidas.** Se publican el [procedimiento, resumen verificable y resultados JUnit/Cucumber](../assets/evidence/local-closure-2026-12-02/README.md). Las pruebas del cliente utilizan HTTP simulado y las de persistencia usan una base PostgreSQL exclusiva. No se presentan como una nueva sesión autenticada contra AWS ni como una entrega FCM en un dispositivo.
 
-**Límite del cierre:** integrar en GitHub y compilar no actualiza los servidores ni la aplicación instalada. La corrección de Swagger y los endpoints nuevos deben publicarse en AWS posteriormente; la web debe publicarse en Vercel y el APK actualizado debe distribuirse antes de verificar el recorrido desplegado. No se ejecutó ningún despliegue ni prueba física en esta revisión. Recuperación de contraseña y Google Sign-In permanecen sin endpoint de soporte; el push web sigue como mejora condicionada al alcance. Compartir abre el selector de Android y ayuda abre el centro existente, sin enviar mensajes o tickets automáticamente.
+**Límite del cierre local:** integrar en GitHub y compilar no acreditaba por sí solo una actualización de los servidores o de la aplicación instalada. Esta revisión local no ejecutó despliegues ni pruebas físicas. Posteriormente, el equipo publicó la versión 3.0.9 y registró la prueba en celular de 21:39–21:47, documentada en 7.2.2.5 y 7.2.2.7. La publicación de la web y la verificación pública de Swagger conservan sus estados en las secciones correspondientes. Recuperación de contraseña y Google Sign-In permanecen sin endpoint de soporte; el push web sigue como mejora condicionada al alcance. Compartir abre el selector de Android y ayuda abre el centro existente, sin enviar mensajes o tickets automáticamente.
 
 
 **Enlaces de resultados del TF.**
@@ -465,14 +465,14 @@ En este Sprint se completó la cadena de despliegue de la aplicación móvil y s
 | API Gateway con HTTPS | Verificado | Disponible en `https://intiva-g3.duckdns.org/api/v1/`. `GET /health` responde 200 y una ruta protegida sin sesión responde 401. Una petición por HTTP se redirige a HTTPS con estado 308. El certificado lo emite Let's Encrypt (comprobado el 30/11/2026). |
 | Backend en AWS | Desplegado | Máquina virtual con Docker Compose y Caddy como proxy inverso. Modelo de Gemini `gemini-3.1-flash-lite` y push con el proyecto de Firebase `intiva-emergentes`. |
 | Flujo de GitHub Actions de la aplicación móvil | Verificado | Se ejecutó dos veces con disparo manual: sin publicar, para obtener el APK firmado (artefacto `intiva-release-7`), y publicando, para enviarlo a Firebase. Ambas ejecuciones terminaron en verde. |
-| Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.8 (build 1008) en el proyecto `intiva-emergentes`, con invitación a una cuenta de prueba. |
+| Aplicación móvil en Firebase App Distribution | Publicada | Versión 3.0.9 (build 1009), publicada el 02/12/2026 en `intiva-emergentes`, utilizada en la prueba de 7.2.2.5. La consola conserva también la versión anterior 3.0.8 (1008). |
 | Aplicación móvil en celular real | Verificado | Recorrido hasta la aprobación del plan, notificación push y aviso único al cruzar el límite, comprobados el 02/12/2026 con la versión 3.0.9 (ver 7.2.2.5). |
 | Landing page | Publicada en Vercel | Disponible en [https://intiva-landing-page.vercel.app/en](https://intiva-landing-page.vercel.app/en) (versión en español: `/es`). |
 | Aplicación web | Código integrado y release 2.1.0; publicación pendiente de verificar | Proxy hacia AWS y compilación listos. Registrar URL pública, versión publicada, recorrido con sesión y capturas al completar el despliegue. |
 
 El video de la sección 7.2.2.5 se grabó con la aplicación instalada desde Firebase App Distribution, por lo que también sirve de evidencia del despliegue.
 
-**Actualización del 02/12/2026:** la prueba `GatewayRoutesTest` pasó (1 prueba, 0 fallos, 0 omitidas), verificando las rutas locales de Swagger y OpenAPI. El despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
+**Verificación local del 02/12/2026, anterior a la prueba en celular:** la prueba `GatewayRoutesTest` pasó (1 prueba, 0 fallos, 0 omitidas), verificando las rutas locales de Swagger y OpenAPI. El despliegue de la corrección de Swagger en AWS queda a cargo de Leonardo. No se modificó la VM en esta revisión. El aviso al cruzar el límite está cubierto en backend por BDD; no se realizó una nueva comprobación física de FCM porque no se conectó un dispositivo. Se conserva la evidencia anterior de push de aprobación sin extender su alcance.
 
 **Prueba posterior en celular (02/12/2026, 21:39–21:47):** el aviso al cruzar el límite se comprobó físicamente con la versión 3.0.9, como detalla la sección 7.2.2.5.
 
